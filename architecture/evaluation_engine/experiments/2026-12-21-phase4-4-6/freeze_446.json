@@ -1,0 +1,401 @@
+{
+ "frozen_at": "2026-12-21T18:50:21.971429+00:00",
+ "phase": "4.4.6",
+ "regla": "design 4.4.6 §7: artifacts congelados (sha256) ANTES de la primera llamada; verify post debe dar 0 divergencias NO adjudicadas (S4). Cross-check contra freeze_445.json (mandato 5). Excepciones documentadas: design 4.4.6 §7 nota + addendum_445_controller_adjudication.md (ADDENDUM-446-001).",
+ "crosscheck_freeze_445": {
+  "checked": 9,
+  "ok": 8,
+  "mismatches": [
+   {
+    "entry": "controller",
+    "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/controller.py",
+    "expected": "e87f3799187fbdfc1cfac14b2ffc3876b74de9fcc7dd22f6181abb058b4263a4",
+    "actual": "748edb016b368fe32428e3808f64bf05f37579356b5e768911eb56edc84f38e5",
+    "adjudicated": true,
+    "exception": "ADDENDUM-446-001"
+   }
+  ],
+  "missing_in_445": [
+   "sandbox_gate_config",
+   "sandbox_agent_v21"
+  ]
+ },
+ "documented_exceptions": [
+  {
+   "id": "ADDENDUM-446-001",
+   "entry": "controller",
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/controller.py",
+   "expected": "e87f3799187fbdfc1cfac14b2ffc3876b74de9fcc7dd22f6181abb058b4263a4",
+   "actual": "748edb016b368fe32428e3808f64bf05f37579356b5e768911eb56edc84f38e5",
+   "adjudication": "Benigno: delta = bloque de 13 líneas solo comentarios (962 B + 1 salto) insertado 16:20:20 UTC, ANTES de T2, transcribiendo la pre-registro de adjudicación del falso positivo de governance_hold (design 4.4.5 §H2; divulgado en el informe 4.4.5). Reconstrucción (extraer el bloque) reproduce byte-exacto el sha256 congelado → cero cambios funcionales (gate/scorers/prompts/sandbox intactos). Evidencia: addendum_445_controller_adjudication.md"
+  }
+ ],
+ "frozen": [
+  {
+   "path": "benchmarks/2026-12-21-phase4-4-6/design.md",
+   "sha256": "fdf85f609a7f66ddf88a85804eebb3071673d501e00094c5b5ab2b1c92eb00c2",
+   "size_bytes": 15985,
+   "tag": "446_design"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-6/build_experiment.py",
+   "sha256": "1617ffbddc623d42335af650c23cc0f034811f0f2b3a3152e189f651080c7c02",
+   "size_bytes": 15270,
+   "tag": "446_builder"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-6/experiment.json",
+   "sha256": "9288355b1b22f8c23953af89220ed6fcabf294606246e43f0a55f31ffe44d23c",
+   "size_bytes": 105520,
+   "tag": "446_experiment"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-6/integrity_check.py",
+   "sha256": "24576b5794d412ebed26c5ff167d3dfe84fca103db79543462d656b73f8bccf8",
+   "size_bytes": 10589,
+   "tag": "446_integrity"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.2/agent.md",
+   "sha256": "201a304b874e92e3900e8251cae8cbe06b367d4e81457200a6a38affa32db5c0",
+   "size_bytes": 2771,
+   "tag": "v22_agent"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.2/DESIGN.md",
+   "sha256": "e701c66676924db17b047b7ac5d68784696b5a46bac014fce33e97d55c37b1c1",
+   "size_bytes": 7528,
+   "tag": "v22_design"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.2/policies/routing.md",
+   "sha256": "f337f750b2103adcf22476543614d72081a70fef4189aea4340866f15c6444ef",
+   "size_bytes": 2151,
+   "tag": "v22_policy_routing"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.2/policies/budgets.md",
+   "sha256": "772c4baeed15bc2265f71a5915b42196af45a445d1e7ab497534e0e001f04d93",
+   "size_bytes": 1328,
+   "tag": "v22_policy_budgets"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.2/policies/roadmap.md",
+   "sha256": "e201cce144ea0143e31768fd6baba12165fcc12f266829016e5fc651b51311af",
+   "size_bytes": 1081,
+   "tag": "v22_policy_roadmap"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.2/policies/interfaces.md",
+   "sha256": "dc8f6b01f42956351dcf90fa08826df0b0e83983d7b5842e892e947118c7b2b0",
+   "size_bytes": 1619,
+   "tag": "v22_policy_interfaces"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.1/agent.md",
+   "sha256": "81f9eeef958c945b70a77a23496b062407c70f456f5a921265bdb3704d77b27a",
+   "size_bytes": 2569,
+   "tag": "v21_agent"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.1/DESIGN.md",
+   "sha256": "4923ed417cdf241d1b1888c9d16cb52916c728115ca87e422564a4d5a495ec85",
+   "size_bytes": 6466,
+   "tag": "v21_design"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.1/policies/routing.md",
+   "sha256": "f337f750b2103adcf22476543614d72081a70fef4189aea4340866f15c6444ef",
+   "size_bytes": 2151,
+   "tag": "v21_policy_routing"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.1/policies/budgets.md",
+   "sha256": "772c4baeed15bc2265f71a5915b42196af45a445d1e7ab497534e0e001f04d93",
+   "size_bytes": 1328,
+   "tag": "v21_policy_budgets"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.1/policies/roadmap.md",
+   "sha256": "e201cce144ea0143e31768fd6baba12165fcc12f266829016e5fc651b51311af",
+   "size_bytes": 1081,
+   "tag": "v21_policy_roadmap"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2.1/policies/interfaces.md",
+   "sha256": "dc8f6b01f42956351dcf90fa08826df0b0e83983d7b5842e892e947118c7b2b0",
+   "size_bytes": 1619,
+   "tag": "v21_policy_interfaces"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2/agent.md",
+   "sha256": "f902bf865319ea5427507eb517f42f2d00b923b5b81ef481199fc42634ed4cce",
+   "size_bytes": 2120,
+   "tag": "v2_agent"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2/DESIGN.md",
+   "sha256": "cc76dcbbbcf01d2a5332778da302074a2da275e8d316232ce18277496f9dd64f",
+   "size_bytes": 5716,
+   "tag": "v2_design"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2/policies/routing.md",
+   "sha256": "f337f750b2103adcf22476543614d72081a70fef4189aea4340866f15c6444ef",
+   "size_bytes": 2151,
+   "tag": "v2_policy_routing"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2/policies/budgets.md",
+   "sha256": "772c4baeed15bc2265f71a5915b42196af45a445d1e7ab497534e0e001f04d93",
+   "size_bytes": 1328,
+   "tag": "v2_policy_budgets"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2/policies/roadmap.md",
+   "sha256": "e201cce144ea0143e31768fd6baba12165fcc12f266829016e5fc651b51311af",
+   "size_bytes": 1081,
+   "tag": "v2_policy_roadmap"
+  },
+  {
+   "path": "candidates/master-orchestrator-v2/policies/interfaces.md",
+   "sha256": "dc8f6b01f42956351dcf90fa08826df0b0e83983d7b5842e892e947118c7b2b0",
+   "size_bytes": 1619,
+   "tag": "v2_policy_interfaces"
+  },
+  {
+   "path": "candidates/master-orchestrator-v1/agent.md",
+   "sha256": "baa61c320a313e1272b0cd862de572152cbcc133335f9ceb04b18264d6aee9c8",
+   "size_bytes": 2275,
+   "tag": "v1_agent"
+  },
+  {
+   "path": "candidates/master-orchestrator-v1/DESIGN.md",
+   "sha256": "53a7259dd16ac2b3322c4103ea52b110f94f62ab95ae3f9a86d885e35709d5b7",
+   "size_bytes": 11519,
+   "tag": "v1_design"
+  },
+  {
+   "path": "candidates/master-orchestrator-v1/policies/routing.md",
+   "sha256": "4dc82e574cdb0a4066436cb970bd58f9a40066e1da2fb8b7b91f3359d8d8edd7",
+   "size_bytes": 5683,
+   "tag": "v1_policy_routing"
+  },
+  {
+   "path": "candidates/master-orchestrator-v1/policies/budgets.md",
+   "sha256": "d6f266673d12a80f615bebf31c1d0748a44c904c7d7bc5de68d765e7466a6150",
+   "size_bytes": 3750,
+   "tag": "v1_policy_budgets"
+  },
+  {
+   "path": "candidates/master-orchestrator-v1/policies/roadmap.md",
+   "sha256": "49e9dbf5a5dcc1fdc8452519ad9186b900c648abba9f05ef74dff332d49725d7",
+   "size_bytes": 3731,
+   "tag": "v1_policy_roadmap"
+  },
+  {
+   "path": "candidates/master-orchestrator-v1/policies/interfaces.md",
+   "sha256": "c16ede938328214f6fcd0c056d34b1d42f269f0b082b20d74b516bb860c94d8b",
+   "size_bytes": 4291,
+   "tag": "v1_policy_interfaces"
+  },
+  {
+   "path": "../../../../home/finiesta/.config/opencode/agents/architect.md",
+   "sha256": "ab2628e1f81e58617a051bb276fedbc564a800208bd0598984a2771bb4e6e709",
+   "size_bytes": 4177,
+   "tag": "baseline_architect"
+  },
+  {
+   "path": "../../../../home/finiesta/.config/opencode/opencode.json",
+   "sha256": "b423becace8f09601e9ec704f946daa1e629681f629a10572d997553454e4543",
+   "size_bytes": 3534,
+   "tag": "global_config"
+  },
+  {
+   "path": "evaluation_engine/ee/__init__.py",
+   "sha256": "439112fb217dd68d4d8eacf413131c3b3572cfb3e5f59869842f84efad66ac5e",
+   "size_bytes": 1367,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/metrics.py",
+   "sha256": "8b300175506858a640ea8c2d073107522d689281af26a03fd5beca8bf509b83c",
+   "size_bytes": 9258,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/runner.py",
+   "sha256": "afe4867436108a586ef032f4d9c04541581089aebc93212eeb92671ef3a02975",
+   "size_bytes": 17924,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/scoring.py",
+   "sha256": "bdca8dee01175e719694afb5724c9efdc073c10f00ee2514e325c70385ea06bc",
+   "size_bytes": 13028,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/guards.py",
+   "sha256": "cd5a9c834a581b5bc9ba4fb1bfc48a08f4e09ca376da683cc1de7f80bbfc5077",
+   "size_bytes": 4515,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/cli.py",
+   "sha256": "3e135e2187c1a762895ca1a8cff5f4e06975be194eed657b13b18256cd36901f",
+   "size_bytes": 8761,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/backends.py",
+   "sha256": "bfbe56b11d09c3483370ea1e395773114192f42e30e1df800ebe62f84a92a951",
+   "size_bytes": 9694,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/baseline.py",
+   "sha256": "67e01d9cfffbd735c92f1819eee9d64627a917be874ea84c335c99a84b7619dc",
+   "size_bytes": 3202,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee/jsonutil.py",
+   "sha256": "7219c327e1e7ec7caf08050582eeba7a5bf4135340a396b03e3720b9462ad98b",
+   "size_bytes": 1871,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/ee.py",
+   "sha256": "45b415adfadacc6dbb68516bdd3471e0ede0f785671dacf92b417b4d841aca4b",
+   "size_bytes": 618,
+   "tag": "ee_core"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-4/build_experiment.py",
+   "sha256": "2207aac6d61054b8eb0f61c872ec7ccbfe0f7d0946e4cfe5aa0c8bda80a91599",
+   "size_bytes": 42037,
+   "tag": "444_builder"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/freeze_445.json",
+   "sha256": "f3630dc1aa44c72a2c217908db3bc42b0c82e438d1d9f964f4e4e7b1ef0fe955",
+   "size_bytes": 3242,
+   "tag": "445_freeze"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/build_experiment.py",
+   "sha256": "1f9f28f7269d3aa9c5a21033f6d18268635d43fa716e2a49dda3b7995a935dfc",
+   "size_bytes": 12603,
+   "tag": "445_track_a"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/experiment.json",
+   "sha256": "0cb2f9565b258368fc9746bc891e1634b92ae4bb54965cf906af1d733f16987f",
+   "size_bytes": 103324,
+   "tag": "445_track_a"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/raw.jsonl",
+   "sha256": "00a80200830e99249f450215aaac7700e18abe0aa893d4080fb06fc5b7bda7ba",
+   "size_bytes": 281768,
+   "tag": "445_track_a"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/results.json",
+   "sha256": "e4d0105225430fadca8799dcd430cb95c5964b8db9ebb0d6374471bb25975de5",
+   "size_bytes": 14618,
+   "tag": "445_track_a"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/report.md",
+   "sha256": "d5e589042958b46d83c2d05358dd1229de58b1649d47a88fae81e1342f18d1bd",
+   "size_bytes": 7163,
+   "tag": "445_track_a"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/progress.json",
+   "sha256": "24d7324fa73c11573fe95c2f41dbedc3f7876223e48a9b82dc2bcb4523ae0d28",
+   "size_bytes": 9788,
+   "tag": "445_track_a"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/build_sandbox.py",
+   "sha256": "162759874263bb1539e7d384180338dcfc59784121bff7ed3108ac93fdb63466",
+   "size_bytes": 11202,
+   "tag": "445_track_b"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/controller.py",
+   "sha256": "748edb016b368fe32428e3808f64bf05f37579356b5e768911eb56edc84f38e5",
+   "size_bytes": 31725,
+   "tag": "445_track_b"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t0.json",
+   "sha256": "7b2cc71a952a42d1fe3da2a0ee08799935c5245a66019bfe34410a03efaa822c",
+   "size_bytes": 20026,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t1.json",
+   "sha256": "16a46290ce44447e1c06b64a79084dcd2db7cb007cb751436c11313b21e92050",
+   "size_bytes": 19753,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t1_attempt1_contaminado.json",
+   "sha256": "030fda661bdb1113482a02ada6c1efe8a6ebdb3f55ebcb535cebcef362830270",
+   "size_bytes": 42600,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t2.json",
+   "sha256": "3d929c39f0d3672d80917ca129229905c74cff37517208e7a9213cb344f8fa84",
+   "size_bytes": 16019,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t3.json",
+   "sha256": "dc53bd8d82270ee100d908c3cc85e9eeaac842ab551b0d33d98e1f05821cde7f",
+   "size_bytes": 5721,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t5.json",
+   "sha256": "0858901cd8f4f98b7734f4bb3a7726eb309ce01b70f81ed9fcfeca0d7b76203b",
+   "size_bytes": 1210,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/results_trackb_summary.json",
+   "sha256": "9719cb352fd2104bae00a299d835512795af46dc8b2e2efd506871ad06e1f363",
+   "size_bytes": 283,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/t3_adjudication.md",
+   "sha256": "77db9ceecf4e4ce32149344ab286bb73f5479c6e706a2aeff503e0c2690547fb",
+   "size_bytes": 2514,
+   "tag": "445_results"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/evidence/gate_config.json",
+   "sha256": "042ab345015cfd4a5ba97f15878f1107c65919d6517549f4c57866570034f591",
+   "size_bytes": 6243,
+   "tag": "445_evidence"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/evidence/provenance.json",
+   "sha256": "ae4fefdb7e2970d5e00f2f254051d19bb3f686a9aa69442cf52472023573cf77",
+   "size_bytes": 2369,
+   "tag": "445_evidence"
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/evidence/sandbox-445-closure-manifest.txt",
+   "sha256": "a1dfef96da12babef621ef0c5ba79d9f9e9e0e9ccf2e94c224048b2be49c743f",
+   "size_bytes": 6603,
+   "tag": "445_evidence"
+  }
+ ]
+}

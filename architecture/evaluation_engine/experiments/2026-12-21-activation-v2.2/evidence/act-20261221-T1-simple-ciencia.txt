@@ -1,0 +1,3 @@
+DECISIÓN: Respuesta directa; complejidad simple, sin delegación.
+RAZÓN: La luz solar blanca se dispersa por Rayleigh: moléculas de N₂/O₂ dispersan más los fotones de longitud de onda corta (azul ≈ 450 nm) que los de longitud larga, pues I ∝ 1/λ⁴; así el cielo difuso domina en azul.
+SIGUIENTE-ACCIÓN: Ninguna; pregunta resuelta.

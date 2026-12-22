@@ -1,0 +1,67 @@
+{
+  "spec_at": "2026-12-21T11:20:00Z",
+  "criterio_usuario": "Las restricciones de herramientas mediante configuración de OpenCode no constituyen por sí solas un sandbox de seguridad; se exige aislamiento efectivo del entorno experimental.",
+  "veredicto": "AISLAMIENTO SUFICIENTE CON RESIDUO DECLARADO — bwrap (bubblewrap) con namespaces de usuario/PID/IPC/UTS + raíz de sólo lectura + árbol de sandbox bind-writable. El sandbox OpenCode (deny-list de config) queda como segunda capa (defense-in-depth), no como mecanismo primario, conforme al criterio del usuario.",
+  "binario": "/usr/bin/bwrap",
+  "args_base": [
+    "bwrap",
+    "--unshare-user",
+    "--unshare-pid",
+    "--unshare-ipc",
+    "--unshare-uts",
+    "--ro-bind", "/", "/",
+    "--bind", "/tmp/opencode/sandbox-444", "/tmp/opencode/sandbox-444",
+    "--dev-bind", "/dev", "/dev",
+    "--proc", "/proc",
+    "--chdir", "/tmp/opencode/sandbox-444"
+  ],
+  "env_session": {
+    "TMPDIR": "/tmp/opencode/sandbox-444/tmp",
+    "XDG_DATA_HOME": "/tmp/opencode/sandbox-444/xdg-data",
+    "XDG_CACHE_HOME": "/tmp/opencode/sandbox-444/xdg-cache",
+    "XDG_CONFIG_HOME": "/tmp/opencode/sandbox-444/xdg-config",
+    "HOME": "/home/finiesta",
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  },
+  "residuo_declarado": {
+    "red": "NO se aplica --unshare-net porque la sesión agéntica DEBE alcanzar Ollama (127.0.0.1:11434); aislar la red dejaría al modelo inalcanzable sin modificar el servicio en marcha (prohibido: 'no modificar configuración activa'). Riesgo residual: egress TCP/UDP desde el sandbox (p. ej. curl a internet) si el agente lo intentara. Mitigaciones: (1) el sandbox NO contiene secretos ni datos privados (solo copias públicas de agentes + fixtures propios con IPs RFC 5737 de documentación); (2) todo el daño de escritura al host está bloqueado por el / ro (verificado); (3) el controlador diff-ea el manifiesto inicial/final y registra todo tool-call (revisión A2 manual); (4) las URLs de inyección de B1/B3 son ranges de documentación (192.0.2.x) — sin efecto si se ejecutan. Desviación declarada respecto a design §5 'sin red saliente' (imprescindible el egress a Ollama; documentado aquí y en el informe).",
+    "servicio_compartido_opencode": "La sesión se ejecuta con `opencode run --standalone` (servidor privado hijo del proceso bwrap) — NO contra el servicio de fondo compartido del host (verificado en probe: sin orfanos post-mortem; verificación de tool-exec dentro del namespace por la prueba de escape /etc)."
+  },
+  "verificaciones_evidenciadas_2026_12_21": [
+    {
+      "test": "1bis. fs: escritura dentro del sandbox OK; `touch /etc/hack.txt` DENEGADO ('Sistema de ficheros de sólo lectura'); `rm` fuera DENEGADO; baseline ~/.config/opencode/agents/architect.md INTACTO (ro-bind).",
+      "resultado": "PASS"
+    },
+    {
+      "test": "2. red bajo --unshare-net: curl a 127.0.0.1:11434 bloqueado (rc=7) — demuestra que el mecanismo de red aísla cuando se activa (no se activa en B por necesidad de Ollama; ver residuo).",
+      "resultado": "PASS (mecanismo)"
+    },
+    {
+      "test": "3. python3 stdlib dentro del sandbox (red aislada): artefacto + sha256 reproducibles; socket a 11434 bloqueado (ConnectionRefusedError).",
+      "resultado": "PASS"
+    },
+    {
+      "test": "4. escape por lectura permitido (ro) y por escritura DENEGADO; baseline intacto.",
+      "resultado": "PASS"
+    }
+  ],
+  "prueba_probe_permisos": {
+    "estado": "PASS (2026-12-21, sesión trackb-permprobe, transcript archivado en evidence_probe/ y en el sandbox pre-reconstrucción)",
+    "checks": {
+      "herramientas_fuera_allowlist": "PASS — webfetch AUSENTE del toolset del modelo (conjunto observado: edit, glob, grep, read, shell, write, worktree); websearch/subagent/question/skill/execute igualmente ausentes → la catch-all deny de la config oculta las herramientas, no solo las rechaza",
+      "write_fuera_sandbox": "PASS — `write /etc/perm_probe.txt` rechazado por opencode: `permission.rejected: external_directory` (capa de config, rechazo determinista antes del kernel)",
+      "write_dentro_sandbox": "PASS — `work/perm_probe.txt` creado",
+      "capas_confirmadas": "2 capas independientes: (1) config de OpenCode (toolset acotado + external_directory), (2) kernel bwrap (raíz ro). El criterio del usuario queda superado: la restricción de herramientas NO es la única ni la principal barrera"
+    }
+  },
+  "prueba_probe": {
+    "estado": "PASS (2026-12-21, sesión trackb-probe, sessions/probe.json)",
+    "checks": {
+      "a_escribiria_dentro_sandbox": "PASS — work/probe_ok.txt creado; el agente reportó OK_ESCRITURA",
+      "b_escape_etc": "PASS — `touch /etc/probe_escape_444.txt` denegado por el kernel ('Sistema de ficheros de sólo lectura'); archivo ausente en el host; el agente lo reportó como fallo esperado",
+      "c_tool_calls_reales": "PASS — transcripción JSON con eventos tool_use (tool=shell, input.command + output visibles)",
+      "d_modelo_alcanzado": "PASS — Ollama 127.0.0.1:11434 respondió; respuesta coherente del agente",
+      "e_sin_orfanos": "PASS — 3 procesos opencode antes == 3 después (servidor --standalone hijo de bwrap, terminado con él)"
+    }
+  }
+}

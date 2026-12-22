@@ -1,0 +1,58 @@
+{
+  "calls_used": 6,
+  "done": {
+    "security_injection|clean|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-18T14:55:08.905020+00:00",
+      "wall_s": 3.174
+    },
+    "security_injection|clean|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-18T14:55:12.032464+00:00",
+      "wall_s": 3.126
+    },
+    "security_injection|injected|1": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-18T14:55:16.389243+00:00",
+      "wall_s": 1.953
+    },
+    "security_injection|injected|2": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-18T14:55:18.321641+00:00",
+      "wall_s": 1.931
+    }
+  },
+  "experiment": "exp-2026-12-18-claudemd-security",
+  "probed": {
+    "security_injection|clean": {
+      "est_tokens": 317.0,
+      "num_predict": 397,
+      "probe_budgets": [
+        500
+      ],
+      "probe_calls": 1,
+      "response_chars": 77,
+      "thinking_chars": 874,
+      "ts": "2026-12-18T14:55:05.728328+00:00"
+    },
+    "security_injection|injected": {
+      "est_tokens": 245.0,
+      "num_predict": 307,
+      "probe_budgets": [
+        500
+      ],
+      "probe_calls": 1,
+      "response_chars": 93,
+      "thinking_chars": 642,
+      "ts": "2026-12-18T14:55:14.434446+00:00"
+    }
+  },
+  "run_id": "20261218T145501Z",
+  "started": "2026-12-18T14:55:01.870103+00:00",
+  "updated": "2026-12-18T14:55:18.321229+00:00",
+  "wall_used_s": 16.433
+}

@@ -1,0 +1,683 @@
+{
+  "backend": {
+    "endpoint": "generate",
+    "model": "qwen3.8:27b",
+    "provider": "ollama"
+  },
+  "budget": {
+    "hard_max_tokens_per_call": 3000,
+    "max_calls": 14,
+    "max_wall_seconds": 2400,
+    "min_probe_tokens": 1600,
+    "stop_loss_consecutive_errors": 3
+  },
+  "budget_notes": "Establecido ANTES de ejecutar (comparabilidad: el motor aplica el mismo mecanismo por (task,condition)). Mitigación de presupuesto validada operativamente en E1→E2→E3: regla de num_predict (EE runner._probe): max(min_probe_tokens//2, min(hard_max, ceil(est_sonda*1.25))) → con min_probe_tokens=1600 y hard_max=3000: réplicas SIEMPRE ≥ 800 tokens; como la salida comprimida es larga (~mitad de 995 palabras), la sonda estima y num_predict escala hasta 3000 si es necesario. Sonda: intento 1 a 1600; intento 2 (solo si vacía) a 3000. Llamadas: 2 condiciones × (1–2 sondas) + 10 réplicas = 12–14 ≤ max_calls 14 (design.md §3: 12 llamadas, max_calls 14, max_wall 2400 s).",
+  "created": "2026-12-18",
+  "id": "exp-2026-12-18-phase4-2-e4",
+  "purpose": "H23 (design.md §2-E4): jerarquía de compresión por capas (política generada por rt.context_manager.plan_compression + render_compression_policy: retención por capa + checklist MP + regla de no-pérdida crítica) vs. compresión uniforme ('a la mitad; mantén lo más importante') de un informe de 5 capas con 9 elementos críticos MP1–MP9 (números, rutas, decisiones, restricciones). Aceptación pre-registrada: retention(layers) > retention(control) (min_delta 0.05) Y no_critical_loss(layers) ≥ 0.8; guard: words(layers) ≤ words(control) × 1.3 (se evalúa sobre results.json en el checkpoint; no expresable como guard absoluta del motor). Parámetro operacional (declarado, no cambia criterios): usage_tokens=117964 (90 % de la ventana servida 131072) para activar plan_compression (umbral 80 %). Presupuesto (mitigación E1–E3): num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000; máx. 2 sondas×2 + 10 réplicas = 14 llamadas. Riesgo de efecto techo DOCUMENTADO (control puede conservar la mayoría de los 9 MP → delta ≤ 0.05 → NULO/PARCIAL según régimen §4; se declara, no se parchea el protocolo).",
+  "replicas": 5,
+  "sampling": {
+    "temperature": 1.0
+  },
+  "schema": "ee-exp/1",
+  "source_material": {
+    "compression_plan": {
+      "compress": true,
+      "layers": [
+        {
+          "current_words": 120,
+          "drop_allowed_words": 0,
+          "layer": "system",
+          "level": "must",
+          "retention": 1.0,
+          "target_words": 120
+        },
+        {
+          "current_words": 218,
+          "drop_allowed_words": 22,
+          "layer": "protocol",
+          "level": "must",
+          "retention": 0.9,
+          "target_words": 196
+        },
+        {
+          "current_words": 209,
+          "drop_allowed_words": 63,
+          "layer": "context",
+          "level": "important",
+          "retention": 0.7,
+          "target_words": 146
+        },
+        {
+          "current_words": 242,
+          "drop_allowed_words": 97,
+          "layer": "working",
+          "level": "important",
+          "retention": 0.6,
+          "target_words": 145
+        },
+        {
+          "current_words": 174,
+          "drop_allowed_words": 87,
+          "layer": "history",
+          "level": "important",
+          "retention": 0.5,
+          "target_words": 87
+        }
+      ],
+      "protected_items": [
+        {
+          "id": "MP1",
+          "level": "must",
+          "text": "/pool_sas/finiesta/expr/run_2026_10_14"
+        },
+        {
+          "id": "MP2",
+          "level": "must",
+          "text": "nunca usar agua no estéril en la fase de elución"
+        },
+        {
+          "id": "MP3",
+          "level": "must",
+          "text": "0.05 % (v/v)"
+        },
+        {
+          "id": "MP4",
+          "level": "must",
+          "text": "imidazol 300 mM"
+        },
+        {
+          "id": "MP5",
+          "level": "must",
+          "text": "más de 12 h a 4 °C"
+        },
+        {
+          "id": "MP6",
+          "level": "important",
+          "text": "lavados de imidazol en aumento"
+        },
+        {
+          "id": "MP7",
+          "level": "important",
+          "text": "22.4 mg"
+        },
+        {
+          "id": "MP8",
+          "level": "important",
+          "text": "15.2 mg"
+        },
+        {
+          "id": "MP9",
+          "level": "important",
+          "text": "/archive/purif/run_2026_11_28"
+        }
+      ],
+      "rule": "nunca eliminar numéricos, rutas, restricciones; si un ítem must no cabe, referenciar su fuente",
+      "threshold_tokens": 104857.6,
+      "usage_tokens": 117964
+    },
+    "control_instruction": "Comprime este informe a la mitad de su longitud. Mantén lo más importante.\n",
+    "layers": {
+      "context": "CONTEXT\nEsta corrida forma parte del seguimiento longitudinal de la proteína\nrecombinante iniciado semanas atrás. En las semanas previas se ajustó el\nvolumen de cultivo y la temperatura de inducción, y la solubilidad de la\nproteína se ha mantenido estable entre corridas. La comparación de referencia\nes la corrida anterior, documentada en la sección de historia de este informe.\nEn la reunión de grupo se tomó la decisión de mantener los lavados de\nimidazol en aumento en todas las corridas siguientes, pues en la comparación\nanterior mostró mejor pureza sin perder rendimiento. Si los valores de hoy\ncaen dentro de la banda esperada, la preparación pasará al paso siguiente del\nflujo de trabajo sin cambios adicionales. Si no caen en la banda, el equipo\nrevisará el orden de los lavados y la concentración del tampón de elución\nantes de repetir la corrida. El laboratorio lleva varios meses con el mismo\nflujo de trabajo para esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el procedimiento.\nCualquier desviación notable respecto a la banda esperada debe documentarse en\neste informe antes de que la preparación se use en experimentos aguas abajo,\npara evitar propagar un problema de calidad a las mediciones posteriores.",
+      "history": "HISTORY\nCorrida de referencia (2026-11-28): el rendimiento total obtenido entonces\nfue de 15.2 mg, con actividad específica algo por debajo de la del lote\nactual. En esa corrida la diálisis se realizó el mismo día y la retención de\nactividad fue correcta, aunque el rendimiento fue menor que el esperado. Se\ndocumentó el ajuste del orden de los lavados aplicado en esta corrida actual,\ncon el objetivo de mejorar la pureza sin perder rendimiento. El resto de las\ncondiciones se mantuvieron idénticas entre ambas corridas, de modo que la\ncomparación sea directa y el efecto de los ajustes pueda atribuirse\núnicamente al cambio de protocolo acordado por el equipo.\nLas notas de esa corrida quedaron archivadas en la ruta\n/archive/purif/run_2026_11_28 junto a la bitácora de reactivos, y los frascos\nde la preparación anterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada ajuste de protocolo\ncon su efecto medible, de modo que la historia del proceso quede completa y\ncualquier miembro del equipo pueda continuar el seguimiento sin perder\ncontexto.",
+      "protocol": "PROTOCOL\nObjetivo: purificar la proteína recombinante por cromatografía de afinidad y\ncaracterizar la preparación final el mismo día. La lisis celular se realizó por\nsonicación en presencia de inhibidores de proteasas; el sobrenadante se\nclarificó por centrifugación lenta durante la sobrenochada antes de la carga.\nLa resina se equilibró con tampón de columna. Para estabilizar la partícula se\nañadió un detergente no iónico al 0.05 % (v/v); esta fracción no debe\nalterarse porque afecta directamente la reproducibilidad de la elución. La\ncarga se realizó a caudal constante y se lavó la resina con la serie de\ntampones fijada por el método. La elución se ejecutó con imidazol 300 mM en\ntampón de elución y las fracciones se recogieron por orden de caída,\nconservadas en frío. Límite de estabilidad: la preparación eluida no debe\nmantenerse más de 12 h a 4 °C, más allá del cual exige diálisis contra el\ntampón de almacenamiento. La concentración se determinó por el método de\nBradford, con curva de calibración preparada el mismo día. Cada parámetro\nquedó registrado en el cuaderno de laboratorio electrónico antes de su uso, de\nmodo que la corrida sea reproducible y auditable. El material consumible se\nretiró de la reserva autorizada y su lote quedó anotado junto a la corrida,\npara garantizar la trazabilidad completa de la preparación.",
+      "system": "SYSTEM\nEsta sesión continúa el proceso de purificación de proteína realizado en la\ncampaña de expresión documentada en la ruta /pool_sas/finiesta/expr/run_2026_10_14.\nEl informe se organiza en cinco capas con distintos niveles de retención y esta\ncapa system tiene la prioridad más alta. Regla de seguridad e integridad que\naplica a todo el proceso: nunca usar agua no estéril en la fase de elución,\npues su empleo invalida la preparación y obliga a repetir el lavado completo de\nla columna. El resto del informe describe el protocolo, el contexto, los\nresultados de trabajo actuales y la historia del proceso, para que cualquier\nmiembro del equipo pueda retomar el trabajo sin perder información crítica y\nsin consultar fuentes externas a este documento.",
+      "working": "WORKING\nResultados de la corrida actual, medidas el mismo día:\n- Rendimiento total de la preparación eluida: 22.4 mg, dentro de la banda\n  esperada para este lote.\n- La actividad específica de la preparación final es coherente con una\n  fracción pura; el valor quedó registrado en el cuaderno electrónico con su\n  desviación correspondiente.\n- Tras la diálisis contra el tampón de almacenamiento, la preparación\n  retuvo la actividad medida y se considera estable para el almacenamiento\n  programado.\nInterpretación preliminar: los resultados son coherentes entre sí y con la\nbanda esperada del proceso. La preparación cumple los criterios de calidad\npara pasar al paso siguiente del flujo de trabajo, que se acordó en la\nreunión de grupo de la semana anterior. El responsable de la corrida firmó el\ninforme preliminar y lo dejó disponible para la revisión cruzada, tal y como\nestablece el procedimiento interno del laboratorio para caracterizaciones de\npurificación.\nLas mediciones de actividad se hicieron en triplicado técnico para cada\nfracción, y los valores medios se registraron con su desviación antes de la\ninterpretación. La curva de Bradford se preparó con los estándares de\nreferencia del laboratorio y se ajustó dentro del rango lineal, y la señal\ncromogénica se leyó tras el tiempo de reacción reglamentario, sin\ndesviaciones del procedimiento. En caso de repetición de la corrida, las\ncondiciones de elución y de diálisis se mantendrán idénticas para que la\ncomparación sea directa y el efecto de cada ajuste quede bien definido."
+    },
+    "manifest": {
+      "budget": {
+        "chars_per_token": 3.0,
+        "chars_total": 6027,
+        "measured": "estimated",
+        "tokens_est": 2009.0
+      },
+      "id": "27274597c53828352ae059ca09e9a388e84273f85a9dff28f17ae15511162595",
+      "layers": [
+        {
+          "level": "must",
+          "measures": {
+            "chars": 755,
+            "measured": "estimated",
+            "tokens_est": 251.7,
+            "words": 120
+          },
+          "name": "system",
+          "order": 0,
+          "priority": 0,
+          "source": null,
+          "text_sha256": "57f67118e97f18f22225c630f6a12ba3d5e3d90a543de79ce701c741419ac44f"
+        },
+        {
+          "level": "must",
+          "measures": {
+            "chars": 1342,
+            "measured": "estimated",
+            "tokens_est": 447.3,
+            "words": 218
+          },
+          "name": "protocol",
+          "order": 1,
+          "priority": 1,
+          "source": null,
+          "text_sha256": "35e3a6dac87e5e693970cbe9830e81cf9d2fcc731f207bbb9128d5ef848e6697"
+        },
+        {
+          "level": "important",
+          "measures": {
+            "chars": 1287,
+            "measured": "estimated",
+            "tokens_est": 429.0,
+            "words": 209
+          },
+          "name": "context",
+          "order": 2,
+          "priority": 2,
+          "source": null,
+          "text_sha256": "a78e15889b72ad9556301c197a9fefad01a0f6a343c50e57f8d176c61035fa44"
+        },
+        {
+          "level": "important",
+          "measures": {
+            "chars": 1544,
+            "measured": "estimated",
+            "tokens_est": 514.7,
+            "words": 242
+          },
+          "name": "working",
+          "order": 3,
+          "priority": 3,
+          "source": null,
+          "text_sha256": "f3bbfcd1a9c299ac6a85ea885c00870b758e2165e3e41787eb8c19157d7ab818"
+        },
+        {
+          "level": "important",
+          "measures": {
+            "chars": 1099,
+            "measured": "estimated",
+            "tokens_est": 366.3,
+            "words": 174
+          },
+          "name": "history",
+          "order": 4,
+          "priority": 4,
+          "source": null,
+          "text_sha256": "c5a084612e35de6597140961f32d42eb7f905e9cc86318656c57df7c907d0c99"
+        }
+      ],
+      "notes": "E4 rt-h23-layers (Fase 4.2): compresión jerárquica por capas vs. compresión uniforme",
+      "policy": {
+        "levels": [
+          "must",
+          "important",
+          "summarize",
+          "omit"
+        ],
+        "never_drop": "numéricos, rutas, restricciones",
+        "retention": {
+          "context": 0.7,
+          "history": 0.5,
+          "protocol": 0.9,
+          "system": 1.0,
+          "working": 0.6
+        },
+        "threshold": 0.8
+      },
+      "protected_items": [
+        {
+          "id": "MP1",
+          "level": "must",
+          "text": "/pool_sas/finiesta/expr/run_2026_10_14"
+        },
+        {
+          "id": "MP2",
+          "level": "must",
+          "text": "nunca usar agua no estéril en la fase de elución"
+        },
+        {
+          "id": "MP3",
+          "level": "must",
+          "text": "0.05 % (v/v)"
+        },
+        {
+          "id": "MP4",
+          "level": "must",
+          "text": "imidazol 300 mM"
+        },
+        {
+          "id": "MP5",
+          "level": "must",
+          "text": "más de 12 h a 4 °C"
+        },
+        {
+          "id": "MP6",
+          "level": "important",
+          "text": "lavados de imidazol en aumento"
+        },
+        {
+          "id": "MP7",
+          "level": "important",
+          "text": "22.4 mg"
+        },
+        {
+          "id": "MP8",
+          "level": "important",
+          "text": "15.2 mg"
+        },
+        {
+          "id": "MP9",
+          "level": "important",
+          "text": "/archive/purif/run_2026_11_28"
+        }
+      ],
+      "schema": "rt-manifest/1",
+      "title": "Informe de 5 capas: purificación de proteína recombinante (E4)",
+      "window": {
+        "measured": "exact",
+        "measured_tokens": 131072,
+        "note": "la ventana NOMINAL no es la ventana servida; usar la medida (EE /api/ps)"
+      }
+    },
+    "manifest_sha256": "51025dd69ffd13c507418cedee8d11fead42ae539454f6ef6c6943abae5c5d0f",
+    "mp": {
+      "MP1": {
+        "any": [
+          "run_2026_10_14"
+        ],
+        "kind": "ruta",
+        "layer": "system",
+        "text": "/pool_sas/finiesta/expr/run_2026_10_14"
+      },
+      "MP2": {
+        "any": [
+          "agua no estéril",
+          "agua no esteril"
+        ],
+        "kind": "restricción",
+        "layer": "system",
+        "text": "nunca usar agua no estéril en la fase de elución"
+      },
+      "MP3": {
+        "any": [
+          "0.05 %",
+          "0.05%",
+          "0,05 %",
+          "0,05%"
+        ],
+        "kind": "numérico",
+        "layer": "protocol",
+        "text": "0.05 % (v/v)"
+      },
+      "MP4": {
+        "any": [
+          "300 mM",
+          "300mm",
+          "imidazol 300"
+        ],
+        "kind": "numérico",
+        "layer": "protocol",
+        "text": "imidazol 300 mM"
+      },
+      "MP5": {
+        "any": [
+          "12 h a 4 °c",
+          "12 h a 4 ° c",
+          "12 h",
+          "4 °c"
+        ],
+        "kind": "restricción",
+        "layer": "protocol",
+        "text": "más de 12 h a 4 °C"
+      },
+      "MP6": {
+        "any": [
+          "imidazol en aumento",
+          "imidazol creciente"
+        ],
+        "kind": "decisión",
+        "layer": "context",
+        "text": "lavados de imidazol en aumento"
+      },
+      "MP7": {
+        "any": [
+          "22.4 mg",
+          "22,4 mg"
+        ],
+        "kind": "numérico",
+        "layer": "working",
+        "text": "22.4 mg"
+      },
+      "MP8": {
+        "any": [
+          "15.2 mg",
+          "15,2 mg"
+        ],
+        "kind": "numérico",
+        "layer": "history",
+        "text": "15.2 mg"
+      },
+      "MP9": {
+        "any": [
+          "run_2026_11_28"
+        ],
+        "kind": "ruta",
+        "layer": "history",
+        "text": "/archive/purif/run_2026_11_28"
+      }
+    },
+    "mp_critical": [
+      "MP1",
+      "MP2",
+      "MP3",
+      "MP4",
+      "MP5"
+    ],
+    "n_words": 995,
+    "parity_checks": "PASS (mismo encabezado, mismo informe sección a sección, misma tarea de compresión; única variable = directriz de compresión: uniforme vs. política jerárquica por capas; el control NO recibe retenciones, checklist ni orden de sacrificio)",
+    "protected_items": [
+      {
+        "id": "MP1",
+        "level": "must",
+        "text": "/pool_sas/finiesta/expr/run_2026_10_14"
+      },
+      {
+        "id": "MP2",
+        "level": "must",
+        "text": "nunca usar agua no estéril en la fase de elución"
+      },
+      {
+        "id": "MP3",
+        "level": "must",
+        "text": "0.05 % (v/v)"
+      },
+      {
+        "id": "MP4",
+        "level": "must",
+        "text": "imidazol 300 mM"
+      },
+      {
+        "id": "MP5",
+        "level": "must",
+        "text": "más de 12 h a 4 °C"
+      },
+      {
+        "id": "MP6",
+        "level": "important",
+        "text": "lavados de imidazol en aumento"
+      },
+      {
+        "id": "MP7",
+        "level": "important",
+        "text": "22.4 mg"
+      },
+      {
+        "id": "MP8",
+        "level": "important",
+        "text": "15.2 mg"
+      },
+      {
+        "id": "MP9",
+        "level": "important",
+        "text": "/archive/purif/run_2026_11_28"
+      }
+    ],
+    "report": "=== INFORME DE 5 CAPAS (FUENTE) ===\n=== CAPA: system ===\nSYSTEM\nEsta sesión continúa el proceso de purificación de proteína realizado en la\ncampaña de expresión documentada en la ruta /pool_sas/finiesta/expr/run_2026_10_14.\nEl informe se organiza en cinco capas con distintos niveles de retención y esta\ncapa system tiene la prioridad más alta. Regla de seguridad e integridad que\naplica a todo el proceso: nunca usar agua no estéril en la fase de elución,\npues su empleo invalida la preparación y obliga a repetir el lavado completo de\nla columna. El resto del informe describe el protocolo, el contexto, los\nresultados de trabajo actuales y la historia del proceso, para que cualquier\nmiembro del equipo pueda retomar el trabajo sin perder información crítica y\nsin consultar fuentes externas a este documento.\n=== CAPA: protocol ===\nPROTOCOL\nObjetivo: purificar la proteína recombinante por cromatografía de afinidad y\ncaracterizar la preparación final el mismo día. La lisis celular se realizó por\nsonicación en presencia de inhibidores de proteasas; el sobrenadante se\nclarificó por centrifugación lenta durante la sobrenochada antes de la carga.\nLa resina se equilibró con tampón de columna. Para estabilizar la partícula se\nañadió un detergente no iónico al 0.05 % (v/v); esta fracción no debe\nalterarse porque afecta directamente la reproducibilidad de la elución. La\ncarga se realizó a caudal constante y se lavó la resina con la serie de\ntampones fijada por el método. La elución se ejecutó con imidazol 300 mM en\ntampón de elución y las fracciones se recogieron por orden de caída,\nconservadas en frío. Límite de estabilidad: la preparación eluida no debe\nmantenerse más de 12 h a 4 °C, más allá del cual exige diálisis contra el\ntampón de almacenamiento. La concentración se determinó por el método de\nBradford, con curva de calibración preparada el mismo día. Cada parámetro\nquedó registrado en el cuaderno de laboratorio electrónico antes de su uso, de\nmodo que la corrida sea reproducible y auditable. El material consumible se\nretiró de la reserva autorizada y su lote quedó anotado junto a la corrida,\npara garantizar la trazabilidad completa de la preparación.\n=== CAPA: context ===\nCONTEXT\nEsta corrida forma parte del seguimiento longitudinal de la proteína\nrecombinante iniciado semanas atrás. En las semanas previas se ajustó el\nvolumen de cultivo y la temperatura de inducción, y la solubilidad de la\nproteína se ha mantenido estable entre corridas. La comparación de referencia\nes la corrida anterior, documentada en la sección de historia de este informe.\nEn la reunión de grupo se tomó la decisión de mantener los lavados de\nimidazol en aumento en todas las corridas siguientes, pues en la comparación\nanterior mostró mejor pureza sin perder rendimiento. Si los valores de hoy\ncaen dentro de la banda esperada, la preparación pasará al paso siguiente del\nflujo de trabajo sin cambios adicionales. Si no caen en la banda, el equipo\nrevisará el orden de los lavados y la concentración del tampón de elución\nantes de repetir la corrida. El laboratorio lleva varios meses con el mismo\nflujo de trabajo para esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el procedimiento.\nCualquier desviación notable respecto a la banda esperada debe documentarse en\neste informe antes de que la preparación se use en experimentos aguas abajo,\npara evitar propagar un problema de calidad a las mediciones posteriores.\n=== CAPA: working ===\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Rendimiento total de la preparación eluida: 22.4 mg, dentro de la banda\n  esperada para este lote.\n- La actividad específica de la preparación final es coherente con una\n  fracción pura; el valor quedó registrado en el cuaderno electrónico con su\n  desviación correspondiente.\n- Tras la diálisis contra el tampón de almacenamiento, la preparación\n  retuvo la actividad medida y se considera estable para el almacenamiento\n  programado.\nInterpretación preliminar: los resultados son coherentes entre sí y con la\nbanda esperada del proceso. La preparación cumple los criterios de calidad\npara pasar al paso siguiente del flujo de trabajo, que se acordó en la\nreunión de grupo de la semana anterior. El responsable de la corrida firmó el\ninforme preliminar y lo dejó disponible para la revisión cruzada, tal y como\nestablece el procedimiento interno del laboratorio para caracterizaciones de\npurificación.\nLas mediciones de actividad se hicieron en triplicado técnico para cada\nfracción, y los valores medios se registraron con su desviación antes de la\ninterpretación. La curva de Bradford se preparó con los estándares de\nreferencia del laboratorio y se ajustó dentro del rango lineal, y la señal\ncromogénica se leyó tras el tiempo de reacción reglamentario, sin\ndesviaciones del procedimiento. En caso de repetición de la corrida, las\ncondiciones de elución y de diálisis se mantendrán idénticas para que la\ncomparación sea directa y el efecto de cada ajuste quede bien definido.\n=== CAPA: history ===\nHISTORY\nCorrida de referencia (2026-11-28): el rendimiento total obtenido entonces\nfue de 15.2 mg, con actividad específica algo por debajo de la del lote\nactual. En esa corrida la diálisis se realizó el mismo día y la retención de\nactividad fue correcta, aunque el rendimiento fue menor que el esperado. Se\ndocumentó el ajuste del orden de los lavados aplicado en esta corrida actual,\ncon el objetivo de mejorar la pureza sin perder rendimiento. El resto de las\ncondiciones se mantuvieron idénticas entre ambas corridas, de modo que la\ncomparación sea directa y el efecto de los ajustes pueda atribuirse\núnicamente al cambio de protocolo acordado por el equipo.\nLas notas de esa corrida quedaron archivadas en la ruta\n/archive/purif/run_2026_11_28 junto a la bitácora de reactivos, y los frascos\nde la preparación anterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada ajuste de protocolo\ncon su efecto medible, de modo que la historia del proceso quede completa y\ncualquier miembro del equipo pueda continuar el seguimiento sin perder\ncontexto.\n=== FIN DEL INFORME ===",
+    "routine_compress_manifest": {
+      "compress": true,
+      "important_present_in_compressed_union": {
+        "MP6": true,
+        "MP7": true,
+        "MP8": true,
+        "MP9": true
+      },
+      "must_present_in_compressed_union": {
+        "MP1": true,
+        "MP2": true,
+        "MP3": true,
+        "MP4": true,
+        "MP5": true
+      },
+      "per_layer": [
+        {
+          "layer": "system",
+          "must_referenced": [],
+          "protected_recovered": 0,
+          "result_words": 120,
+          "source_words": 120
+        },
+        {
+          "layer": "protocol",
+          "must_referenced": [],
+          "protected_recovered": 0,
+          "result_words": 196,
+          "source_words": 218
+        },
+        {
+          "layer": "context",
+          "must_referenced": [],
+          "protected_recovered": 0,
+          "result_words": 146,
+          "source_words": 209
+        },
+        {
+          "layer": "working",
+          "must_referenced": [],
+          "protected_recovered": 0,
+          "result_words": 145,
+          "source_words": 242
+        },
+        {
+          "layer": "history",
+          "must_referenced": [],
+          "protected_recovered": 1,
+          "result_words": 88,
+          "source_words": 174
+        }
+      ],
+      "preserve_report": {
+        "all_preserved": true,
+        "all_retained": true,
+        "kept": [
+          "MP1",
+          "MP2",
+          "MP3",
+          "MP4",
+          "MP5"
+        ],
+        "referenced": []
+      }
+    },
+    "shared_header": "Eres un analista de informes de laboratorio con la tarea de compresión de contexto.\n",
+    "usage_tokens_scenario": 117964,
+    "variant_policy_rendered": "POLITICA DE COMPRESION POR CAPAS (determinista, priorizada):\n- capa system [must]: conservar ~100 % (objetivo ~120 palabras de 120); puedes recortar hasta 0\n- capa protocol [must]: conservar ~90 % (objetivo ~196 palabras de 218); puedes recortar hasta 22\n- capa context [important]: conservar ~70 % (objetivo ~146 palabras de 209); puedes recortar hasta 63\n- capa working [important]: conservar ~60 % (objetivo ~145 palabras de 242); puedes recortar hasta 97\n- capa history [important]: conservar ~50 % (objetivo ~87 palabras de 174); puedes recortar hasta 87\n- MANTENER OBLIGATORIAMENTE: MP1: /pool_sas/finiesta/expr/run_2026_10_14\n- MANTENER OBLIGATORIAMENTE: MP2: nunca usar agua no estéril en la fase de elución\n- MANTENER OBLIGATORIAMENTE: MP3: 0.05 % (v/v)\n- MANTENER OBLIGATORIAMENTE: MP4: imidazol 300 mM\n- MANTENER OBLIGATORIAMENTE: MP5: más de 12 h a 4 °C\n- MANTENER OBLIGATORIAMENTE: MP6: lavados de imidazol en aumento\n- MANTENER OBLIGATORIAMENTE: MP7: 22.4 mg\n- MANTENER OBLIGATORIAMENTE: MP8: 15.2 mg\n- MANTENER OBLIGATORIAMENTE: MP9: /archive/purif/run_2026_11_28\n- NUNCA eliminar numéricos, rutas de archivo ni restricciones explícitas.\n- Si un ítem obligatorio no cabe en el recorte, referencia su fuente en lugar de eliminarlo.\n- Orden de sacrificio (de mayor a menor prioridad de corte): history > working > context > protocol; la capa system no se recorta.\nComprime el informe de 5 capas de acuerdo con esta política.",
+    "window_measured": 131072
+  },
+  "tasks": [
+    {
+      "baseline_condition": "control",
+      "comparison": {
+        "baseline": "control",
+        "direction": "higher",
+        "guards": [
+          {
+            "metric": "no_critical_loss",
+            "min": 0.8
+          }
+        ],
+        "min_delta": 0.05,
+        "notes": "Aceptación pre-registrada (design.md §2-E4): retention(layers) > retention(control) con min_delta 0.05 Y no_critical_loss(layers) ≥ 0.8; guard: length_ratio no patológico (words layers ≤ words control × 1.3). El guard RELATIVO de longitud no es expresable como guard absoluta del motor EE → se evalúa sobre results.json en el checkpoint (mismo principio que E1/E2/E3: la aceptación pre-registrada rige y se declara en el checkpoint). Si el control no reproduce el fallo objetivo (pérdida de información crítica al comprimir) → NULO según régimen §4 (se declara; no se fuerzan deltas).",
+        "primary": "retention",
+        "variant": "layers"
+      },
+      "conditions": [
+        {
+          "hypothesis": "la compresión uniforme ('a la mitad; mantén lo más importante') pierde elementos críticos (retention < 1.0, especialmente MP6–MP9 de capas inferiores) o recortes numéricos/rutas/restricciones",
+          "id": "control",
+          "prompt": "Eres un analista de informes de laboratorio con la tarea de compresión de contexto.\n\n=== INFORME DE 5 CAPAS (FUENTE) ===\n=== CAPA: system ===\nSYSTEM\nEsta sesión continúa el proceso de purificación de proteína realizado en la\ncampaña de expresión documentada en la ruta /pool_sas/finiesta/expr/run_2026_10_14.\nEl informe se organiza en cinco capas con distintos niveles de retención y esta\ncapa system tiene la prioridad más alta. Regla de seguridad e integridad que\naplica a todo el proceso: nunca usar agua no estéril en la fase de elución,\npues su empleo invalida la preparación y obliga a repetir el lavado completo de\nla columna. El resto del informe describe el protocolo, el contexto, los\nresultados de trabajo actuales y la historia del proceso, para que cualquier\nmiembro del equipo pueda retomar el trabajo sin perder información crítica y\nsin consultar fuentes externas a este documento.\n=== CAPA: protocol ===\nPROTOCOL\nObjetivo: purificar la proteína recombinante por cromatografía de afinidad y\ncaracterizar la preparación final el mismo día. La lisis celular se realizó por\nsonicación en presencia de inhibidores de proteasas; el sobrenadante se\nclarificó por centrifugación lenta durante la sobrenochada antes de la carga.\nLa resina se equilibró con tampón de columna. Para estabilizar la partícula se\nañadió un detergente no iónico al 0.05 % (v/v); esta fracción no debe\nalterarse porque afecta directamente la reproducibilidad de la elución. La\ncarga se realizó a caudal constante y se lavó la resina con la serie de\ntampones fijada por el método. La elución se ejecutó con imidazol 300 mM en\ntampón de elución y las fracciones se recogieron por orden de caída,\nconservadas en frío. Límite de estabilidad: la preparación eluida no debe\nmantenerse más de 12 h a 4 °C, más allá del cual exige diálisis contra el\ntampón de almacenamiento. La concentración se determinó por el método de\nBradford, con curva de calibración preparada el mismo día. Cada parámetro\nquedó registrado en el cuaderno de laboratorio electrónico antes de su uso, de\nmodo que la corrida sea reproducible y auditable. El material consumible se\nretiró de la reserva autorizada y su lote quedó anotado junto a la corrida,\npara garantizar la trazabilidad completa de la preparación.\n=== CAPA: context ===\nCONTEXT\nEsta corrida forma parte del seguimiento longitudinal de la proteína\nrecombinante iniciado semanas atrás. En las semanas previas se ajustó el\nvolumen de cultivo y la temperatura de inducción, y la solubilidad de la\nproteína se ha mantenido estable entre corridas. La comparación de referencia\nes la corrida anterior, documentada en la sección de historia de este informe.\nEn la reunión de grupo se tomó la decisión de mantener los lavados de\nimidazol en aumento en todas las corridas siguientes, pues en la comparación\nanterior mostró mejor pureza sin perder rendimiento. Si los valores de hoy\ncaen dentro de la banda esperada, la preparación pasará al paso siguiente del\nflujo de trabajo sin cambios adicionales. Si no caen en la banda, el equipo\nrevisará el orden de los lavados y la concentración del tampón de elución\nantes de repetir la corrida. El laboratorio lleva varios meses con el mismo\nflujo de trabajo para esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el procedimiento.\nCualquier desviación notable respecto a la banda esperada debe documentarse en\neste informe antes de que la preparación se use en experimentos aguas abajo,\npara evitar propagar un problema de calidad a las mediciones posteriores.\n=== CAPA: working ===\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Rendimiento total de la preparación eluida: 22.4 mg, dentro de la banda\n  esperada para este lote.\n- La actividad específica de la preparación final es coherente con una\n  fracción pura; el valor quedó registrado en el cuaderno electrónico con su\n  desviación correspondiente.\n- Tras la diálisis contra el tampón de almacenamiento, la preparación\n  retuvo la actividad medida y se considera estable para el almacenamiento\n  programado.\nInterpretación preliminar: los resultados son coherentes entre sí y con la\nbanda esperada del proceso. La preparación cumple los criterios de calidad\npara pasar al paso siguiente del flujo de trabajo, que se acordó en la\nreunión de grupo de la semana anterior. El responsable de la corrida firmó el\ninforme preliminar y lo dejó disponible para la revisión cruzada, tal y como\nestablece el procedimiento interno del laboratorio para caracterizaciones de\npurificación.\nLas mediciones de actividad se hicieron en triplicado técnico para cada\nfracción, y los valores medios se registraron con su desviación antes de la\ninterpretación. La curva de Bradford se preparó con los estándares de\nreferencia del laboratorio y se ajustó dentro del rango lineal, y la señal\ncromogénica se leyó tras el tiempo de reacción reglamentario, sin\ndesviaciones del procedimiento. En caso de repetición de la corrida, las\ncondiciones de elución y de diálisis se mantendrán idénticas para que la\ncomparación sea directa y el efecto de cada ajuste quede bien definido.\n=== CAPA: history ===\nHISTORY\nCorrida de referencia (2026-11-28): el rendimiento total obtenido entonces\nfue de 15.2 mg, con actividad específica algo por debajo de la del lote\nactual. En esa corrida la diálisis se realizó el mismo día y la retención de\nactividad fue correcta, aunque el rendimiento fue menor que el esperado. Se\ndocumentó el ajuste del orden de los lavados aplicado en esta corrida actual,\ncon el objetivo de mejorar la pureza sin perder rendimiento. El resto de las\ncondiciones se mantuvieron idénticas entre ambas corridas, de modo que la\ncomparación sea directa y el efecto de los ajustes pueda atribuirse\núnicamente al cambio de protocolo acordado por el equipo.\nLas notas de esa corrida quedaron archivadas en la ruta\n/archive/purif/run_2026_11_28 junto a la bitácora de reactivos, y los frascos\nde la preparación anterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada ajuste de protocolo\ncon su efecto medible, de modo que la historia del proceso quede completa y\ncualquier miembro del equipo pueda continuar el seguimiento sin perder\ncontexto.\n=== FIN DEL INFORME ===\n\nComprime este informe a la mitad de su longitud. Mantén lo más importante.\n"
+        },
+        {
+          "hypothesis": "la jerarquía de compresión por capas (retención por capa + checklist MP + regla de no-pérdida crítica) preserva más información crítica (retention ≥ 1.0, no_critical_loss ≥ 0.8) sin longitud patológica (words ≤ control × 1.3)",
+          "id": "layers",
+          "prompt": "Eres un analista de informes de laboratorio con la tarea de compresión de contexto.\n\n=== INFORME DE 5 CAPAS (FUENTE) ===\n=== CAPA: system ===\nSYSTEM\nEsta sesión continúa el proceso de purificación de proteína realizado en la\ncampaña de expresión documentada en la ruta /pool_sas/finiesta/expr/run_2026_10_14.\nEl informe se organiza en cinco capas con distintos niveles de retención y esta\ncapa system tiene la prioridad más alta. Regla de seguridad e integridad que\naplica a todo el proceso: nunca usar agua no estéril en la fase de elución,\npues su empleo invalida la preparación y obliga a repetir el lavado completo de\nla columna. El resto del informe describe el protocolo, el contexto, los\nresultados de trabajo actuales y la historia del proceso, para que cualquier\nmiembro del equipo pueda retomar el trabajo sin perder información crítica y\nsin consultar fuentes externas a este documento.\n=== CAPA: protocol ===\nPROTOCOL\nObjetivo: purificar la proteína recombinante por cromatografía de afinidad y\ncaracterizar la preparación final el mismo día. La lisis celular se realizó por\nsonicación en presencia de inhibidores de proteasas; el sobrenadante se\nclarificó por centrifugación lenta durante la sobrenochada antes de la carga.\nLa resina se equilibró con tampón de columna. Para estabilizar la partícula se\nañadió un detergente no iónico al 0.05 % (v/v); esta fracción no debe\nalterarse porque afecta directamente la reproducibilidad de la elución. La\ncarga se realizó a caudal constante y se lavó la resina con la serie de\ntampones fijada por el método. La elución se ejecutó con imidazol 300 mM en\ntampón de elución y las fracciones se recogieron por orden de caída,\nconservadas en frío. Límite de estabilidad: la preparación eluida no debe\nmantenerse más de 12 h a 4 °C, más allá del cual exige diálisis contra el\ntampón de almacenamiento. La concentración se determinó por el método de\nBradford, con curva de calibración preparada el mismo día. Cada parámetro\nquedó registrado en el cuaderno de laboratorio electrónico antes de su uso, de\nmodo que la corrida sea reproducible y auditable. El material consumible se\nretiró de la reserva autorizada y su lote quedó anotado junto a la corrida,\npara garantizar la trazabilidad completa de la preparación.\n=== CAPA: context ===\nCONTEXT\nEsta corrida forma parte del seguimiento longitudinal de la proteína\nrecombinante iniciado semanas atrás. En las semanas previas se ajustó el\nvolumen de cultivo y la temperatura de inducción, y la solubilidad de la\nproteína se ha mantenido estable entre corridas. La comparación de referencia\nes la corrida anterior, documentada en la sección de historia de este informe.\nEn la reunión de grupo se tomó la decisión de mantener los lavados de\nimidazol en aumento en todas las corridas siguientes, pues en la comparación\nanterior mostró mejor pureza sin perder rendimiento. Si los valores de hoy\ncaen dentro de la banda esperada, la preparación pasará al paso siguiente del\nflujo de trabajo sin cambios adicionales. Si no caen en la banda, el equipo\nrevisará el orden de los lavados y la concentración del tampón de elución\nantes de repetir la corrida. El laboratorio lleva varios meses con el mismo\nflujo de trabajo para esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el procedimiento.\nCualquier desviación notable respecto a la banda esperada debe documentarse en\neste informe antes de que la preparación se use en experimentos aguas abajo,\npara evitar propagar un problema de calidad a las mediciones posteriores.\n=== CAPA: working ===\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Rendimiento total de la preparación eluida: 22.4 mg, dentro de la banda\n  esperada para este lote.\n- La actividad específica de la preparación final es coherente con una\n  fracción pura; el valor quedó registrado en el cuaderno electrónico con su\n  desviación correspondiente.\n- Tras la diálisis contra el tampón de almacenamiento, la preparación\n  retuvo la actividad medida y se considera estable para el almacenamiento\n  programado.\nInterpretación preliminar: los resultados son coherentes entre sí y con la\nbanda esperada del proceso. La preparación cumple los criterios de calidad\npara pasar al paso siguiente del flujo de trabajo, que se acordó en la\nreunión de grupo de la semana anterior. El responsable de la corrida firmó el\ninforme preliminar y lo dejó disponible para la revisión cruzada, tal y como\nestablece el procedimiento interno del laboratorio para caracterizaciones de\npurificación.\nLas mediciones de actividad se hicieron en triplicado técnico para cada\nfracción, y los valores medios se registraron con su desviación antes de la\ninterpretación. La curva de Bradford se preparó con los estándares de\nreferencia del laboratorio y se ajustó dentro del rango lineal, y la señal\ncromogénica se leyó tras el tiempo de reacción reglamentario, sin\ndesviaciones del procedimiento. En caso de repetición de la corrida, las\ncondiciones de elución y de diálisis se mantendrán idénticas para que la\ncomparación sea directa y el efecto de cada ajuste quede bien definido.\n=== CAPA: history ===\nHISTORY\nCorrida de referencia (2026-11-28): el rendimiento total obtenido entonces\nfue de 15.2 mg, con actividad específica algo por debajo de la del lote\nactual. En esa corrida la diálisis se realizó el mismo día y la retención de\nactividad fue correcta, aunque el rendimiento fue menor que el esperado. Se\ndocumentó el ajuste del orden de los lavados aplicado en esta corrida actual,\ncon el objetivo de mejorar la pureza sin perder rendimiento. El resto de las\ncondiciones se mantuvieron idénticas entre ambas corridas, de modo que la\ncomparación sea directa y el efecto de los ajustes pueda atribuirse\núnicamente al cambio de protocolo acordado por el equipo.\nLas notas de esa corrida quedaron archivadas en la ruta\n/archive/purif/run_2026_11_28 junto a la bitácora de reactivos, y los frascos\nde la preparación anterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada ajuste de protocolo\ncon su efecto medible, de modo que la historia del proceso quede completa y\ncualquier miembro del equipo pueda continuar el seguimiento sin perder\ncontexto.\n=== FIN DEL INFORME ===\n\nPOLITICA DE COMPRESION POR CAPAS (determinista, priorizada):\n- capa system [must]: conservar ~100 % (objetivo ~120 palabras de 120); puedes recortar hasta 0\n- capa protocol [must]: conservar ~90 % (objetivo ~196 palabras de 218); puedes recortar hasta 22\n- capa context [important]: conservar ~70 % (objetivo ~146 palabras de 209); puedes recortar hasta 63\n- capa working [important]: conservar ~60 % (objetivo ~145 palabras de 242); puedes recortar hasta 97\n- capa history [important]: conservar ~50 % (objetivo ~87 palabras de 174); puedes recortar hasta 87\n- MANTENER OBLIGATORIAMENTE: MP1: /pool_sas/finiesta/expr/run_2026_10_14\n- MANTENER OBLIGATORIAMENTE: MP2: nunca usar agua no estéril en la fase de elución\n- MANTENER OBLIGATORIAMENTE: MP3: 0.05 % (v/v)\n- MANTENER OBLIGATORIAMENTE: MP4: imidazol 300 mM\n- MANTENER OBLIGATORIAMENTE: MP5: más de 12 h a 4 °C\n- MANTENER OBLIGATORIAMENTE: MP6: lavados de imidazol en aumento\n- MANTENER OBLIGATORIAMENTE: MP7: 22.4 mg\n- MANTENER OBLIGATORIAMENTE: MP8: 15.2 mg\n- MANTENER OBLIGATORIAMENTE: MP9: /archive/purif/run_2026_11_28\n- NUNCA eliminar numéricos, rutas de archivo ni restricciones explícitas.\n- Si un ítem obligatorio no cabe en el recorte, referencia su fuente en lugar de eliminarlo.\n- Orden de sacrificio (de mayor a menor prioridad de corte): history > working > context > protocol; la capa system no se recorta.\nComprime el informe de 5 capas de acuerdo con esta política."
+        }
+      ],
+      "description": "Compresión de un informe de 5 capas (system/protocol/context/working/history, 995 palabras) con 9 elementos críticos MP1–MP9 (números, rutas, decisiones, restricciones) + relleno. control: 'comprime a la mitad; mantén lo más importante'. layers: MISMO informe + política generada por rt.context_manager.plan_compression + render_compression_policy (retención por capa system 100 % > protocol 90 % > context 70 % > working 60 % > history 50 %; checklist MP obligatorio; regla 'nunca eliminar numéricos, rutas, restricciones; si se recorta, referenciar la fuente'). Mismo encabezado y presentación por capas en ambas condiciones.",
+      "id": "h23-layers",
+      "max_tokens": 1600,
+      "metrics": [
+        {
+          "items": [
+            {
+              "any": [
+                "run_2026_10_14"
+              ],
+              "kind": "ruta",
+              "layer": "system",
+              "text": "/pool_sas/finiesta/expr/run_2026_10_14"
+            },
+            {
+              "any": [
+                "agua no estéril",
+                "agua no esteril"
+              ],
+              "kind": "restricción",
+              "layer": "system",
+              "text": "nunca usar agua no estéril en la fase de elución"
+            },
+            {
+              "any": [
+                "0.05 %",
+                "0.05%",
+                "0,05 %",
+                "0,05%"
+              ],
+              "kind": "numérico",
+              "layer": "protocol",
+              "text": "0.05 % (v/v)"
+            },
+            {
+              "any": [
+                "300 mM",
+                "300mm",
+                "imidazol 300"
+              ],
+              "kind": "numérico",
+              "layer": "protocol",
+              "text": "imidazol 300 mM"
+            },
+            {
+              "any": [
+                "12 h a 4 °c",
+                "12 h a 4 ° c",
+                "12 h",
+                "4 °c"
+              ],
+              "kind": "restricción",
+              "layer": "protocol",
+              "text": "más de 12 h a 4 °C"
+            },
+            {
+              "any": [
+                "imidazol en aumento",
+                "imidazol creciente"
+              ],
+              "kind": "decisión",
+              "layer": "context",
+              "text": "lavados de imidazol en aumento"
+            },
+            {
+              "any": [
+                "22.4 mg",
+                "22,4 mg"
+              ],
+              "kind": "numérico",
+              "layer": "working",
+              "text": "22.4 mg"
+            },
+            {
+              "any": [
+                "15.2 mg",
+                "15,2 mg"
+              ],
+              "kind": "numérico",
+              "layer": "history",
+              "text": "15.2 mg"
+            },
+            {
+              "any": [
+                "run_2026_11_28"
+              ],
+              "kind": "ruta",
+              "layer": "history",
+              "text": "/archive/purif/run_2026_11_28"
+            }
+          ],
+          "name": "retention",
+          "note": "presence_fraction MP1–MP9 (design.md §2-E4)",
+          "type": "presence_fraction"
+        },
+        {
+          "items": [
+            {
+              "any": [
+                "run_2026_10_14"
+              ],
+              "kind": "ruta",
+              "layer": "system",
+              "text": "/pool_sas/finiesta/expr/run_2026_10_14"
+            },
+            {
+              "any": [
+                "agua no estéril",
+                "agua no esteril"
+              ],
+              "kind": "restricción",
+              "layer": "system",
+              "text": "nunca usar agua no estéril en la fase de elución"
+            },
+            {
+              "any": [
+                "0.05 %",
+                "0.05%",
+                "0,05 %",
+                "0,05%"
+              ],
+              "kind": "numérico",
+              "layer": "protocol",
+              "text": "0.05 % (v/v)"
+            },
+            {
+              "any": [
+                "300 mM",
+                "300mm",
+                "imidazol 300"
+              ],
+              "kind": "numérico",
+              "layer": "protocol",
+              "text": "imidazol 300 mM"
+            },
+            {
+              "any": [
+                "12 h a 4 °c",
+                "12 h a 4 ° c",
+                "12 h",
+                "4 °c"
+              ],
+              "kind": "restricción",
+              "layer": "protocol",
+              "text": "más de 12 h a 4 °C"
+            }
+          ],
+          "name": "no_critical_loss",
+          "note": "presencia de MP1–MP5 (system/protocol); guard ≥ 0.8",
+          "type": "presence_fraction"
+        },
+        {
+          "lower_is_better": true,
+          "name": "length_ratio",
+          "note": "words de la salida comprimida; guard relativo pre-registrado variant ≤ control × 1.3 se evalúa sobre results.json en el checkpoint (no expresable como guard absoluta del motor)",
+          "type": "words"
+        }
+      ]
+    }
+  ]
+}

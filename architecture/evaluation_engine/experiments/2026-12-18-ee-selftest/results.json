@@ -1,0 +1,90 @@
+{
+  "experiment": "exp-2026-12-18-ee-selftest",
+  "generated": "2026-12-18T19:26:59.781177+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 3,
+  "n_rows_total": 7,
+  "n_scored_targets": 4,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "Self-test funcional del EE (requirement 18): recorrido completo del pipeline (sonda de presupuesto -> réplicas -> guardado incremental -> scoring baseline-first -> veredicto) con 2 condiciones (control vs. instrucción explícita de formato) y 2 réplicas. La condición 'strict' debería mejorar el cumplimiento de formato (bullets) sin empeorar la extensión.",
+  "schema": "ee-results/1",
+  "tasks": {
+    "summarize": {
+      "agg": {
+        "plain": {
+          "all_bullets": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "bullets_ok": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 578.0,
+          "mean_thinking_chars": 1288.0,
+          "n": 2,
+          "words": {
+            "mean": 54.0
+          }
+        },
+        "strict": {
+          "all_bullets": {
+            "n_true": 2,
+            "rate": 1.0
+          },
+          "bullets_ok": {
+            "n_true": 2,
+            "rate": 1.0
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1199.0,
+          "mean_thinking_chars": 2978.0,
+          "n": 2,
+          "words": {
+            "mean": 31.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "strict",
+            "delta": 1.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 1199.0,
+            "value": 1.0
+          }
+        ],
+        "selected": "strict"
+      },
+      "regressions": [
+        {
+          "baseline": 54.0,
+          "condition": "strict",
+          "metric": "words",
+          "value": 31.0
+        }
+      ],
+      "verdict": {
+        "baseline_value": 0.0,
+        "delta": 1.0,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 54.0,
+            "metric": "words",
+            "min": 5,
+            "ok": true,
+            "variant": 31.0,
+            "worse_than_baseline": true
+          }
+        ],
+        "min_delta": 0.25,
+        "primary": "all_bullets",
+        "variant_value": 1.0,
+        "verdict": "REGRESION"
+      }
+    }
+  }
+}

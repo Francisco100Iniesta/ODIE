@@ -1,0 +1,176 @@
+{
+  "calls_used": 24,
+  "done": {
+    "rb-complex-kinetics|think_false_body|1": {
+      "attempt": 1,
+      "calls_total": 20,
+      "ts": "2026-12-20T10:33:33.248645+00:00",
+      "wall_s": 6.251
+    },
+    "rb-complex-kinetics|think_false_body|2": {
+      "attempt": 1,
+      "calls_total": 21,
+      "ts": "2026-12-20T10:33:41.098011+00:00",
+      "wall_s": 7.848
+    },
+    "rb-complex-kinetics|think_false_body|3": {
+      "attempt": 1,
+      "calls_total": 22,
+      "ts": "2026-12-20T10:33:49.291704+00:00",
+      "wall_s": 8.192
+    },
+    "rb-complex-kinetics|think_false_body|4": {
+      "attempt": 1,
+      "calls_total": 23,
+      "ts": "2026-12-20T10:33:55.610526+00:00",
+      "wall_s": 6.318
+    },
+    "rb-complex-kinetics|think_false_body|5": {
+      "attempt": 1,
+      "calls_total": 24,
+      "ts": "2026-12-20T10:34:03.899330+00:00",
+      "wall_s": 8.287
+    },
+    "rb-complex-kinetics|think_on|1": {
+      "attempt": 1,
+      "calls_total": 14,
+      "ts": "2026-12-20T10:32:18.545254+00:00",
+      "wall_s": 41.502
+    },
+    "rb-complex-kinetics|think_on|2": {
+      "attempt": 1,
+      "calls_total": 15,
+      "ts": "2026-12-20T10:32:30.096877+00:00",
+      "wall_s": 11.55
+    },
+    "rb-complex-kinetics|think_on|3": {
+      "attempt": 1,
+      "calls_total": 16,
+      "ts": "2026-12-20T10:32:49.388877+00:00",
+      "wall_s": 19.291
+    },
+    "rb-complex-kinetics|think_on|4": {
+      "attempt": 1,
+      "calls_total": 17,
+      "ts": "2026-12-20T10:33:02.158556+00:00",
+      "wall_s": 12.768
+    },
+    "rb-complex-kinetics|think_on|5": {
+      "attempt": 1,
+      "calls_total": 18,
+      "ts": "2026-12-20T10:33:18.518574+00:00",
+      "wall_s": 16.359
+    },
+    "rb-simple-trains|think_false_body|1": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-20T10:28:02.305268+00:00",
+      "wall_s": 21.951
+    },
+    "rb-simple-trains|think_false_body|2": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-20T10:28:28.013703+00:00",
+      "wall_s": 25.707
+    },
+    "rb-simple-trains|think_false_body|3": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-20T10:29:12.500469+00:00",
+      "wall_s": 44.485
+    },
+    "rb-simple-trains|think_false_body|4": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-20T10:29:50.426862+00:00",
+      "wall_s": 37.925
+    },
+    "rb-simple-trains|think_false_body|5": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-20T10:30:38.811443+00:00",
+      "wall_s": 48.383
+    },
+    "rb-simple-trains|think_on|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-20T10:26:20.971824+00:00",
+      "wall_s": 15.653
+    },
+    "rb-simple-trains|think_on|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-20T10:26:35.295040+00:00",
+      "wall_s": 14.322
+    },
+    "rb-simple-trains|think_on|3": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-20T10:26:52.953211+00:00",
+      "wall_s": 17.656
+    },
+    "rb-simple-trains|think_on|4": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-20T10:27:03.142936+00:00",
+      "wall_s": 10.188
+    },
+    "rb-simple-trains|think_on|5": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-20T10:27:20.070365+00:00",
+      "wall_s": 16.926
+    }
+  },
+  "experiment": "exp-2026-12-18-phase4-2-e7",
+  "probed": {
+    "rb-complex-kinetics|think_false_body": {
+      "est_tokens": 732.0,
+      "num_predict": 915,
+      "probe_budgets": [
+        1600
+      ],
+      "probe_calls": 1,
+      "response_chars": 2196,
+      "thinking_chars": 0,
+      "ts": "2026-12-20T10:33:26.995250+00:00"
+    },
+    "rb-complex-kinetics|think_on": {
+      "est_tokens": 1382.0,
+      "num_predict": 1728,
+      "probe_budgets": [
+        1600
+      ],
+      "probe_calls": 1,
+      "response_chars": 555,
+      "thinking_chars": 3591,
+      "ts": "2026-12-20T10:31:37.041350+00:00"
+    },
+    "rb-simple-trains|think_false_body": {
+      "est_tokens": 1004.3,
+      "num_predict": 1256,
+      "probe_budgets": [
+        1600
+      ],
+      "probe_calls": 1,
+      "response_chars": 3013,
+      "thinking_chars": 0,
+      "ts": "2026-12-20T10:27:40.352321+00:00"
+    },
+    "rb-simple-trains|think_on": {
+      "est_tokens": 674.0,
+      "num_predict": 843,
+      "probe_budgets": [
+        1600
+      ],
+      "probe_calls": 1,
+      "response_chars": 1092,
+      "thinking_chars": 930,
+      "ts": "2026-12-20T10:26:05.316463+00:00"
+    }
+  },
+  "run_id": "20261220T102557Z",
+  "started": "2026-12-20T10:25:57.063413+00:00",
+  "updated": "2026-12-20T10:34:03.898733+00:00",
+  "wall_used_s": 486.791
+}

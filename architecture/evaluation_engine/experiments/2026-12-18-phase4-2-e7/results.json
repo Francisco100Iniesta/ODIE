@@ -1,0 +1,166 @@
+{
+  "experiment": "exp-2026-12-18-phase4-2-e7",
+  "generated": "2026-12-20T10:45:27.794112+00:00",
+  "n_failed_targets": 2,
+  "n_probe_rows": 4,
+  "n_rows_total": 24,
+  "n_scored_targets": 20,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "RB (design.md §2-E7): razonamiento adaptativo — simple: thinking OFF permitido SOLO con paridad de calidad (±0.2) + confirmación del control (thinking_chars ≈ 0); compleja: thinking ON obligatorio (calidad ≥ velocidad). 2 tareas (simple trains = prompt 4.1 verbatim, GT 10:24; compleja cinética Michaelis-Menten multi-paso Vmax/Km + conversión de unidades + justificación ≥2 pasos, GT Vmax 60 umol/min = 1000 nmol/s / Km 2 uM = 2000 nM) × 2 condiciones (think_on baseline sin extra; think_false_body extra {think:false} — hallazgo 4.1) = 4 (tarea,condición). Rutina 4.2 consumida en vivo: rt.reasoning_budget.classify_complexity + think_policy (la política extra_body de la rutina ES el mapeo de condiciones: simple→{think:false} con quality_gate parity_check; complex→{} con ON obligatorio). Aceptación pre-registrada (a)+(b) y operacionalización en el motor declaradas en el build (simple: primaria thinking_chars lower min_delta 50 + guard ans_correct tol 0.2; compleja: primaria ans_correct higher min_delta 0, sin guards). Presupuesto (design.md §3): 4 sondas + 20 réplicas = 24 llamadas ≤ max_calls 28, max_wall 3600 s, num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000, regla anti-bucle E4. Riesgos documentados: cumplimiento VACUO de (a)/(b) (techo del control, mecanismo E1–E5) → NULO según §4; se declara, no se parchea. Verificación de niveles: thinking_chars por condición; backend admite think:false en body (sí) y no_think en options (no — 4.1, re-verificado en vivo); OpenCode no expone `extra` por skill → limitación de control documentada.",
+  "schema": "ee-results/1",
+  "tasks": {
+    "rb-complex-kinetics": {
+      "agg": {
+        "think_false_body": {
+          "ans_correct": {
+            "n_true": 1,
+            "rate": 0.2
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 839.4,
+          "mean_thinking_chars": 0.0,
+          "n": 5,
+          "thinking_chars": {
+            "mean": 0.0
+          },
+          "wall_s": {
+            "mean": 7.0
+          },
+          "words": {
+            "mean": 328.0
+          }
+        },
+        "think_on": {
+          "ans_correct": {
+            "n_true": 3,
+            "rate": 0.6
+          },
+          "empty_rate": 0.2,
+          "mean_completion_tokens": 1495.0,
+          "mean_thinking_chars": 3223.8,
+          "n": 5,
+          "thinking_chars": {
+            "mean": 3223.8
+          },
+          "wall_s": {
+            "mean": 19.8
+          },
+          "words": {
+            "mean": 124.2
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "think_on",
+            "delta": 0.4,
+            "empty_rate": 0.2,
+            "mean_completion_tokens": 1495.0,
+            "value": 0.6
+          }
+        ],
+        "selected": "think_on"
+      },
+      "regressions": [
+        {
+          "baseline": 328.0,
+          "condition": "think_on",
+          "metric": "words",
+          "value": 124.2
+        }
+      ],
+      "verdict": {
+        "baseline_value": 0.2,
+        "delta": 0.4,
+        "direction": "higher",
+        "guards": [],
+        "min_delta": 0.0,
+        "primary": "ans_correct",
+        "variant_value": 0.6,
+        "verdict": "SOPORTADA"
+      }
+    },
+    "rb-simple-trains": {
+      "agg": {
+        "think_false_body": {
+          "ans_correct": {
+            "n_true": 3,
+            "rate": 0.6
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1143.0,
+          "mean_thinking_chars": 0.0,
+          "n": 5,
+          "thinking_chars": {
+            "mean": 0.0
+          },
+          "wall_s": {
+            "mean": 35.0
+          },
+          "words": {
+            "mean": 561.6
+          }
+        },
+        "think_on": {
+          "ans_correct": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "empty_rate": 0.2,
+          "mean_completion_tokens": 843.0,
+          "mean_thinking_chars": 1319.4,
+          "n": 5,
+          "thinking_chars": {
+            "mean": 1319.4
+          },
+          "wall_s": {
+            "mean": 14.4
+          },
+          "words": {
+            "mean": 110.8
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "think_false_body",
+            "delta": 1319.4,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 1143.0,
+            "value": 0.0
+          }
+        ],
+        "selected": "think_false_body"
+      },
+      "regressions": [
+        {
+          "baseline": 1319.4,
+          "condition": "think_false_body",
+          "metric": "thinking_chars",
+          "value": 0.0
+        }
+      ],
+      "verdict": {
+        "baseline_value": 1319.4,
+        "delta": 1319.4,
+        "direction": "lower",
+        "guards": [
+          {
+            "baseline": 0.0,
+            "metric": "ans_correct",
+            "min": null,
+            "ok": true,
+            "variant": 0.6,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 50.0,
+        "primary": "thinking_chars",
+        "variant_value": 0.0,
+        "verdict": "SOPORTADA"
+      }
+    }
+  }
+}

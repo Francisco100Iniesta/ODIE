@@ -1,0 +1,7 @@
+7a022c46fa474bd7241774831f35af79961376b126eb5fb67d885d6deda5f788  .opencode/agents/master-orchestrator-v2.2.md
+ROLLBACK-OK: agente ausente de .opencode/agents/
+total 0
+drwxrwxr-x. 2 finiesta finiesta 10 dic 21 23:17 .
+drwxrwxr-x. 3 finiesta finiesta 28 dic 21 23:09 ..
+RESTORE-OK: agente restaurado
+7a022c46fa474bd7241774831f35af79961376b126eb5fb67d885d6deda5f788  .opencode/agents/master-orchestrator-v2.2.md

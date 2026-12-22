@@ -1,0 +1,118 @@
+{
+  "config_baseline_v22": {
+    "entries": 6,
+    "mismatches": [],
+    "note": "RT-5: sha256 de configs v2.2 invariable (re-verificado en adjudicación, pre y post kill-switch)",
+    "ok": 6,
+    "source": "evaluation_engine/experiments/2026-12-21-phase4-4-6/freeze_446.json"
+  },
+  "frozen": [
+    {
+      "path": "evaluation_engine/experiments/2026-12-21-phase4-5-impl/phase45.json",
+      "sha256": "09616548d6fc3548adb6197a79eba8d1bbc7c2e222d80184e980a7fa49b6b5d8",
+      "size_bytes": 153245,
+      "tag": "45_experiment"
+    },
+    {
+      "path": "evaluation_engine/experiments/2026-12-21-phase4-5-impl/decisions.json",
+      "sha256": "158c91270f6ef398553d3372603947edd60faa66464b2186f299957392281f0c",
+      "size_bytes": 31765,
+      "tag": "45_decisions"
+    },
+    {
+      "path": "evaluation_engine/experiments/2026-12-21-phase4-5-impl/brief.json",
+      "sha256": "a4c9903720a87a7f00d1411224b545d339ecabfc2dc9fb63563dbcacd26c4bd7",
+      "size_bytes": 2193,
+      "tag": "45_brief_rt3"
+    },
+    {
+      "path": "evaluation_engine/experiments/2026-12-21-phase4-5-impl/session_log.jsonl",
+      "sha256": "035362da7b640921361d28b9141801c5ce919234fbd72fd63d175bfcfdcdce98",
+      "size_bytes": 7081,
+      "tag": "45_session_log"
+    },
+    {
+      "path": "evaluation_engine/experiments/2026-12-21-phase4-5-impl/build_experiment.py",
+      "sha256": "c7bba5f85f17d67fffbb73e502d513cdd4bc58607127cd801f5ac513a0e6cebc",
+      "size_bytes": 32664,
+      "tag": "45_builder"
+    },
+    {
+      "path": "benchmarks/2026-12-21-phase4-5/design.md",
+      "sha256": "ea9eb209bec26fc61d33bc4fd3aefebe3ffb9005cfd4c690b4290c26a32de9a3",
+      "size_bytes": 20209,
+      "tag": "45_design"
+    },
+    {
+      "path": "benchmarks/2026-12-21-phase4-5/registry_v0.1.json",
+      "sha256": "8bb9d4cde108a7b11e2805893691c8adfadebc434e3bdbf2ec9dae647f2ade9f",
+      "size_bytes": 2943,
+      "tag": "45_registry_capreg01"
+    },
+    {
+      "path": "../../../../home/finiesta/.config/opencode/agents/architect.md",
+      "sha256": "ab2628e1f81e58617a051bb276fedbc564a800208bd0598984a2771bb4e6e709",
+      "size_bytes": 4177,
+      "tag": "45_baseline_agent_rq10"
+    },
+    {
+      "path": "router/__init__.py",
+      "sha256": "270a32235aab4afb4c4cf79b0f772b33437e93bd4818b72230f247d319a55ee3",
+      "size_bytes": 1416,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/classifier.py",
+      "sha256": "1ddae8b25306683640b9a9c67adf17e50941dd05cce3570686d3958bda4c73aa",
+      "size_bytes": 5045,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/common.py",
+      "sha256": "e2bdb1cc9ca2babe5c80e1b3672974476b5580b67a8d23ed98f42abe654111bb",
+      "size_bytes": 3816,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/frontier.py",
+      "sha256": "d89b5e9166f991a6cf9f07b4c08f7a4cf8fcd82013e69b4cf4775b9765a89825",
+      "size_bytes": 5012,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/guardrails.py",
+      "sha256": "a7bcb625b22594dd2aa3216caee82fe915b21c862a67c416aeb04cbf2a71d9e6",
+      "size_bytes": 5898,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/handoff.py",
+      "sha256": "0c5ec52f1ac43864580d1a1788a6fb8dc359e5d37c8e0b3935f97f439cfd3233",
+      "size_bytes": 10254,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/policy.py",
+      "sha256": "8f4b7da5bf7c68e9547c6526e68c664932e7ef06bb066622706a449621af20f7",
+      "size_bytes": 7972,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/registry.py",
+      "sha256": "0fb7b1ea43f2b13de70f89858573c6d645e06d4d77dcb74de7f0afa9181893e5",
+      "size_bytes": 6511,
+      "tag": "45_router"
+    },
+    {
+      "path": "router/router.py",
+      "sha256": "5d0239340b3642304da062b42b5407f17a8994e4f1d9f485aa1a673ecd3a7ef6",
+      "size_bytes": 12483,
+      "tag": "45_router"
+    }
+  ],
+  "frozen_at": "2026-12-21T23:38:26.556203+00:00",
+  "phase": "4.5",
+  "pre_registration": "docstring de build_experiment.py (specs, condiciones, presupuestos, RT-1…RT-6, guards) — congelado con el builder",
+  "regla": "design 4.5 §10: experiment.json + registry congelados (sha256) ANTES de la primera llamada; un solo pase; raw.jsonl inmutable; baseline RQ10 en paralelo.",
+  "stage": "validacion-impl (sub-fase 3/3)"
+}

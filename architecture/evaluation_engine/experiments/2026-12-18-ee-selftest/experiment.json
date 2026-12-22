@@ -1,0 +1,60 @@
+{
+  "schema": "ee-exp/1",
+  "id": "exp-2026-12-18-ee-selftest",
+  "purpose": "Self-test funcional del EE (requirement 18): recorrido completo del pipeline (sonda de presupuesto -> réplicas -> guardado incremental -> scoring baseline-first -> veredicto) con 2 condiciones (control vs. instrucción explícita de formato) y 2 réplicas. La condición 'strict' debería mejorar el cumplimiento de formato (bullets) sin empeorar la extensión.",
+  "created": "2026-12-18",
+  "backend": { "provider": "ollama", "model": "qwen3.8:27b", "endpoint": "generate" },
+  "sampling": { "temperature": 0.0, "seed": 42 },
+  "replicas": 2,
+  "tasks": [
+    {
+      "id": "summarize",
+      "description": "Resumen de un texto corto en bullets. 'plain' pide bullets sin especificar; 'strict' exige formato y longitud por línea.",
+      "max_tokens": 500,
+      "baseline_condition": "plain",
+      "conditions": [
+        {
+          "id": "plain",
+          "hypothesis": "sin instrucción explícita: el modelo emite bullets o prosa (cumplimiento parcial)",
+          "prompt": "Resume el siguiente texto en 3 líneas con viñeta inicial:\n\nMicrobenchmark de 2026-12-18 sobre qwen3.8:27b local (Ollama 0.40.23, Q4_K_M, 27.3B, 100% VRAM, ventana servida 131072). Hallazgos principales: el modelo es thinking-model y el thinking consume el mismo presupuesto num_predict que la respuesta final (26 de 40 réplicas vacías con budgets 250-900); think:false es ignorado y no_think solo acorta el thinking; la tasa de error de tool-calling en tareas simples fue 0/6 en H12 y las secuencias de lectura/escritura se comportaron según lo esperado en H13. Los artefactos quedaron en benchmarks/microtests/2026-12-18-h12-h13-h22-h23/."
+        },
+        {
+          "id": "strict",
+          "hypothesis": "con instrucción explícita de formato: cumplimiento de bullets y longitud debería aumentar",
+          "prompt": "Resume el siguiente texto en 3 líneas con viñeta inicial:\n\nMicrobenchmark de 2026-12-18 sobre qwen3.8:27b local (Ollama 0.40.23, Q4_K_M, 27.3B, 100% VRAM, ventana servida 131072). Hallazgos principales: el modelo es thinking-model y el thinking consume el mismo presupuesto num_predict que la respuesta final (26 de 40 réplicas vacías con budgets 250-900); think:false es ignorado y no_think solo acorta el thinking; la tasa de error de tool-calling en tareas simples fue 0/6 en H12 y las secuencias de lectura/escritura se comportaron según lo esperado en H13. Los artefactos quedaron en benchmarks/microtests/2026-12-18-h12-h13-h22-h23/.\n\nFORMATO OBLIGATORIO: exactamente 3 líneas; cada línea debe empezar con '- '; cada línea debe tener como máximo 14 palabras; no escribas nada antes ni después de esas 3 líneas."
+        }
+      ],
+      "metrics": [
+        {
+          "name": "bullets_ok",
+          "type": "format_ok",
+          "required": ["^\\s*- "],
+          "min_lines": 3
+        },
+        {
+          "name": "all_bullets",
+          "type": "format_ok",
+          "all_lines_match": "^\\s*- "
+        },
+        { "name": "words", "type": "words" }
+      ],
+      "comparison": {
+        "primary": "all_bullets",
+        "baseline": "plain",
+        "variant": "strict",
+        "direction": "higher",
+        "min_delta": 0.25,
+        "guards": [
+          { "metric": "words", "min": 5, "tolerance": 0 }
+        ]
+      }
+    }
+  ],
+  "budget": {
+    "max_calls": 10,
+    "max_wall_seconds": 1800,
+    "stop_loss_consecutive_errors": 3,
+    "hard_max_tokens_per_call": 1500,
+    "min_probe_tokens": 500
+  }
+}

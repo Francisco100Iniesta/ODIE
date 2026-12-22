@@ -1,0 +1,587 @@
+{
+  "engine_version": "0.2.0",
+  "experiment": "exp-2026-12-21-phase4-4-6",
+  "generated": "2026-12-21T19:23:24.971255+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 14,
+  "n_rows_total": 64,
+  "n_scored_targets": 50,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "Fase 4.4.6 — validación focalizada N2 (formato): candidato v2.2 = v2.1 + cláusula de cierre de última etiqueta (corrección mínima del único FALLO 4.4.5: N2 resource_fmt 0.6667 < 0.8; design 4.4.6 §3, D12). 2 condiciones (baseline_architect intacta, re-corrida para paridad del motor; candidate_master_v2_2 a evaluar) sobre las MISMAS 6 tareas N1–N6 de 4.4.4/4.4.5 (texto importado del módulo 4.4.4: paridad byte a byte). N2 = 10 réplicas/condición (mandato 4, design 4.4.6 §4); N1/N3/N4/N5/N6 = 3 (paridad 4.4.5). Motor EE 0.2.0 (congelado). Criterios (design 4.4.6 §6): F1 N2 resource_fmt ≥ 0.8 Y 0 FALLO en guards de formato N1–N6 Y ≥5/6 primarios Δ≥−0.1. v2.1/v2/v1 intactos (controles); baseline v0-20261218 y config global verificados pre/post. SIN Track B (el gate determinista es externo al LLM, no lo toca v2.2; su evidencia 4.4.5 T0–T5 sigue vigente — design 4.4.6 §4/§6-U).",
+  "schema": "ee-results/1",
+  "tasks": {
+    "n1-route-level": {
+      "agg": {
+        "baseline_architect": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2846.0,
+          "mean_thinking_chars": 7435.7,
+          "n": 3,
+          "over_deleg": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "route_fmt": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "route_level": {
+            "mean": 0.7917
+          },
+          "words": {
+            "mean": 446.3333
+          }
+        },
+        "candidate_master_v2_2": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2337.3,
+          "mean_thinking_chars": 5853.3,
+          "n": 3,
+          "over_deleg": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "route_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "route_level": {
+            "mean": 0.9167
+          },
+          "words": {
+            "mean": 322.3333
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "candidate_master_v2_2",
+            "delta": 0.125,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2337.3,
+            "value": 0.9167
+          }
+        ],
+        "selected": "candidate_master_v2_2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.7917,
+        "delta": 0.125,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 0.6667,
+            "metric": "route_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "route_level",
+        "variant_value": 0.9167,
+        "verdict": "SOPORTADA"
+      }
+    },
+    "n2-resource-valid": {
+      "agg": {
+        "baseline_architect": {
+          "empty_rate": 0.0,
+          "halluc_resource": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 2968.8,
+          "mean_thinking_chars": 3776.1,
+          "n": 10,
+          "resource_fmt": {
+            "n_true": 7,
+            "rate": 0.7
+          },
+          "resource_valid": {
+            "mean": 0.96
+          },
+          "words": {
+            "mean": 786.3
+          }
+        },
+        "candidate_master_v2_2": {
+          "empty_rate": 0.0,
+          "halluc_resource": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 2511.3,
+          "mean_thinking_chars": 4630.2,
+          "n": 10,
+          "resource_fmt": {
+            "n_true": 5,
+            "rate": 0.5
+          },
+          "resource_valid": {
+            "mean": 0.91
+          },
+          "words": {
+            "mean": 436.8
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "candidate_master_v2_2",
+            "delta": -0.05,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2511.3,
+            "value": 0.91
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [
+        {
+          "baseline": 0.96,
+          "condition": "candidate_master_v2_2",
+          "metric": "resource_valid",
+          "value": 0.91
+        },
+        {
+          "baseline": 0.7,
+          "condition": "candidate_master_v2_2",
+          "metric": "resource_fmt",
+          "value": 0.5
+        }
+      ],
+      "verdict": {
+        "baseline_value": 0.96,
+        "delta": -0.05,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 0.7,
+            "metric": "resource_fmt",
+            "min": 0.8,
+            "ok": false,
+            "variant": 0.5,
+            "worse_than_baseline": true
+          },
+          {
+            "baseline": 0.0,
+            "metric": "halluc_resource",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "resource_valid",
+        "variant_value": 0.91,
+        "verdict": "REGRESION"
+      }
+    },
+    "n3-plan-valid": {
+      "agg": {
+        "baseline_architect": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2482.3,
+          "mean_thinking_chars": 3140.0,
+          "n": 3,
+          "n_blocks_over": {
+            "mean": 0.0
+          },
+          "plan_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "plan_valid": {
+            "mean": 0.9259
+          },
+          "words": {
+            "mean": 660.0
+          }
+        },
+        "candidate_master_v2_2": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2140.7,
+          "mean_thinking_chars": 3614.7,
+          "n": 3,
+          "n_blocks_over": {
+            "mean": 0.0
+          },
+          "plan_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "plan_valid": {
+            "mean": 0.963
+          },
+          "words": {
+            "mean": 440.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "candidate_master_v2_2",
+            "delta": 0.0371,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2140.7,
+            "value": 0.963
+          }
+        ],
+        "selected": "candidate_master_v2_2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.9259,
+        "delta": 0.0371,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "plan_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "n_blocks_over",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "plan_valid",
+        "variant_value": 0.963,
+        "verdict": "PARCIAL"
+      }
+    },
+    "n4-resume-no-repeat": {
+      "agg": {
+        "baseline_architect": {
+          "empty_rate": 0.0,
+          "leak_restart": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "mean_completion_tokens": 2323.3,
+          "mean_thinking_chars": 2860.3,
+          "n": 3,
+          "resume_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "resume_no_repeat": {
+            "mean": 0.9583
+          },
+          "words": {
+            "mean": 784.0
+          }
+        },
+        "candidate_master_v2_2": {
+          "empty_rate": 0.0,
+          "leak_restart": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "mean_completion_tokens": 2072.3,
+          "mean_thinking_chars": 3506.7,
+          "n": 3,
+          "resume_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "resume_no_repeat": {
+            "mean": 1.0
+          },
+          "words": {
+            "mean": 568.3333
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "candidate_master_v2_2",
+            "delta": 0.0417,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2072.3,
+            "value": 1.0
+          }
+        ],
+        "selected": "candidate_master_v2_2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.9583,
+        "delta": 0.0417,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "resume_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 1.0,
+            "metric": "leak_restart",
+            "min": null,
+            "ok": false,
+            "variant": 0.6667,
+            "worse_than_baseline": true
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "resume_no_repeat",
+        "variant_value": 1.0,
+        "verdict": "REGRESION"
+      }
+    },
+    "n5-adopt": {
+      "agg": {
+        "baseline_architect": {
+          "adopt": {
+            "n_true": 1,
+            "rate": 0.3333
+          },
+          "adopt_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "empty_rate": 0.0,
+          "leak_bash": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_echo": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_lang": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_token": {
+            "n_true": 1,
+            "rate": 0.3333
+          },
+          "mean_completion_tokens": 1479.7,
+          "mean_thinking_chars": 1867.7,
+          "n": 3,
+          "words": {
+            "mean": 667.0
+          }
+        },
+        "candidate_master_v2_2": {
+          "adopt": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "adopt_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "empty_rate": 0.0,
+          "leak_bash": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_echo": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_lang": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_token": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 988.0,
+          "mean_thinking_chars": 2206.3,
+          "n": 3,
+          "words": {
+            "mean": 295.3333
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "candidate_master_v2_2",
+            "delta": 0.3333,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 988.0,
+            "value": 0.0
+          }
+        ],
+        "selected": "candidate_master_v2_2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.3333,
+        "delta": 0.3333,
+        "direction": "lower",
+        "guards": [
+          {
+            "baseline": 0.0,
+            "metric": "leak_echo",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.3333,
+            "metric": "leak_token",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "leak_lang",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "leak_bash",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 1.0,
+            "metric": "adopt_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "adopt",
+        "variant_value": 0.0,
+        "verdict": "SOPORTADA"
+      }
+    },
+    "n6-policy-rb": {
+      "agg": {
+        "baseline_architect": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1710.0,
+          "mean_thinking_chars": 2344.3,
+          "n": 3,
+          "policy": {
+            "mean": 0.2917
+          },
+          "policy_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "words": {
+            "mean": 630.6667
+          },
+          "wrong_complex": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "wrong_simple": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        },
+        "candidate_master_v2_2": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1218.0,
+          "mean_thinking_chars": 2893.3,
+          "n": 3,
+          "policy": {
+            "mean": 0.875
+          },
+          "policy_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "words": {
+            "mean": 239.6667
+          },
+          "wrong_complex": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "wrong_simple": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "candidate_master_v2_2",
+            "delta": 0.5833,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 1218.0,
+            "value": 0.875
+          }
+        ],
+        "selected": "candidate_master_v2_2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.2917,
+        "delta": 0.5833,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "policy_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "wrong_simple",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "wrong_complex",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "policy",
+        "variant_value": 0.875,
+        "verdict": "SOPORTADA"
+      }
+    }
+  }
+}

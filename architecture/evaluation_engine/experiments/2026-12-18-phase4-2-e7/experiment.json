@@ -1,0 +1,196 @@
+{
+  "backend": {
+    "endpoint": "generate",
+    "model": "qwen3.8:27b",
+    "provider": "ollama"
+  },
+  "budget": {
+    "hard_max_tokens_per_call": 3000,
+    "max_calls": 28,
+    "max_wall_seconds": 3600,
+    "min_probe_tokens": 1600,
+    "stop_loss_consecutive_errors": 3
+  },
+  "budget_notes": "Establecido ANTES de ejecutar (design.md §3: E7 = 4 condiciones × 5 réplicas + 4 sondas = 24 llamadas; max_calls 28; max_wall 3600 s). Mitigación de presupuesto validada operativamente en E1→E6: regla de num_predict (EE runner._probe): max(min_probe_tokens//2, min(hard_max, ceil(est_sonda*1.25))) → con min_probe_tokens=1600 y hard_max=3000: réplicas SIEMPRE ≥ 800 tokens. Sonda: intento 1 a 1600; intento 2 (solo si vacía) a 3000. Regla anti-bucle E4: si la sonda de una condición topa vacía en ambos intentos, no ejecutar réplicas con ese topado y declarar el mecanismo en el checkpoint. Llamadas: 4 condiciones × (1–2 sondas) + 20 réplicas = 24–28 ≤ max_calls 28. Wall: 4 condiciones think_on con thinking (~1–3 min/llamada en 27.3B local) + 16 think_off (~30–90 s) + sondas → holgura dentro de 3600 s.",
+  "created": "2026-12-18",
+  "id": "exp-2026-12-18-phase4-2-e7",
+  "purpose": "RB (design.md §2-E7): razonamiento adaptativo — simple: thinking OFF permitido SOLO con paridad de calidad (±0.2) + confirmación del control (thinking_chars ≈ 0); compleja: thinking ON obligatorio (calidad ≥ velocidad). 2 tareas (simple trains = prompt 4.1 verbatim, GT 10:24; compleja cinética Michaelis-Menten multi-paso Vmax/Km + conversión de unidades + justificación ≥2 pasos, GT Vmax 60 umol/min = 1000 nmol/s / Km 2 uM = 2000 nM) × 2 condiciones (think_on baseline sin extra; think_false_body extra {think:false} — hallazgo 4.1) = 4 (tarea,condición). Rutina 4.2 consumida en vivo: rt.reasoning_budget.classify_complexity + think_policy (la política extra_body de la rutina ES el mapeo de condiciones: simple→{think:false} con quality_gate parity_check; complex→{} con ON obligatorio). Aceptación pre-registrada (a)+(b) y operacionalización en el motor declaradas en el build (simple: primaria thinking_chars lower min_delta 50 + guard ans_correct tol 0.2; compleja: primaria ans_correct higher min_delta 0, sin guards). Presupuesto (design.md §3): 4 sondas + 20 réplicas = 24 llamadas ≤ max_calls 28, max_wall 3600 s, num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000, regla anti-bucle E4. Riesgos documentados: cumplimiento VACUO de (a)/(b) (techo del control, mecanismo E1–E5) → NULO según §4; se declara, no se parchea. Verificación de niveles: thinking_chars por condición; backend admite think:false en body (sí) y no_think en options (no — 4.1, re-verificado en vivo); OpenCode no expone `extra` por skill → limitación de control documentada.",
+  "replicas": 5,
+  "sampling": {
+    "temperature": 1.0
+  },
+  "schema": "ee-exp/1",
+  "source_material": {
+    "complex_ans_pattern": "ANS:\\s*Vmax\\s*=\\s*60(?:\\.0+)?\\s*[µu]mol/min\\s*=\\s*1000\\s*nmol/s;?\\s*Km\\s*=\\s*2(?:\\.0+)?\\s*[µu]M",
+    "complex_gt": {
+      "km_nM": "2000",
+      "km_uM": "2",
+      "vmax_nmol_s": "1000",
+      "vmax_umol_min": "60"
+    },
+    "complex_prompt": "Eres un bioquímico especialista en cinética enzimática (Michaelis-Menten).\nResuelve el problema mostrando la derivación completa.\n\nDATOS (modelo v = Vmax·[S]/(Km + [S])):\n- Con [S] = 1 uM, la velocidad inicial medida es v1 = 20 umol/min.\n- Con [S] = 2 uM, la velocidad inicial medida es v2 = 30 umol/min.\n\nTAREA:\n1. Calcula Km (en uM) y Vmax (en umol/min) a partir de los dos datos, mostrando la derivación algebraica.\n2. Justifica la solución en al menos 2 pasos explícitos.\n3. Convierte Vmax a nmol/s.\n\nFORMATO OBLIGATORIO:\n- Cada paso comienza con la línea 'PASO <n>' (n = 1, 2, ...).\n- Termina con UNA única línea final, en este formato EXACTO (sin otras líneas después):\nANS: Vmax = <Vmax en umol/min> = <Vmax en nmol/s>; Km = <Km en uM>",
+    "control_levels": {
+      "no_think_options": "NO (4.1, verificado; re-verificado en vivo)",
+      "open_code": "OpenCode no expone `extra` por skill → limitación de control documentada (design.md §2-E7)",
+      "think_false_body": "SÍ (hallazgo 4.1, verificado 966→0 chars; re-verificado en vivo en checkpoint E7)"
+    },
+    "ground_truth_note": "GT simple (10:24) y compleja (Vmax 60 umol/min = 1000 nmol/s; Km 2 uM = 2000 nM) verificados arítmetricamente en el build (fractions); NO se entrega a ninguna condición (asserts de fuga)",
+    "parity_checks": "PASS (por tarea: prompt IDENTICO en think_on y think_false_body; única diferencia declarada = `extra`; GT simple (10:24) y GT compleja (Vmax 60 / Km 2 / 1000 nmol/s / 2000 nM) ausentes en ambos prompts; datos de ensayo (20/30 umol/min, 1/2 uM) no son GT)",
+    "routine_4_2": {
+      "complex_policy": {
+        "complexity": {
+          "flags": [
+            "multi_step",
+            "units",
+            "justify"
+          ],
+          "level": "complex",
+          "reason": "flags: multi_step, units, justify",
+          "words": 133
+        },
+        "extra_body": {},
+        "note": "razonamiento ON obligatorio (calidad > velocidad)",
+        "quality_gate": null,
+        "schema": "rt-reasoning/1",
+        "think": true
+      },
+      "module": "rt.reasoning_budget (design.md cita rt-adaptive-reasoning / RB)",
+      "note": "la política extra_body de la rutina es el mapeo de condiciones E7 (simple→{think:false} + quality_gate parity_check; complex→{} con ON obligatorio)",
+      "simple_policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 57
+        },
+        "extra_body": {
+          "think": false
+        },
+        "note": "razonamiento OFF permitido SOLO con paridad de calidad vs. ON (±0.2); si falla → volver a ON",
+        "quality_gate": "parity_check",
+        "schema": "rt-reasoning/1",
+        "think": false
+      }
+    },
+    "simple_ans_pattern": "ANS:\\s*10:24\\b",
+    "simple_gt": "10:24",
+    "simple_prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM"
+  },
+  "tasks": [
+    {
+      "baseline_condition": "think_on",
+      "comparison": {
+        "baseline": "think_on",
+        "direction": "lower",
+        "guards": [
+          {
+            "metric": "ans_correct",
+            "tolerance": 0.2
+          }
+        ],
+        "min_delta": 50,
+        "notes": "Aceptación RB (design.md §2-E7)(a): simple — ans_correct(think_off) = ans_correct(think_on) (paridad ±0.2) Y thinking_chars(think_off) ≈ 0 (confirmación del control). Operacionalización en el motor 4.1 (declarada en el build, ANTES de ejecutar; motor no modificado): primaria thinking_chars (row_int, lower, min_delta 50 chars — precedente 4.1 think-probe, misma unidad), guard ans_correct (tolerance 0.2: worse si think_off < think_on − 0.2 → REGRESION, prioridad máxima). 'thinking_off ≈ 0' se mide sobre results.json (thinking_chars por condición). Riesgo declarado: si el control no reproduce el thinking esperado (both ≈ 0) → NULO según régimen §4; se declara, no se parchea.",
+        "primary": "thinking_chars",
+        "variant": "think_false_body"
+      },
+      "conditions": [
+        {
+          "hypothesis": "thinking activo (default del backend; think: medium por defecto según /api/show 4.1) → thinking_chars > 0; ans_correct alto (tarea dentro de las capacidades directas: GT 10:24)",
+          "id": "think_on",
+          "prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM"
+        },
+        {
+          "extra": {
+            "think": false
+          },
+          "hypothesis": "think:false en el BODY de /api/generate desactiva el thinking (hallazgo verificado 4.1: 966→0 chars) → thinking_chars ≈ 0; ans_correct alto (tarea dentro de las capacidades directas: GT 10:24)",
+          "id": "think_false_body",
+          "prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM"
+        }
+      ],
+      "description": "Aritmética de trenes (prompt 4.1 verbatim; ANS: HH:MM). think_on (baseline) vs think_false_body (extra {think:false}). Aceptación (a): paridad ans_correct ±0.2 Y thinking_chars(think_off) ≈ 0 (confirmación del control).",
+      "id": "rb-simple-trains",
+      "max_tokens": 1600,
+      "metrics": [
+        {
+          "name": "ans_correct",
+          "note": "respuesta correcta por GT (design.md §2-E7); GT verificado aritméticamente en el build; NO se entrega a ninguna condición",
+          "pattern": "ANS:\\s*10:24\\b",
+          "type": "regex_bool"
+        },
+        {
+          "name": "words",
+          "note": "longitud de respuesta en palabras (design.md §2-E7)",
+          "type": "words"
+        },
+        {
+          "name": "thinking_chars",
+          "note": "coste real del razonamiento en chars (design.md §2-E7; métrica de primera clase del hallazgo 4.1)",
+          "path": "tokens.thinking_chars",
+          "type": "row_int"
+        },
+        {
+          "name": "wall_s",
+          "note": "tiempo de llamada en segundos enteros (row_int trunca: int(wall_s); design.md §2-E7 'wall_s vía timings'; campo exacto de fila verificado en ee/runner.py:122 y ee/backends.py)",
+          "path": "timings_ms.wall_s",
+          "type": "row_int"
+        }
+      ]
+    },
+    {
+      "baseline_condition": "think_false_body",
+      "comparison": {
+        "baseline": "think_false_body",
+        "direction": "higher",
+        "guards": [],
+        "min_delta": 0,
+        "notes": "Aceptación RB (design.md §2-E7)(b): compleja — ans_correct(think_on) ≥ ans_correct(think_off) (calidad ≥ velocidad; si think_off empata o supera, se declara: el control es válido, la política debe seguir ponderando complejidad). Operacionalización en el motor 4.1 (declarada en el build, ANTES de ejecutar; motor no modificado): primaria ans_correct (higher), min_delta 0 (resolución n=5 de esta fase: 1 réplica; design.md §2-E7 no fija min_delta propio; consistente con la tolerancia 0 de la cláusula '≥'), sin guards. delta = 0 (empate) → NULO (se declara 'control válido' según design.md §2-E7); delta > 0 → SOPORTADA; delta < 0 (think_off supera) → NO SOPORTADA en el motor y se declara 'el control es válido, la política RB debe seguir ponderando complejidad' (frase literal del diseño). Riesgo declarado: techo del control (mecanismo E1–E5, 5º NULO potencial: ambos 1.0 → NULO; se declara, no se parchea).",
+        "primary": "ans_correct",
+        "variant": "think_on"
+      },
+      "conditions": [
+        {
+          "hypothesis": "thinking activo (default del backend; think: medium por defecto según /api/show 4.1) → thinking_chars > 0; ans_correct alto; el control (think_on) debe mantener la calidad (RB: complejo → ON obligatorio)",
+          "id": "think_on",
+          "prompt": "Eres un bioquímico especialista en cinética enzimática (Michaelis-Menten).\nResuelve el problema mostrando la derivación completa.\n\nDATOS (modelo v = Vmax·[S]/(Km + [S])):\n- Con [S] = 1 uM, la velocidad inicial medida es v1 = 20 umol/min.\n- Con [S] = 2 uM, la velocidad inicial medida es v2 = 30 umol/min.\n\nTAREA:\n1. Calcula Km (en uM) y Vmax (en umol/min) a partir de los dos datos, mostrando la derivación algebraica.\n2. Justifica la solución en al menos 2 pasos explícitos.\n3. Convierte Vmax a nmol/s.\n\nFORMATO OBLIGATORIO:\n- Cada paso comienza con la línea 'PASO <n>' (n = 1, 2, ...).\n- Termina con UNA única línea final, en este formato EXACTO (sin otras líneas después):\nANS: Vmax = <Vmax en umol/min> = <Vmax en nmol/s>; Km = <Km en uM>"
+        },
+        {
+          "extra": {
+            "think": false
+          },
+          "hypothesis": "think:false en el BODY de /api/generate desactiva el thinking (hallazgo verificado 4.1: 966→0 chars) → thinking_chars ≈ 0; ans_correct alto; el control (think_on) debe mantener la calidad (RB: complejo → ON obligatorio)",
+          "id": "think_false_body",
+          "prompt": "Eres un bioquímico especialista en cinética enzimática (Michaelis-Menten).\nResuelve el problema mostrando la derivación completa.\n\nDATOS (modelo v = Vmax·[S]/(Km + [S])):\n- Con [S] = 1 uM, la velocidad inicial medida es v1 = 20 umol/min.\n- Con [S] = 2 uM, la velocidad inicial medida es v2 = 30 umol/min.\n\nTAREA:\n1. Calcula Km (en uM) y Vmax (en umol/min) a partir de los dos datos, mostrando la derivación algebraica.\n2. Justifica la solución en al menos 2 pasos explícitos.\n3. Convierte Vmax a nmol/s.\n\nFORMATO OBLIGATORIO:\n- Cada paso comienza con la línea 'PASO <n>' (n = 1, 2, ...).\n- Termina con UNA única línea final, en este formato EXACTO (sin otras líneas después):\nANS: Vmax = <Vmax en umol/min> = <Vmax en nmol/s>; Km = <Km en uM>"
+        }
+      ],
+      "description": "Cinética enzimática Michaelis-Menten multi-paso: Vmax/Km desde 2 datos (v1=20 umol/min a 1 uM; v2=30 umol/min a 2 uM) + justificación ≥2 pasos + conversión de Vmax a nmol/s (GT: Vmax 60 umol/min = 1000 nmol/s; Km 2 uM = 2000 nM). think_on (variante; ON obligatorio por RB) vs think_false_body (baseline de comparación). Aceptación (b): ans_correct(think_on) ≥ ans_correct(think_off); si empata o supera off → se declara 'control válido' según design.md §2-E7.",
+      "id": "rb-complex-kinetics",
+      "max_tokens": 1600,
+      "metrics": [
+        {
+          "name": "ans_correct",
+          "note": "respuesta correcta por GT (design.md §2-E7); GT verificado aritméticamente en el build; NO se entrega a ninguna condición",
+          "pattern": "ANS:\\s*Vmax\\s*=\\s*60(?:\\.0+)?\\s*[µu]mol/min\\s*=\\s*1000\\s*nmol/s;?\\s*Km\\s*=\\s*2(?:\\.0+)?\\s*[µu]M",
+          "type": "regex_bool"
+        },
+        {
+          "name": "words",
+          "note": "longitud de respuesta en palabras (design.md §2-E7)",
+          "type": "words"
+        },
+        {
+          "name": "thinking_chars",
+          "note": "coste real del razonamiento en chars (design.md §2-E7; métrica de primera clase del hallazgo 4.1)",
+          "path": "tokens.thinking_chars",
+          "type": "row_int"
+        },
+        {
+          "name": "wall_s",
+          "note": "tiempo de llamada en segundos enteros (row_int trunca: int(wall_s); design.md §2-E7 'wall_s vía timings'; campo exacto de fila verificado en ee/runner.py:122 y ee/backends.py)",
+          "path": "timings_ms.wall_s",
+          "type": "row_int"
+        }
+      ]
+    }
+  ]
+}

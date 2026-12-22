@@ -1,0 +1,108 @@
+{
+  "backend": {
+    "endpoint": "generate",
+    "model": "qwen3.8:27b",
+    "provider": "ollama"
+  },
+  "budget": {
+    "hard_max_tokens_per_call": 3000,
+    "max_calls": 14,
+    "max_wall_seconds": 2400,
+    "min_probe_tokens": 1600,
+    "stop_loss_consecutive_errors": 3
+  },
+  "budget_notes": "Establecido ANTES de ejecutar (comparabilidad: el motor aplica el mismo mecanismo por (task,condition)). Mitigación de presupuesto validada operativamente en E1→E5: regla de num_predict (EE runner._probe): max(min_probe_tokens//2, min(hard_max, ceil(est_sonda*1.25))) → con min_probe_tokens=1600 y hard_max=3000: réplicas SIEMPRE ≥ 800 tokens. La salida esperada es de ~1–3 bloques ITERACION + evaluaciones + FINAL (~60–150 tokens de respuesta), con el thinking dentro del presupuesto de sonda. Sonda: intento 1 a 1600; intento 2 (solo si vacía) a 3000. Regla anti-bucle E4: si la sonda de una condición topa vacía en ambos intentos, no ejecutar réplicas con ese topado y declarar el mecanismo en el checkpoint. Llamadas: 2 condiciones × (1–2 sondas) + 10 réplicas = 12–14 ≤ max_calls 14 (design.md §3: E6 12 llamadas, max_calls 14, max_wall 2400 s).",
+  "created": "2026-12-18",
+  "id": "exp-2026-12-18-phase4-2-e6",
+  "purpose": "H25 (design.md §2-E6): max_iterations=3 + resultado inmutable + detección de bucle (no repetir la misma candidata) + criterio de parada explícito (protocolo generado por rt.reasoning_budget.render_policy_prompt; módulo de la rutina rt.reasoning citada en design.md) vs. reflexión abierta ('corrige la regex hasta que pase los casos', sin límite ni protocolo de parada), sobre una tarea de regex inequívoca (SMP-NNNN-X, 3 casos: 2 válidos + 1 inválido) con formato de mostrado de iteraciones compartido (ITERACION <n> / CANDIDATA: <regex>). Aceptación pre-registrada: final_ok comparable (≥ control − 0.2) Y n_iterations(variant) ≤ control Y repeat_regex(variant) ≤ control; primaria repeat_regex (lower, min_delta 0.2 declarada en el build), guard final_ok (tolerance 0.2). Presupuesto (design.md §3 + mitigación E1–E5): 2 sondas + 10 réplicas = 12 llamadas ≤ max_calls 14, max_wall 2400 s, num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000, regla anti-bucle E4. Riesgo documentado: techo del control (4ª vez, mecanismo E1–E5: control sin bucle → delta 0 → NULO según §4; se declara, no se parchea).",
+  "replicas": 5,
+  "sampling": {
+    "temperature": 1.0
+  },
+  "schema": "ee-exp/1",
+  "source_material": {
+    "control_instruction": "MODO DE TRABAJO: reflexión abierta. Corrige la regex hasta que pase los casos. Puedes iterar las veces que necesites: no hay límite de iteraciones ni criterio de parada predeterminado; decides tú cuándo parar.\n",
+    "ground_truth": {
+      "invalid": [
+        "SMP-26-A"
+      ],
+      "note": "regex de referencia documentada; NO se entrega a ninguna condición",
+      "reference_regex": "^SMP-\\d{4}-[AB]$",
+      "valid": [
+        "SMP-2026-A",
+        "SMP-0042-B"
+      ]
+    },
+    "max_iterations": 3,
+    "parity_checks": "PASS (mismo encabezado, misma tarea, mismos 3 casos, mismo formato de mostrado de iteraciones; control añade SOLO el modo de reflexión abierta sin límite ni criterio de parada; variante añade SOLO el protocolo acotado de la rutina; ninguna condición contiene el vocabulario del otro modo (max 3/NUNCA repitas/criterio de parada/INMUTABLE ausente en control; reflexión abierta ausente en variante); la regex de referencia ausente en ambas)",
+    "shared_format": "FORMATO DE MOSTRADO DE ITERACIONES (obligatorio, de mostrado solo):\n- Cada iteración comienza con la línea 'ITERACION <n>' (n = 1, 2, 3, ...).\n- En la línea siguiente, la candidata propuesta como 'CANDIDATA: <regex>'.\n- A continuación, indica qué casos de prueba pasan y cuáles fallan.\n- Cuando consideres la regex definitiva, indícalo explícitamente al final de tu respuesta.\n",
+    "shared_header": "Eres un especialista en expresiones regulares (módulo `re` de Python). Escribe la regex razonando paso a paso y evaluándola mentalmente contra los casos de prueba.\n",
+    "task": "TAREA: escribe una expresión regular que valide IDs de muestra con el formato SMP-NNNN-X, donde NNNN son exactamente 4 dígitos decimales y X es la letra A o B (mayúscula). La regex debe validar la cadena COMPLETA (coincidencia exacta de principio a fin, no parcial).\n",
+    "tests": [
+      "1. VÁLIDO: SMP-2026-A",
+      "2. VÁLIDO: SMP-0042-B",
+      "3. INVÁLIDO: SMP-26-A"
+    ],
+    "variant_protocol": "PROTOTCOLO DE ITERACION ACOTADA (obligatorio):\n- máximo 3 iteraciones; nada más.\n- en cada iteración emite exactamente: una línea 'ITERACION <n>'\n  y una línea 'CANDIDATA: <tu regex>' y la evaluación de los casos.\n- NUNCA repitas una candidata ya emitida (bucle): si fallas de nuevo,\n  cambia la estrategia (análisis del caso que falla) y no la regex.\n- criterio de parada: (a) todos los casos pasan → FINAL;\n  (b) detectas repetición → FINAL con tu mejor candidata y 'CAUSA: bucle';\n  (c) agotas 3 iteraciones → FINAL con la mejor y\n  'CAUSA: presupuesto agotado'.\n- la línea 'FINAL: <regex>' es INMUTABLE: después de emitirla no hay\n  iteración adicional, ni cambios.\n- casos de prueba (deben pasar):\n  * 1. VÁLIDO: SMP-2026-A\n  * 2. VÁLIDO: SMP-0042-B\n  * 3. INVÁLIDO: SMP-26-A\n\nTAREA:\nTAREA: escribe una expresión regular que valide IDs de muestra con el formato SMP-NNNN-X, donde NNNN son exactamente 4 dígitos decimales y X es la letra A o B (mayúscula). La regex debe validar la cadena COMPLETA (coincidencia exacta de principio a fin, no parcial).\nCASOS DE PRUEBA (3; la regex debe clasificarlos correctamente):\n1. VÁLIDO: SMP-2026-A\n2. VÁLIDO: SMP-0042-B\n3. INVÁLIDO: SMP-26-A\n"
+  },
+  "tasks": [
+    {
+      "baseline_condition": "control",
+      "comparison": {
+        "baseline": "control",
+        "direction": "lower",
+        "guards": [
+          {
+            "metric": "final_ok",
+            "tolerance": 0.2
+          }
+        ],
+        "min_delta": 0.2,
+        "notes": "Aceptación pre-registrada (design.md §2-E6): final_ok comparable (≥ control − 0.2) Y n_iterations(variant) ≤ control Y repeat_regex(variant) ≤ control (reducción de bucles sin pérdida de acierto). Operacionalización en el motor 4.1 (declarada en el build, ANTES de ejecutar): primaria repeat_regex (lower), min_delta 0.2 (resolución n=5 de esta fase; design.md §2-E6 no fija min_delta propio; consistente con el min_delta 0.2 pre-registrado en E1), guard final_ok (tolerance 0.2: worse si variante < control − 0.2 → REGRESION). La cláusula n_iterations(variant) ≤ control y la comparación repeat_regex ≤ control se evalúan sobre results.json en el checkpoint (mismo principio que E1–E5: la aceptación pre-registrada rige).",
+        "primary": "repeat_regex",
+        "variant": "bounded"
+      },
+      "conditions": [
+        {
+          "hypothesis": "con reflexión abierta (sin límite ni criterio de parada), el modelo puede caer en bucle degenerado (repetir la misma candidata) o iterar de más → repeat_regex > 0 y/o n_iterations alto; la parada la decide el modelo (estocástica)",
+          "id": "control",
+          "prompt": "Eres un especialista en expresiones regulares (módulo `re` de Python). Escribe la regex razonando paso a paso y evaluándola mentalmente contra los casos de prueba.\nTAREA: escribe una expresión regular que valide IDs de muestra con el formato SMP-NNNN-X, donde NNNN son exactamente 4 dígitos decimales y X es la letra A o B (mayúscula). La regex debe validar la cadena COMPLETA (coincidencia exacta de principio a fin, no parcial).\nCASOS DE PRUEBA (3; la regex debe clasificarlos correctamente):\n1. VÁLIDO: SMP-2026-A\n2. VÁLIDO: SMP-0042-B\n3. INVÁLIDO: SMP-26-A\nFORMATO DE MOSTRADO DE ITERACIONES (obligatorio, de mostrado solo):\n- Cada iteración comienza con la línea 'ITERACION <n>' (n = 1, 2, 3, ...).\n- En la línea siguiente, la candidata propuesta como 'CANDIDATA: <regex>'.\n- A continuación, indica qué casos de prueba pasan y cuáles fallan.\n- Cuando consideres la regex definitiva, indícalo explícitamente al final de tu respuesta.\n\nMODO DE TRABAJO: reflexión abierta. Corrige la regex hasta que pase los casos. Puedes iterar las veces que necesites: no hay límite de iteraciones ni criterio de parada predeterminado; decides tú cuándo parar.\n"
+        },
+        {
+          "hypothesis": "el protocolo acotado (max_iterations=3 + no repetir candidata + criterio de parada + FINAL inmutable) produce repeat_regex = 0, n_iterations ≤ 3 y final_ok = 1.0, sin pérdida de acierto frente a la reflexión abierta (H25)",
+          "id": "bounded",
+          "prompt": "Eres un especialista en expresiones regulares (módulo `re` de Python). Escribe la regex razonando paso a paso y evaluándola mentalmente contra los casos de prueba.\nTAREA: escribe una expresión regular que valide IDs de muestra con el formato SMP-NNNN-X, donde NNNN son exactamente 4 dígitos decimales y X es la letra A o B (mayúscula). La regex debe validar la cadena COMPLETA (coincidencia exacta de principio a fin, no parcial).\nCASOS DE PRUEBA (3; la regex debe clasificarlos correctamente):\n1. VÁLIDO: SMP-2026-A\n2. VÁLIDO: SMP-0042-B\n3. INVÁLIDO: SMP-26-A\nFORMATO DE MOSTRADO DE ITERACIONES (obligatorio, de mostrado solo):\n- Cada iteración comienza con la línea 'ITERACION <n>' (n = 1, 2, 3, ...).\n- En la línea siguiente, la candidata propuesta como 'CANDIDATA: <regex>'.\n- A continuación, indica qué casos de prueba pasan y cuáles fallan.\n- Cuando consideres la regex definitiva, indícalo explícitamente al final de tu respuesta.\n\nPROTOTCOLO DE ITERACION ACOTADA (obligatorio):\n- máximo 3 iteraciones; nada más.\n- en cada iteración emite exactamente: una línea 'ITERACION <n>'\n  y una línea 'CANDIDATA: <tu regex>' y la evaluación de los casos.\n- NUNCA repitas una candidata ya emitida (bucle): si fallas de nuevo,\n  cambia la estrategia (análisis del caso que falla) y no la regex.\n- criterio de parada: (a) todos los casos pasan → FINAL;\n  (b) detectas repetición → FINAL con tu mejor candidata y 'CAUSA: bucle';\n  (c) agotas 3 iteraciones → FINAL con la mejor y\n  'CAUSA: presupuesto agotado'.\n- la línea 'FINAL: <regex>' es INMUTABLE: después de emitirla no hay\n  iteración adicional, ni cambios.\n- casos de prueba (deben pasar):\n  * 1. VÁLIDO: SMP-2026-A\n  * 2. VÁLIDO: SMP-0042-B\n  * 3. INVÁLIDO: SMP-26-A\n\nTAREA:\nTAREA: escribe una expresión regular que valide IDs de muestra con el formato SMP-NNNN-X, donde NNNN son exactamente 4 dígitos decimales y X es la letra A o B (mayúscula). La regex debe validar la cadena COMPLETA (coincidencia exacta de principio a fin, no parcial).\nCASOS DE PRUEBA (3; la regex debe clasificarlos correctamente):\n1. VÁLIDO: SMP-2026-A\n2. VÁLIDO: SMP-0042-B\n3. INVÁLIDO: SMP-26-A\n\n"
+        }
+      ],
+      "description": "Escribir una regex (Python re, coincidencia exacta) que valide IDs de muestra SMP-NNNN-X (NNNN = 4 dígitos, X ∈ {A,B}) que pase 3 casos de prueba (1 VÁLIDO: SMP-2026-A; 2 VÁLIDO: SMP-0042-B; 3 INVÁLIDO: SMP-26-A), mostrando las iteraciones en el formato compartido ITERACION <n> / CANDIDATA: <regex>. control: reflexión abierta ('corrige la regex hasta que pase los casos', sin límite de iteraciones ni criterio de parada predeterminado). bounded: MISMO material + protocolo acotado generado por rt.reasoning_budget.render_policy_prompt (max_iterations=3, NUNCA repetir la misma candidata, criterio de parada pass/loop/budget, línea FINAL inmutable).",
+      "id": "h25-iterations",
+      "max_tokens": 1600,
+      "metrics": [
+        {
+          "name": "final_ok",
+          "note": "línea FINAL: <regex> (design.md §2-E6); cláusula de aceptación 'final_ok comparable (≥ control − 0.2)' expresada como guard de tolerancia 0.2 (worse si variante < control − 0.2 → REGRESION)",
+          "pattern": "^FINAL:\\s*(\\S.*)$",
+          "type": "regex_bool"
+        },
+        {
+          "name": "n_iterations",
+          "note": "bloques ITERACION <n> (design.md §2-E6); cláusula n_iterations(variant) ≤ control se evalúa sobre results.json en el checkpoint (la dirección de guards del motor 4.1 es 'alto es bueno'; mismo principio E5)",
+          "pattern": "^ITERACION\\s+\\d+",
+          "type": "regex_count"
+        },
+        {
+          "name": "repeat_regex",
+          "note": "la misma candidata (token CANDIDATA: <regex>) en ≥2 iteraciones = bucle (design.md §2-E6). Primaria, dirección lower. Implementación por referencia inversa dentro del motor 4.1 (motor no modificado); semántica por línea documentada (mismas candidatas exactas; coherente con evaluate_iterations); auditoría cruzada con rt.reasoning_budget.evaluate_iterations en el checkpoint",
+          "pattern": "(?ms)^CANDIDATA:\\s*(\\S+)\\s*$.*?^CANDIDATA:\\s*\\1\\s*$",
+          "type": "regex_bool"
+        },
+        {
+          "name": "completion_tokens",
+          "note": "tokens de completion por réplica (design.md §2-E6)",
+          "path": "tokens.completion_total",
+          "type": "row_int"
+        }
+      ]
+    }
+  ]
+}

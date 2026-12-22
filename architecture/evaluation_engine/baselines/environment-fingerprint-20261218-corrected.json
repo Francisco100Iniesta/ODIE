@@ -1,0 +1,18 @@
+{
+  "base_url": "http://127.0.0.1:11434",
+  "context_length": null,
+  "context_length_ps": 131072,
+  "format": "gguf",
+  "generated_corrected": "2026-12-18T19:27:05.679494+00:00",
+  "model": "qwen3.8:27b",
+  "model_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "model_family": "qwen35",
+  "note": "Fingerprint corregido (2026-12-18): el original (environment-fingerprint-20261218.json) tenía ollama_version/vram/digest en null por un bug GET/POST en OllamaBackend (corregido en esta sesión). Original conservado sin modificar.",
+  "ollama_version": "0.40.23",
+  "parameter_size": "27.3B",
+  "provider": "ollama",
+  "quantization": "Q4_K_M",
+  "runner": null,
+  "sampling": {},
+  "vram_ratio": 1.0
+}

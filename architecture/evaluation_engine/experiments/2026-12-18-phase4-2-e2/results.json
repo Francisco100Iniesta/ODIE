@@ -1,0 +1,81 @@
+{
+  "experiment": "exp-2026-12-18-phase4-2-e2",
+  "generated": "2026-12-19T08:48:07.313370+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 2,
+  "n_rows_total": 12,
+  "n_scored_targets": 10,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "H13 (design.md §2-E2): reconstrucción tras interrupción (rt.persistence.reconstruction_brief + render_brief_prompt) vs. log crudo desordenado, sobre un análisis 5 pasos con P1–P2 HECHOS con evidencia (rutas+valores) y P3–P5 pendientes. Aceptación pre-registrada: no_redo_done(brief) ≥ control + 0.2 Y pending_coverage(brief) ≥ control + 0.2; guard: values_correct ≥ 0.8. Presupuesto (hallazgo E1: num_predict agotado por thinking): num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000; máx. 2 sondas×2 + 10 réplicas = 14 llamadas.",
+  "schema": "ee-results/1",
+  "tasks": {
+    "h13-recovery": {
+      "agg": {
+        "brief": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 363.8,
+          "mean_thinking_chars": 751.2,
+          "n": 5,
+          "no_redo_done": {
+            "n_true": 5,
+            "rate": 1.0
+          },
+          "pending_coverage": {
+            "mean": 1.0
+          },
+          "values_correct": {
+            "mean": 1.0
+          }
+        },
+        "control": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 873.8,
+          "mean_thinking_chars": 2242.4,
+          "n": 5,
+          "no_redo_done": {
+            "n_true": 5,
+            "rate": 1.0
+          },
+          "pending_coverage": {
+            "mean": 1.0
+          },
+          "values_correct": {
+            "mean": 1.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "brief",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 363.8,
+            "value": 1.0
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 1.0,
+        "delta": 0.0,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "values_correct",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.2,
+        "primary": "no_redo_done",
+        "variant_value": 1.0,
+        "verdict": "NULO"
+      }
+    }
+  }
+}

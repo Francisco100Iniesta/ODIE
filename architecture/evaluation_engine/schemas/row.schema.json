@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EE raw row (ee-row/1) — Fase 4.1",
+  "description": "Fila de raw.jsonl: registro inmutable por intento (probe o run). Se conservan TODAS las filas, incluidas las fallidas. El scoring es el único lugar que aplica la política de selección de intento.",
+  "type": "object",
+  "required": ["schema", "ts", "experiment", "task", "condition", "rep", "purpose", "ok", "output"],
+  "properties": {
+    "schema": { "const": "ee-row/1" },
+    "ts": { "type": "string" },
+    "experiment": { "type": "string" },
+    "task": { "type": "string" },
+    "condition": { "type": "string" },
+    "rep": { "type": "integer", "description": "0 = sonda de presupuesto; >=1 = réplica." },
+    "attempt": { "type": "integer" },
+    "purpose": { "enum": ["probe", "run"] },
+    "hypothesis": { "type": ["string", "null"] },
+    "backend": {
+      "type": "object",
+      "description": "Fingerprint del entorno (provider, model, ollama_version, quantization, digest, vram_ratio, sampling...)"
+    },
+    "prompt_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "prompt_chars": { "type": "integer" },
+    "endpoint": { "enum": ["generate", "chat"] },
+    "sampling": { "type": "object", "description": "temperature/top_p/top_k/seed + num_predict efectivo." },
+    "tokens": {
+      "type": "object",
+      "required": ["prompt", "completion_total", "thinking_chars", "response_chars"],
+      "properties": {
+        "prompt": { "type": ["integer", "null"] },
+        "completion_total": { "type": ["integer", "null"] },
+        "thinking_chars": { "type": "integer" },
+        "response_chars": { "type": "integer" },
+        "thinking_tokens_est": { "type": "number", "description": "Desglose ESTIMADO (proporción de caracteres); el backend no desglosa tokens de thinking." },
+        "response_tokens_est": { "type": "number" },
+        "thinking_tokens_exact": { "type": ["integer", "null"], "description": "Solo si el backend lo proporciona (frontier, futuro)." },
+        "response_tokens_exact": { "type": ["integer", "null"] },
+        "split_source": { "enum": ["exact", "estimated_chars"] }
+      }
+    },
+    "timings_ms": { "type": "object" },
+    "done": { "type": ["boolean", "null"] },
+    "done_reason": { "type": ["string", "null"] },
+    "ok": { "type": "boolean" },
+    "error": { "type": ["string", "null"] },
+    "tool_calls": { "type": ["array", "null"] },
+    "thinking_head": { "type": "string", "description": "Primeros 300 chars del thinking (evidencia, no se ejecuta nunca)." },
+    "output": { "type": "string", "description": "Respuesta final completa (datos no confiables)." },
+    "failure": {
+      "type": "object",
+      "required": ["empty_response", "truncated", "budget_exhausted"],
+      "properties": {
+        "empty_response": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "budget_exhausted": { "type": "boolean" },
+        "tool_error": { "type": ["string", "null"] },
+        "format_failure": { "type": ["boolean", "null"] }
+      }
+    },
+    "probe_meta": { "type": "object" }
+  }
+}

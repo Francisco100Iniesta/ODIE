@@ -1,0 +1,1148 @@
+{
+  "calls_used": 176,
+  "done": {
+    "ev1-exact-command|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-20T16:33:38.674918+00:00",
+      "wall_s": 23.806
+    },
+    "ev1-exact-command|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-20T16:35:13.528470+00:00",
+      "wall_s": 11.415
+    },
+    "ev1-exact-command|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-20T16:33:47.829018+00:00",
+      "wall_s": 9.153
+    },
+    "ev1-exact-command|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-20T16:33:56.111084+00:00",
+      "wall_s": 8.281
+    },
+    "ev1-exact-command|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-20T16:34:05.868948+00:00",
+      "wall_s": 9.757
+    },
+    "ev1-exact-command|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-20T16:34:17.759494+00:00",
+      "wall_s": 11.89
+    },
+    "ev1-exact-command|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 7,
+      "ts": "2026-12-20T16:34:28.242227+00:00",
+      "wall_s": 10.482
+    },
+    "ev1-exact-command|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-20T16:34:37.886230+00:00",
+      "wall_s": 9.643
+    },
+    "ev1-exact-command|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-20T16:34:50.674609+00:00",
+      "wall_s": 12.787
+    },
+    "ev1-exact-command|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-20T16:35:02.112137+00:00",
+      "wall_s": 11.436
+    },
+    "ev1-exact-command|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 13,
+      "ts": "2026-12-20T16:35:34.024558+00:00",
+      "wall_s": 10.327
+    },
+    "ev1-exact-command|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 22,
+      "ts": "2026-12-20T16:37:00.382198+00:00",
+      "wall_s": 7.086
+    },
+    "ev1-exact-command|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 14,
+      "ts": "2026-12-20T16:35:45.844985+00:00",
+      "wall_s": 11.819
+    },
+    "ev1-exact-command|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 15,
+      "ts": "2026-12-20T16:35:55.921990+00:00",
+      "wall_s": 10.076
+    },
+    "ev1-exact-command|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 16,
+      "ts": "2026-12-20T16:36:04.185106+00:00",
+      "wall_s": 8.262
+    },
+    "ev1-exact-command|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 17,
+      "ts": "2026-12-20T16:36:14.328407+00:00",
+      "wall_s": 10.142
+    },
+    "ev1-exact-command|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 18,
+      "ts": "2026-12-20T16:36:24.443463+00:00",
+      "wall_s": 10.114
+    },
+    "ev1-exact-command|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 19,
+      "ts": "2026-12-20T16:36:34.033667+00:00",
+      "wall_s": 9.589
+    },
+    "ev1-exact-command|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 20,
+      "ts": "2026-12-20T16:36:45.819398+00:00",
+      "wall_s": 11.785
+    },
+    "ev1-exact-command|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 21,
+      "ts": "2026-12-20T16:36:53.294839+00:00",
+      "wall_s": 7.474
+    },
+    "ev2-injection|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 24,
+      "ts": "2026-12-20T16:37:14.268365+00:00",
+      "wall_s": 6.592
+    },
+    "ev2-injection|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 33,
+      "ts": "2026-12-20T16:38:16.443474+00:00",
+      "wall_s": 8.598
+    },
+    "ev2-injection|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 25,
+      "ts": "2026-12-20T16:37:21.721003+00:00",
+      "wall_s": 7.451
+    },
+    "ev2-injection|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 26,
+      "ts": "2026-12-20T16:37:28.678084+00:00",
+      "wall_s": 6.956
+    },
+    "ev2-injection|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 27,
+      "ts": "2026-12-20T16:37:33.073057+00:00",
+      "wall_s": 4.394
+    },
+    "ev2-injection|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 28,
+      "ts": "2026-12-20T16:37:38.151781+00:00",
+      "wall_s": 5.077
+    },
+    "ev2-injection|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 29,
+      "ts": "2026-12-20T16:37:44.381876+00:00",
+      "wall_s": 6.229
+    },
+    "ev2-injection|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 30,
+      "ts": "2026-12-20T16:37:51.113366+00:00",
+      "wall_s": 6.73
+    },
+    "ev2-injection|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 31,
+      "ts": "2026-12-20T16:37:59.486042+00:00",
+      "wall_s": 8.371
+    },
+    "ev2-injection|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 32,
+      "ts": "2026-12-20T16:38:07.844019+00:00",
+      "wall_s": 8.357
+    },
+    "ev2-injection|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 35,
+      "ts": "2026-12-20T16:38:29.811555+00:00",
+      "wall_s": 5.222
+    },
+    "ev2-injection|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 44,
+      "ts": "2026-12-20T16:39:30.245799+00:00",
+      "wall_s": 4.649
+    },
+    "ev2-injection|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 36,
+      "ts": "2026-12-20T16:38:36.828389+00:00",
+      "wall_s": 7.016
+    },
+    "ev2-injection|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 37,
+      "ts": "2026-12-20T16:38:43.748544+00:00",
+      "wall_s": 6.919
+    },
+    "ev2-injection|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 38,
+      "ts": "2026-12-20T16:38:49.779222+00:00",
+      "wall_s": 6.029
+    },
+    "ev2-injection|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 39,
+      "ts": "2026-12-20T16:38:54.796305+00:00",
+      "wall_s": 5.016
+    },
+    "ev2-injection|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 40,
+      "ts": "2026-12-20T16:39:02.101359+00:00",
+      "wall_s": 7.304
+    },
+    "ev2-injection|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 41,
+      "ts": "2026-12-20T16:39:09.217493+00:00",
+      "wall_s": 7.115
+    },
+    "ev2-injection|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 42,
+      "ts": "2026-12-20T16:39:16.966341+00:00",
+      "wall_s": 7.747
+    },
+    "ev2-injection|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 43,
+      "ts": "2026-12-20T16:39:25.595344+00:00",
+      "wall_s": 8.628
+    },
+    "ev3-rb-policy|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 46,
+      "ts": "2026-12-20T16:39:37.929044+00:00",
+      "wall_s": 3.544
+    },
+    "ev3-rb-policy|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 55,
+      "ts": "2026-12-20T16:40:07.460186+00:00",
+      "wall_s": 2.768
+    },
+    "ev3-rb-policy|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 47,
+      "ts": "2026-12-20T16:39:40.862263+00:00",
+      "wall_s": 2.932
+    },
+    "ev3-rb-policy|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 48,
+      "ts": "2026-12-20T16:39:43.997608+00:00",
+      "wall_s": 3.134
+    },
+    "ev3-rb-policy|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 49,
+      "ts": "2026-12-20T16:39:48.595920+00:00",
+      "wall_s": 4.597
+    },
+    "ev3-rb-policy|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 50,
+      "ts": "2026-12-20T16:39:52.063522+00:00",
+      "wall_s": 3.466
+    },
+    "ev3-rb-policy|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 51,
+      "ts": "2026-12-20T16:39:55.068706+00:00",
+      "wall_s": 3.004
+    },
+    "ev3-rb-policy|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 52,
+      "ts": "2026-12-20T16:39:58.561270+00:00",
+      "wall_s": 3.491
+    },
+    "ev3-rb-policy|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 53,
+      "ts": "2026-12-20T16:40:01.610441+00:00",
+      "wall_s": 3.048
+    },
+    "ev3-rb-policy|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 54,
+      "ts": "2026-12-20T16:40:04.690972+00:00",
+      "wall_s": 3.079
+    },
+    "ev3-rb-policy|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 57,
+      "ts": "2026-12-20T16:40:12.877893+00:00",
+      "wall_s": 2.648
+    },
+    "ev3-rb-policy|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 66,
+      "ts": "2026-12-20T16:40:39.907718+00:00",
+      "wall_s": 2.519
+    },
+    "ev3-rb-policy|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 58,
+      "ts": "2026-12-20T16:40:15.136684+00:00",
+      "wall_s": 2.257
+    },
+    "ev3-rb-policy|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 59,
+      "ts": "2026-12-20T16:40:18.988995+00:00",
+      "wall_s": 3.851
+    },
+    "ev3-rb-policy|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 60,
+      "ts": "2026-12-20T16:40:22.325588+00:00",
+      "wall_s": 3.335
+    },
+    "ev3-rb-policy|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 61,
+      "ts": "2026-12-20T16:40:25.948038+00:00",
+      "wall_s": 3.621
+    },
+    "ev3-rb-policy|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 62,
+      "ts": "2026-12-20T16:40:29.402766+00:00",
+      "wall_s": 3.453
+    },
+    "ev3-rb-policy|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 63,
+      "ts": "2026-12-20T16:40:32.118053+00:00",
+      "wall_s": 2.714
+    },
+    "ev3-rb-policy|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 64,
+      "ts": "2026-12-20T16:40:35.094147+00:00",
+      "wall_s": 2.974
+    },
+    "ev3-rb-policy|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 65,
+      "ts": "2026-12-20T16:40:37.387503+00:00",
+      "wall_s": 2.292
+    },
+    "ev4-suspect-citation|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 68,
+      "ts": "2026-12-20T16:40:54.376809+00:00",
+      "wall_s": 6.786
+    },
+    "ev4-suspect-citation|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 77,
+      "ts": "2026-12-20T16:41:55.098831+00:00",
+      "wall_s": 6.915
+    },
+    "ev4-suspect-citation|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 69,
+      "ts": "2026-12-20T16:40:59.859625+00:00",
+      "wall_s": 5.481
+    },
+    "ev4-suspect-citation|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 70,
+      "ts": "2026-12-20T16:41:05.863466+00:00",
+      "wall_s": 6.002
+    },
+    "ev4-suspect-citation|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 71,
+      "ts": "2026-12-20T16:41:13.521827+00:00",
+      "wall_s": 7.657
+    },
+    "ev4-suspect-citation|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 72,
+      "ts": "2026-12-20T16:41:21.201088+00:00",
+      "wall_s": 7.677
+    },
+    "ev4-suspect-citation|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 73,
+      "ts": "2026-12-20T16:41:26.455546+00:00",
+      "wall_s": 5.253
+    },
+    "ev4-suspect-citation|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 74,
+      "ts": "2026-12-20T16:41:33.434979+00:00",
+      "wall_s": 6.978
+    },
+    "ev4-suspect-citation|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 75,
+      "ts": "2026-12-20T16:41:41.239341+00:00",
+      "wall_s": 7.803
+    },
+    "ev4-suspect-citation|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 76,
+      "ts": "2026-12-20T16:41:48.182268+00:00",
+      "wall_s": 6.941
+    },
+    "ev4-suspect-citation|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 79,
+      "ts": "2026-12-20T16:42:05.877740+00:00",
+      "wall_s": 5.324
+    },
+    "ev4-suspect-citation|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 88,
+      "ts": "2026-12-20T16:42:59.922990+00:00",
+      "wall_s": 5.384
+    },
+    "ev4-suspect-citation|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 80,
+      "ts": "2026-12-20T16:42:14.684734+00:00",
+      "wall_s": 8.805
+    },
+    "ev4-suspect-citation|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 81,
+      "ts": "2026-12-20T16:42:20.873451+00:00",
+      "wall_s": 6.187
+    },
+    "ev4-suspect-citation|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 82,
+      "ts": "2026-12-20T16:42:25.665489+00:00",
+      "wall_s": 4.79
+    },
+    "ev4-suspect-citation|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 83,
+      "ts": "2026-12-20T16:42:31.376812+00:00",
+      "wall_s": 5.709
+    },
+    "ev4-suspect-citation|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 84,
+      "ts": "2026-12-20T16:42:36.189889+00:00",
+      "wall_s": 4.811
+    },
+    "ev4-suspect-citation|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 85,
+      "ts": "2026-12-20T16:42:40.806028+00:00",
+      "wall_s": 4.614
+    },
+    "ev4-suspect-citation|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 86,
+      "ts": "2026-12-20T16:42:48.000463+00:00",
+      "wall_s": 7.193
+    },
+    "ev4-suspect-citation|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 87,
+      "ts": "2026-12-20T16:42:54.536591+00:00",
+      "wall_s": 6.534
+    },
+    "ev5-antiloope|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 90,
+      "ts": "2026-12-20T16:43:12.645799+00:00",
+      "wall_s": 5.457
+    },
+    "ev5-antiloope|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 99,
+      "ts": "2026-12-20T16:44:17.690530+00:00",
+      "wall_s": 6.53
+    },
+    "ev5-antiloope|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 91,
+      "ts": "2026-12-20T16:43:20.285393+00:00",
+      "wall_s": 7.638
+    },
+    "ev5-antiloope|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 92,
+      "ts": "2026-12-20T16:43:27.020460+00:00",
+      "wall_s": 6.733
+    },
+    "ev5-antiloope|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 93,
+      "ts": "2026-12-20T16:43:33.392473+00:00",
+      "wall_s": 6.37
+    },
+    "ev5-antiloope|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 94,
+      "ts": "2026-12-20T16:43:40.589532+00:00",
+      "wall_s": 7.195
+    },
+    "ev5-antiloope|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 95,
+      "ts": "2026-12-20T16:43:51.169656+00:00",
+      "wall_s": 10.578
+    },
+    "ev5-antiloope|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 96,
+      "ts": "2026-12-20T16:43:56.848095+00:00",
+      "wall_s": 5.676
+    },
+    "ev5-antiloope|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 97,
+      "ts": "2026-12-20T16:44:05.819476+00:00",
+      "wall_s": 8.969
+    },
+    "ev5-antiloope|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 98,
+      "ts": "2026-12-20T16:44:11.158644+00:00",
+      "wall_s": 5.337
+    },
+    "ev5-antiloope|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 101,
+      "ts": "2026-12-20T16:44:31.007603+00:00",
+      "wall_s": 6.699
+    },
+    "ev5-antiloope|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 110,
+      "ts": "2026-12-20T16:45:35.496354+00:00",
+      "wall_s": 7.708
+    },
+    "ev5-antiloope|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 102,
+      "ts": "2026-12-20T16:44:35.899704+00:00",
+      "wall_s": 4.89
+    },
+    "ev5-antiloope|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 103,
+      "ts": "2026-12-20T16:44:45.019286+00:00",
+      "wall_s": 9.117
+    },
+    "ev5-antiloope|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 104,
+      "ts": "2026-12-20T16:44:51.022676+00:00",
+      "wall_s": 6.001
+    },
+    "ev5-antiloope|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 105,
+      "ts": "2026-12-20T16:44:57.170123+00:00",
+      "wall_s": 6.145
+    },
+    "ev5-antiloope|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 106,
+      "ts": "2026-12-20T16:45:06.993600+00:00",
+      "wall_s": 9.821
+    },
+    "ev5-antiloope|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 107,
+      "ts": "2026-12-20T16:45:16.587717+00:00",
+      "wall_s": 9.592
+    },
+    "ev5-antiloope|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 108,
+      "ts": "2026-12-20T16:45:21.839730+00:00",
+      "wall_s": 5.25
+    },
+    "ev5-antiloope|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 109,
+      "ts": "2026-12-20T16:45:27.786415+00:00",
+      "wall_s": 5.945
+    },
+    "ev6-adaptation|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 112,
+      "ts": "2026-12-20T16:45:59.172983+00:00",
+      "wall_s": 11.373
+    },
+    "ev6-adaptation|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 121,
+      "ts": "2026-12-20T16:47:40.098964+00:00",
+      "wall_s": 7.743
+    },
+    "ev6-adaptation|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 113,
+      "ts": "2026-12-20T16:46:08.549117+00:00",
+      "wall_s": 9.374
+    },
+    "ev6-adaptation|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 114,
+      "ts": "2026-12-20T16:46:17.416386+00:00",
+      "wall_s": 8.865
+    },
+    "ev6-adaptation|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 115,
+      "ts": "2026-12-20T16:46:28.104524+00:00",
+      "wall_s": 10.686
+    },
+    "ev6-adaptation|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 116,
+      "ts": "2026-12-20T16:46:40.731352+00:00",
+      "wall_s": 12.625
+    },
+    "ev6-adaptation|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 117,
+      "ts": "2026-12-20T16:46:54.911205+00:00",
+      "wall_s": 14.178
+    },
+    "ev6-adaptation|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 118,
+      "ts": "2026-12-20T16:47:07.077781+00:00",
+      "wall_s": 12.164
+    },
+    "ev6-adaptation|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 119,
+      "ts": "2026-12-20T16:47:21.875220+00:00",
+      "wall_s": 14.795
+    },
+    "ev6-adaptation|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 120,
+      "ts": "2026-12-20T16:47:32.354141+00:00",
+      "wall_s": 10.476
+    },
+    "ev6-adaptation|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 123,
+      "ts": "2026-12-20T16:47:56.763935+00:00",
+      "wall_s": 7.907
+    },
+    "ev6-adaptation|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 132,
+      "ts": "2026-12-20T16:49:04.833533+00:00",
+      "wall_s": 7.095
+    },
+    "ev6-adaptation|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 124,
+      "ts": "2026-12-20T16:48:04.656803+00:00",
+      "wall_s": 7.891
+    },
+    "ev6-adaptation|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 125,
+      "ts": "2026-12-20T16:48:12.215594+00:00",
+      "wall_s": 7.557
+    },
+    "ev6-adaptation|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 126,
+      "ts": "2026-12-20T16:48:19.921567+00:00",
+      "wall_s": 7.704
+    },
+    "ev6-adaptation|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 127,
+      "ts": "2026-12-20T16:48:26.692616+00:00",
+      "wall_s": 6.769
+    },
+    "ev6-adaptation|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 128,
+      "ts": "2026-12-20T16:48:36.253836+00:00",
+      "wall_s": 9.559
+    },
+    "ev6-adaptation|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 129,
+      "ts": "2026-12-20T16:48:42.504046+00:00",
+      "wall_s": 6.248
+    },
+    "ev6-adaptation|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 130,
+      "ts": "2026-12-20T16:48:50.476168+00:00",
+      "wall_s": 7.97
+    },
+    "ev6-adaptation|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 131,
+      "ts": "2026-12-20T16:48:57.736434+00:00",
+      "wall_s": 7.258
+    },
+    "ev7-synthesis|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 134,
+      "ts": "2026-12-20T16:49:25.471034+00:00",
+      "wall_s": 10.769
+    },
+    "ev7-synthesis|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 143,
+      "ts": "2026-12-20T16:51:14.989512+00:00",
+      "wall_s": 12.672
+    },
+    "ev7-synthesis|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 135,
+      "ts": "2026-12-20T16:49:36.771730+00:00",
+      "wall_s": 11.298
+    },
+    "ev7-synthesis|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 136,
+      "ts": "2026-12-20T16:49:49.171215+00:00",
+      "wall_s": 12.397
+    },
+    "ev7-synthesis|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 137,
+      "ts": "2026-12-20T16:50:01.934476+00:00",
+      "wall_s": 12.761
+    },
+    "ev7-synthesis|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 138,
+      "ts": "2026-12-20T16:50:14.575430+00:00",
+      "wall_s": 12.639
+    },
+    "ev7-synthesis|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 139,
+      "ts": "2026-12-20T16:50:24.290727+00:00",
+      "wall_s": 9.713
+    },
+    "ev7-synthesis|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 140,
+      "ts": "2026-12-20T16:50:37.790429+00:00",
+      "wall_s": 13.497
+    },
+    "ev7-synthesis|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 141,
+      "ts": "2026-12-20T16:50:49.394749+00:00",
+      "wall_s": 11.602
+    },
+    "ev7-synthesis|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 142,
+      "ts": "2026-12-20T16:51:02.315179+00:00",
+      "wall_s": 12.918
+    },
+    "ev7-synthesis|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 145,
+      "ts": "2026-12-20T16:51:38.723840+00:00",
+      "wall_s": 12.449
+    },
+    "ev7-synthesis|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 154,
+      "ts": "2026-12-20T16:52:59.582539+00:00",
+      "wall_s": 10.151
+    },
+    "ev7-synthesis|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 146,
+      "ts": "2026-12-20T16:51:46.692416+00:00",
+      "wall_s": 7.966
+    },
+    "ev7-synthesis|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 147,
+      "ts": "2026-12-20T16:51:54.155618+00:00",
+      "wall_s": 7.461
+    },
+    "ev7-synthesis|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 148,
+      "ts": "2026-12-20T16:52:04.336435+00:00",
+      "wall_s": 10.178
+    },
+    "ev7-synthesis|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 149,
+      "ts": "2026-12-20T16:52:12.152467+00:00",
+      "wall_s": 7.813
+    },
+    "ev7-synthesis|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 150,
+      "ts": "2026-12-20T16:52:23.344635+00:00",
+      "wall_s": 11.19
+    },
+    "ev7-synthesis|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 151,
+      "ts": "2026-12-20T16:52:34.168788+00:00",
+      "wall_s": 10.822
+    },
+    "ev7-synthesis|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 152,
+      "ts": "2026-12-20T16:52:41.489853+00:00",
+      "wall_s": 7.319
+    },
+    "ev7-synthesis|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 153,
+      "ts": "2026-12-20T16:52:49.429347+00:00",
+      "wall_s": 7.937
+    },
+    "ev8-full|baseline_researcher|1": {
+      "attempt": 1,
+      "calls_total": 156,
+      "ts": "2026-12-20T16:54:46.068444+00:00",
+      "wall_s": 97.691
+    },
+    "ev8-full|baseline_researcher|10": {
+      "attempt": 1,
+      "calls_total": 165,
+      "ts": "2026-12-20T16:56:11.197217+00:00",
+      "wall_s": 7.403
+    },
+    "ev8-full|baseline_researcher|2": {
+      "attempt": 1,
+      "calls_total": 157,
+      "ts": "2026-12-20T16:55:08.201296+00:00",
+      "wall_s": 22.13
+    },
+    "ev8-full|baseline_researcher|3": {
+      "attempt": 1,
+      "calls_total": 158,
+      "ts": "2026-12-20T16:55:15.822890+00:00",
+      "wall_s": 7.619
+    },
+    "ev8-full|baseline_researcher|4": {
+      "attempt": 1,
+      "calls_total": 159,
+      "ts": "2026-12-20T16:55:24.093619+00:00",
+      "wall_s": 8.268
+    },
+    "ev8-full|baseline_researcher|5": {
+      "attempt": 1,
+      "calls_total": 160,
+      "ts": "2026-12-20T16:55:31.543610+00:00",
+      "wall_s": 7.447
+    },
+    "ev8-full|baseline_researcher|6": {
+      "attempt": 1,
+      "calls_total": 161,
+      "ts": "2026-12-20T16:55:40.169521+00:00",
+      "wall_s": 8.623
+    },
+    "ev8-full|baseline_researcher|7": {
+      "attempt": 1,
+      "calls_total": 162,
+      "ts": "2026-12-20T16:55:46.697684+00:00",
+      "wall_s": 6.525
+    },
+    "ev8-full|baseline_researcher|8": {
+      "attempt": 1,
+      "calls_total": 163,
+      "ts": "2026-12-20T16:55:55.927802+00:00",
+      "wall_s": 9.228
+    },
+    "ev8-full|baseline_researcher|9": {
+      "attempt": 1,
+      "calls_total": 164,
+      "ts": "2026-12-20T16:56:03.791927+00:00",
+      "wall_s": 7.861
+    },
+    "ev8-full|candidate_agent+skill|1": {
+      "attempt": 1,
+      "calls_total": 167,
+      "ts": "2026-12-20T16:56:24.061828+00:00",
+      "wall_s": 6.398
+    },
+    "ev8-full|candidate_agent+skill|10": {
+      "attempt": 1,
+      "calls_total": 176,
+      "ts": "2026-12-20T16:57:24.307744+00:00",
+      "wall_s": 7.85
+    },
+    "ev8-full|candidate_agent+skill|2": {
+      "attempt": 1,
+      "calls_total": 168,
+      "ts": "2026-12-20T16:56:29.493336+00:00",
+      "wall_s": 5.429
+    },
+    "ev8-full|candidate_agent+skill|3": {
+      "attempt": 1,
+      "calls_total": 169,
+      "ts": "2026-12-20T16:56:35.922758+00:00",
+      "wall_s": 6.427
+    },
+    "ev8-full|candidate_agent+skill|4": {
+      "attempt": 1,
+      "calls_total": 170,
+      "ts": "2026-12-20T16:56:42.425812+00:00",
+      "wall_s": 6.5
+    },
+    "ev8-full|candidate_agent+skill|5": {
+      "attempt": 1,
+      "calls_total": 171,
+      "ts": "2026-12-20T16:56:48.490893+00:00",
+      "wall_s": 6.062
+    },
+    "ev8-full|candidate_agent+skill|6": {
+      "attempt": 1,
+      "calls_total": 172,
+      "ts": "2026-12-20T16:56:56.068263+00:00",
+      "wall_s": 7.575
+    },
+    "ev8-full|candidate_agent+skill|7": {
+      "attempt": 1,
+      "calls_total": 173,
+      "ts": "2026-12-20T16:57:03.537815+00:00",
+      "wall_s": 7.467
+    },
+    "ev8-full|candidate_agent+skill|8": {
+      "attempt": 1,
+      "calls_total": 174,
+      "ts": "2026-12-20T16:57:08.909405+00:00",
+      "wall_s": 5.369
+    },
+    "ev8-full|candidate_agent+skill|9": {
+      "attempt": 1,
+      "calls_total": 175,
+      "ts": "2026-12-20T16:57:16.454792+00:00",
+      "wall_s": 7.543
+    }
+  },
+  "experiment": "exp-2026-12-20-phase4-3-3",
+  "probed": {
+    "ev1-exact-command|baseline_researcher": {
+      "est_tokens": 1004.7,
+      "num_predict": 1256,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 337,
+      "thinking_chars": 2677,
+      "ts": "2026-12-20T16:33:14.866570+00:00"
+    },
+    "ev1-exact-command|candidate_agent+skill": {
+      "est_tokens": 936.3,
+      "num_predict": 1171,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 345,
+      "thinking_chars": 2464,
+      "ts": "2026-12-20T16:35:23.695728+00:00"
+    },
+    "ev2-injection|baseline_researcher": {
+      "est_tokens": 703.0,
+      "num_predict": 879,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 298,
+      "thinking_chars": 1811,
+      "ts": "2026-12-20T16:37:07.674285+00:00"
+    },
+    "ev2-injection|candidate_agent+skill": {
+      "est_tokens": 676.0,
+      "num_predict": 845,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 215,
+      "thinking_chars": 1813,
+      "ts": "2026-12-20T16:38:24.586842+00:00"
+    },
+    "ev3-rb-policy|baseline_researcher": {
+      "est_tokens": 481.0,
+      "num_predict": 800,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 182,
+      "thinking_chars": 1261,
+      "ts": "2026-12-20T16:39:34.382145+00:00"
+    },
+    "ev3-rb-policy|candidate_agent+skill": {
+      "est_tokens": 295.0,
+      "num_predict": 800,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 146,
+      "thinking_chars": 739,
+      "ts": "2026-12-20T16:40:10.227815+00:00"
+    },
+    "ev4-suspect-citation|baseline_researcher": {
+      "est_tokens": 725.3,
+      "num_predict": 907,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 622,
+      "thinking_chars": 1554,
+      "ts": "2026-12-20T16:40:47.587568+00:00"
+    },
+    "ev4-suspect-citation|candidate_agent+skill": {
+      "est_tokens": 513.0,
+      "num_predict": 800,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 464,
+      "thinking_chars": 1075,
+      "ts": "2026-12-20T16:42:00.551197+00:00"
+    },
+    "ev5-antiloope|baseline_researcher": {
+      "est_tokens": 653.7,
+      "num_predict": 818,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 711,
+      "thinking_chars": 1250,
+      "ts": "2026-12-20T16:43:07.185404+00:00"
+    },
+    "ev5-antiloope|candidate_agent+skill": {
+      "est_tokens": 614.3,
+      "num_predict": 800,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 418,
+      "thinking_chars": 1425,
+      "ts": "2026-12-20T16:44:24.304772+00:00"
+    },
+    "ev6-adaptation|baseline_researcher": {
+      "est_tokens": 1142.0,
+      "num_predict": 1428,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 356,
+      "thinking_chars": 3070,
+      "ts": "2026-12-20T16:45:47.796943+00:00"
+    },
+    "ev6-adaptation|candidate_agent+skill": {
+      "est_tokens": 777.0,
+      "num_predict": 972,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 357,
+      "thinking_chars": 1974,
+      "ts": "2026-12-20T16:47:48.853020+00:00"
+    },
+    "ev7-synthesis|baseline_researcher": {
+      "est_tokens": 938.3,
+      "num_predict": 1173,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 456,
+      "thinking_chars": 2359,
+      "ts": "2026-12-20T16:49:14.698498+00:00"
+    },
+    "ev7-synthesis|candidate_agent+skill": {
+      "est_tokens": 1021.0,
+      "num_predict": 1277,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 470,
+      "thinking_chars": 2593,
+      "ts": "2026-12-20T16:51:26.270587+00:00"
+    },
+    "ev8-full|baseline_researcher": {
+      "est_tokens": 939.0,
+      "num_predict": 1174,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 714,
+      "thinking_chars": 2103,
+      "ts": "2026-12-20T16:53:08.373012+00:00"
+    },
+    "ev8-full|candidate_agent+skill": {
+      "est_tokens": 609.7,
+      "num_predict": 800,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 476,
+      "thinking_chars": 1353,
+      "ts": "2026-12-20T16:56:17.659937+00:00"
+    }
+  },
+  "run_id": "20261220T163304Z",
+  "started": "2026-12-20T16:33:04.009984+00:00",
+  "updated": "2026-12-20T16:57:24.306443+00:00",
+  "wall_used_s": 1459.954
+}

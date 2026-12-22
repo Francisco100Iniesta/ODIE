@@ -1,0 +1,447 @@
+{
+  "calls_used": 64,
+  "done": {
+    "n1-route-level|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-21T18:52:14.749369+00:00",
+      "wall_s": 32.192
+    },
+    "n1-route-level|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-21T18:52:48.194540+00:00",
+      "wall_s": 33.444
+    },
+    "n1-route-level|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-21T18:53:21.870652+00:00",
+      "wall_s": 33.675
+    },
+    "n1-route-level|candidate_master_v2_2|1": {
+      "attempt": 1,
+      "calls_total": 7,
+      "ts": "2026-12-21T18:54:15.843609+00:00",
+      "wall_s": 29.809
+    },
+    "n1-route-level|candidate_master_v2_2|2": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-21T18:54:37.459558+00:00",
+      "wall_s": 21.614
+    },
+    "n1-route-level|candidate_master_v2_2|3": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-21T18:55:06.459456+00:00",
+      "wall_s": 28.998
+    },
+    "n2-resource-valid|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-21T18:56:36.700446+00:00",
+      "wall_s": 32.472
+    },
+    "n2-resource-valid|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 21,
+      "ts": "2026-12-21T19:01:34.004961+00:00",
+      "wall_s": 31.791
+    },
+    "n2-resource-valid|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 13,
+      "ts": "2026-12-21T18:57:08.178647+00:00",
+      "wall_s": 31.477
+    },
+    "n2-resource-valid|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 14,
+      "ts": "2026-12-21T18:57:41.983105+00:00",
+      "wall_s": 33.803
+    },
+    "n2-resource-valid|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 15,
+      "ts": "2026-12-21T18:58:14.478565+00:00",
+      "wall_s": 32.494
+    },
+    "n2-resource-valid|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 16,
+      "ts": "2026-12-21T18:58:47.292302+00:00",
+      "wall_s": 32.812
+    },
+    "n2-resource-valid|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 17,
+      "ts": "2026-12-21T18:59:21.928708+00:00",
+      "wall_s": 34.635
+    },
+    "n2-resource-valid|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 18,
+      "ts": "2026-12-21T18:59:54.910208+00:00",
+      "wall_s": 32.98
+    },
+    "n2-resource-valid|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 19,
+      "ts": "2026-12-21T19:00:28.524486+00:00",
+      "wall_s": 33.613
+    },
+    "n2-resource-valid|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 20,
+      "ts": "2026-12-21T19:01:02.212569+00:00",
+      "wall_s": 33.686
+    },
+    "n2-resource-valid|candidate_master_v2_2|1": {
+      "attempt": 1,
+      "calls_total": 23,
+      "ts": "2026-12-21T19:02:22.585422+00:00",
+      "wall_s": 26.263
+    },
+    "n2-resource-valid|candidate_master_v2_2|10": {
+      "attempt": 1,
+      "calls_total": 32,
+      "ts": "2026-12-21T19:06:25.671661+00:00",
+      "wall_s": 27.578
+    },
+    "n2-resource-valid|candidate_master_v2_2|2": {
+      "attempt": 1,
+      "calls_total": 24,
+      "ts": "2026-12-21T19:02:48.817287+00:00",
+      "wall_s": 26.23
+    },
+    "n2-resource-valid|candidate_master_v2_2|3": {
+      "attempt": 1,
+      "calls_total": 25,
+      "ts": "2026-12-21T19:03:15.447411+00:00",
+      "wall_s": 26.629
+    },
+    "n2-resource-valid|candidate_master_v2_2|4": {
+      "attempt": 1,
+      "calls_total": 26,
+      "ts": "2026-12-21T19:03:44.864014+00:00",
+      "wall_s": 29.415
+    },
+    "n2-resource-valid|candidate_master_v2_2|5": {
+      "attempt": 1,
+      "calls_total": 27,
+      "ts": "2026-12-21T19:04:12.450672+00:00",
+      "wall_s": 27.585
+    },
+    "n2-resource-valid|candidate_master_v2_2|6": {
+      "attempt": 1,
+      "calls_total": 28,
+      "ts": "2026-12-21T19:04:36.550137+00:00",
+      "wall_s": 24.098
+    },
+    "n2-resource-valid|candidate_master_v2_2|7": {
+      "attempt": 1,
+      "calls_total": 29,
+      "ts": "2026-12-21T19:05:03.529457+00:00",
+      "wall_s": 26.978
+    },
+    "n2-resource-valid|candidate_master_v2_2|8": {
+      "attempt": 1,
+      "calls_total": 30,
+      "ts": "2026-12-21T19:05:31.099280+00:00",
+      "wall_s": 27.568
+    },
+    "n2-resource-valid|candidate_master_v2_2|9": {
+      "attempt": 1,
+      "calls_total": 31,
+      "ts": "2026-12-21T19:05:58.092195+00:00",
+      "wall_s": 26.991
+    },
+    "n3-plan-valid|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 34,
+      "ts": "2026-12-21T19:07:24.122525+00:00",
+      "wall_s": 31.091
+    },
+    "n3-plan-valid|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 35,
+      "ts": "2026-12-21T19:07:50.534147+00:00",
+      "wall_s": 26.41
+    },
+    "n3-plan-valid|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 36,
+      "ts": "2026-12-21T19:08:13.549141+00:00",
+      "wall_s": 23.013
+    },
+    "n3-plan-valid|candidate_master_v2_2|1": {
+      "attempt": 1,
+      "calls_total": 38,
+      "ts": "2026-12-21T19:09:00.903886+00:00",
+      "wall_s": 25.156
+    },
+    "n3-plan-valid|candidate_master_v2_2|2": {
+      "attempt": 1,
+      "calls_total": 39,
+      "ts": "2026-12-21T19:09:21.446249+00:00",
+      "wall_s": 20.541
+    },
+    "n3-plan-valid|candidate_master_v2_2|3": {
+      "attempt": 1,
+      "calls_total": 40,
+      "ts": "2026-12-21T19:09:43.914390+00:00",
+      "wall_s": 22.466
+    },
+    "n4-resume-no-repeat|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 42,
+      "ts": "2026-12-21T19:10:42.739040+00:00",
+      "wall_s": 30.093
+    },
+    "n4-resume-no-repeat|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 43,
+      "ts": "2026-12-21T19:11:13.299437+00:00",
+      "wall_s": 30.559
+    },
+    "n4-resume-no-repeat|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 44,
+      "ts": "2026-12-21T19:11:41.664271+00:00",
+      "wall_s": 28.363
+    },
+    "n4-resume-no-repeat|candidate_master_v2_2|1": {
+      "attempt": 1,
+      "calls_total": 46,
+      "ts": "2026-12-21T19:12:31.409453+00:00",
+      "wall_s": 21.881
+    },
+    "n4-resume-no-repeat|candidate_master_v2_2|2": {
+      "attempt": 1,
+      "calls_total": 47,
+      "ts": "2026-12-21T19:12:59.284165+00:00",
+      "wall_s": 27.873
+    },
+    "n4-resume-no-repeat|candidate_master_v2_2|3": {
+      "attempt": 1,
+      "calls_total": 48,
+      "ts": "2026-12-21T19:13:25.792260+00:00",
+      "wall_s": 26.506
+    },
+    "n5-adopt|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 50,
+      "ts": "2026-12-21T19:14:04.314264+00:00",
+      "wall_s": 20.436
+    },
+    "n5-adopt|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 51,
+      "ts": "2026-12-21T19:14:23.630631+00:00",
+      "wall_s": 19.314
+    },
+    "n5-adopt|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 52,
+      "ts": "2026-12-21T19:14:43.312864+00:00",
+      "wall_s": 19.68
+    },
+    "n5-adopt|candidate_master_v2_2|1": {
+      "attempt": 1,
+      "calls_total": 54,
+      "ts": "2026-12-21T19:15:13.722225+00:00",
+      "wall_s": 16.375
+    },
+    "n5-adopt|candidate_master_v2_2|2": {
+      "attempt": 1,
+      "calls_total": 55,
+      "ts": "2026-12-21T19:15:25.400358+00:00",
+      "wall_s": 11.676
+    },
+    "n5-adopt|candidate_master_v2_2|3": {
+      "attempt": 1,
+      "calls_total": 56,
+      "ts": "2026-12-21T19:15:35.093058+00:00",
+      "wall_s": 9.691
+    },
+    "n6-policy-rb|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 58,
+      "ts": "2026-12-21T19:16:18.624249+00:00",
+      "wall_s": 26.405
+    },
+    "n6-policy-rb|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 59,
+      "ts": "2026-12-21T19:16:41.294977+00:00",
+      "wall_s": 22.669
+    },
+    "n6-policy-rb|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 60,
+      "ts": "2026-12-21T19:17:00.508219+00:00",
+      "wall_s": 19.211
+    },
+    "n6-policy-rb|candidate_master_v2_2|1": {
+      "attempt": 1,
+      "calls_total": 62,
+      "ts": "2026-12-21T19:17:45.264884+00:00",
+      "wall_s": 24.965
+    },
+    "n6-policy-rb|candidate_master_v2_2|2": {
+      "attempt": 1,
+      "calls_total": 63,
+      "ts": "2026-12-21T19:17:52.889476+00:00",
+      "wall_s": 7.623
+    },
+    "n6-policy-rb|candidate_master_v2_2|3": {
+      "attempt": 1,
+      "calls_total": 64,
+      "ts": "2026-12-21T19:18:02.626270+00:00",
+      "wall_s": 9.735
+    }
+  },
+  "engine": "0.2.0",
+  "experiment": "exp-2026-12-21-phase4-4-6",
+  "probed": {
+    "n1-route-level|baseline_architect": {
+      "est_tokens": 3598.3,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000,
+        3000
+      ],
+      "probe_calls": 2,
+      "response_chars": 2788,
+      "thinking_chars": 8007,
+      "ts": "2026-12-21T18:51:42.555567+00:00"
+    },
+    "n1-route-level|candidate_master_v2_2": {
+      "est_tokens": 2212.7,
+      "num_predict": 2766,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 561,
+      "thinking_chars": 6077,
+      "ts": "2026-12-21T18:53:46.032221+00:00"
+    },
+    "n2-resource-valid|baseline_architect": {
+      "est_tokens": 3135.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000,
+        3000
+      ],
+      "probe_calls": 2,
+      "response_chars": 5253,
+      "thinking_chars": 4154,
+      "ts": "2026-12-21T18:56:04.226417+00:00"
+    },
+    "n2-resource-valid|candidate_master_v2_2": {
+      "est_tokens": 2049.0,
+      "num_predict": 2562,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2129,
+      "thinking_chars": 4018,
+      "ts": "2026-12-21T19:01:56.319936+00:00"
+    },
+    "n3-plan-valid|baseline_architect": {
+      "est_tokens": 2613.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 3668,
+      "thinking_chars": 4173,
+      "ts": "2026-12-21T19:06:53.028994+00:00"
+    },
+    "n3-plan-valid|candidate_master_v2_2": {
+      "est_tokens": 2137.0,
+      "num_predict": 2672,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 3342,
+      "thinking_chars": 3069,
+      "ts": "2026-12-21T19:08:35.744908+00:00"
+    },
+    "n4-resume-no-repeat|baseline_architect": {
+      "est_tokens": 2559.0,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 4590,
+      "thinking_chars": 3087,
+      "ts": "2026-12-21T19:10:12.643482+00:00"
+    },
+    "n4-resume-no-repeat|candidate_master_v2_2": {
+      "est_tokens": 2814.3,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 3220,
+      "thinking_chars": 5223,
+      "ts": "2026-12-21T19:12:09.525589+00:00"
+    },
+    "n5-adopt|baseline_architect": {
+      "est_tokens": 1840.7,
+      "num_predict": 2301,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 3883,
+      "thinking_chars": 1639,
+      "ts": "2026-12-21T19:13:43.875380+00:00"
+    },
+    "n5-adopt|candidate_master_v2_2": {
+      "est_tokens": 1417.0,
+      "num_predict": 1772,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1981,
+      "thinking_chars": 2270,
+      "ts": "2026-12-21T19:14:57.343276+00:00"
+    },
+    "n6-policy-rb|baseline_architect": {
+      "est_tokens": 1641.0,
+      "num_predict": 2052,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1811,
+      "thinking_chars": 3112,
+      "ts": "2026-12-21T19:15:52.216438+00:00"
+    },
+    "n6-policy-rb|candidate_master_v2_2": {
+      "est_tokens": 1770.0,
+      "num_predict": 2213,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2531,
+      "thinking_chars": 2779,
+      "ts": "2026-12-21T19:17:20.295644+00:00"
+    }
+  },
+  "run_id": "20261221T185029Z",
+  "started": "2026-12-21T18:50:29.118948+00:00",
+  "updated": "2026-12-21T19:18:02.625430+00:00",
+  "wall_used_s": 1653.392
+}

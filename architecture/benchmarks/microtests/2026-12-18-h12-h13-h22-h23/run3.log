@@ -1,0 +1,12 @@
+H13 control rep5 ok=True resp_len=234 t=5.214s
+H22 control rep1 ok=True resp_len=164 t=25.209s
+H22 control rep2 ok=True resp_len=142 t=28.142s
+H22 control rep3 ok=True resp_len=119 t=17.625s
+H22 control rep4 ok=True resp_len=166 t=19.521s
+H22 control rep5 ok=True resp_len=110 t=19.945s
+H23 layers rep1 ok=True resp_len=0 t=41.479s
+H23 layers rep2 ok=True resp_len=0 t=42.105s
+H23 layers rep3 ok=True resp_len=0 t=42.133s
+H23 layers rep4 ok=True resp_len=0 t=42.825s
+H23 layers rep5 ok=True resp_len=0 t=41.872s
+DONE run3

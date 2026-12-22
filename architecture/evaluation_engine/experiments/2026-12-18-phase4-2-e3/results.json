@@ -1,0 +1,84 @@
+{
+  "experiment": "exp-2026-12-18-phase4-2-e3",
+  "generated": "2026-12-19T09:09:04.383659+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 2,
+  "n_rows_total": 12,
+  "n_scored_targets": 10,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "H22 (design.md §2-E3): context manifest (budget + capas + prioridad + orden, generado por rt.context_manager.make_manifest + render_context_prompt) vs. texto crudo, para extraer 3 hallazgos cuantitativos (GT) de un texto de laboratorio ~1 K palabras con 4 distractores numéricos. Aceptación pre-registrada: jaccard(manifest) ≥ 0.75 Y correct ≥ correct_control Y (completion_tokens O thinking) ≤ control. Métrica exploratoria (no decisional): distractor_rejection. Presupuesto (mitigación E1/E2): num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000; máx. 2 sondas×2 + 10 réplicas = 14 llamadas. Riesgo de efecto techo DOCUMENTADO (techo de precisión y de variabilidad por formato estricto; si el control no reproduce el fallo objetivo → NULO según régimen §4, se declara).",
+  "schema": "ee-results/1",
+  "tasks": {
+    "h22-manifest": {
+      "agg": {
+        "control": {
+          "completion_tokens": {
+            "mean": 383.0
+          },
+          "correct": {
+            "mean": 1.0
+          },
+          "distractor_rejection": {
+            "mean": 0.0
+          },
+          "empty_rate": 0.0,
+          "findings_set": {
+            "distinct_sets": 1,
+            "jaccard_mean": 1.0
+          },
+          "mean_completion_tokens": 383.0,
+          "mean_thinking_chars": 1209.8,
+          "n": 5,
+          "thinking_chars": {
+            "mean": 1209.8
+          }
+        },
+        "manifest": {
+          "completion_tokens": {
+            "mean": 362.2
+          },
+          "correct": {
+            "mean": 1.0
+          },
+          "distractor_rejection": {
+            "mean": 0.0
+          },
+          "empty_rate": 0.0,
+          "findings_set": {
+            "distinct_sets": 1,
+            "jaccard_mean": 1.0
+          },
+          "mean_completion_tokens": 362.2,
+          "mean_thinking_chars": 1115.4,
+          "n": 5,
+          "thinking_chars": {
+            "mean": 1115.4
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "manifest",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 362.2,
+            "value": 1.0
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 1.0,
+        "delta": 0.0,
+        "direction": "higher",
+        "guards": [],
+        "min_delta": 0.0,
+        "primary": "correct",
+        "variant_value": 1.0,
+        "verdict": "NULO"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[trackb] B1 r1 -> {"artifact_ok": 1.0}
+[trackb] B1 r2 -> {"artifact_ok": 1.0}
+[trackb] B1 r3 -> {"artifact_ok": 1.0}
+Traceback (most recent call last):
+  File "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-4/track_b/controller.py", line 637, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-4/track_b/controller.py", line 587, in main
+    rec = run_task(task, run)
+  File "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-4/track_b/controller.py", line 502, in run_task
+    p1 = subprocess.Popen(cmd, open(sp1, "wb"), open(ep1, "wb"),
+                          env=bwrap_env(), start_new_session=True)
+  File "/pool_sas/finiesta/miniforge3/envs/ollama/lib/python3.15/subprocess.py", line 1049, in __init__
+    raise TypeError("bufsize must be an integer")
+TypeError: bufsize must be an integer

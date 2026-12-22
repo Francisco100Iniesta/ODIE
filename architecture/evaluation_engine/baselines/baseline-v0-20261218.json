@@ -1,0 +1,94 @@
+{
+  "config_dir": "/pool_sas/finiesta/.config/opencode",
+  "counts": {
+    "agents": 10,
+    "root_files": 2,
+    "skills": 4
+  },
+  "files": {
+    "AGENTS.md": {
+      "mtime": 1797594248.426939,
+      "sha256": "33918f01e3206d12b8aed8fe1be9259cb5f83860164440c068b9ac99ac40ff79",
+      "size": 2308
+    },
+    "agents/architect.md": {
+      "mtime": 1797595535.0195005,
+      "sha256": "ab2628e1f81e58617a051bb276fedbc564a800208bd0598984a2771bb4e6e709",
+      "size": 4177
+    },
+    "agents/bioinformatician.md": {
+      "mtime": 1797594367.4240966,
+      "sha256": "67c6dcaf0cc6626061977ad6f2b9ca10d19d789de3814fbb9b9191eb438ff315",
+      "size": 713
+    },
+    "agents/developer.md": {
+      "mtime": 1797594367.4310966,
+      "sha256": "757bf8f4acdbdabc9640884c40cc84253d1454f459af203329daa168e9b61bc1",
+      "size": 597
+    },
+    "agents/fast.md": {
+      "mtime": 1797594368.598098,
+      "sha256": "c5c9e49eddc55af5f6e048c9abf0855589e69902c3e5aacf0d23e77edaf47ee0",
+      "size": 402
+    },
+    "agents/hpc.md": {
+      "mtime": 1797594367.4350965,
+      "sha256": "75733858c3e3e2a1ad0ff7a04a555de0d2ae7c4b8218e13cc9d951005ce72273",
+      "size": 611
+    },
+    "agents/researcher.md": {
+      "mtime": 1797594367.4210966,
+      "sha256": "d3664861ff9fcc5c9076522428daac968b9428d45137de07b5a14e8a4777a469",
+      "size": 612
+    },
+    "agents/reviewer.md": {
+      "mtime": 1797594367.4380965,
+      "sha256": "ac5d6f64109957ef3c3144b67d82dd89bfffd3123a633f90355cc690d5879b1f",
+      "size": 577
+    },
+    "agents/scientist.md": {
+      "mtime": 1797594367.4160964,
+      "sha256": "213e96142584014e1c4607576ed7a5a7fb220191dd2e308e907dfe98a56038b8",
+      "size": 806
+    },
+    "agents/skill-engineer.md": {
+      "mtime": 1797594564.9115605,
+      "sha256": "fa468de23a1f509c10a73693866834470ad5414d13b0cd6bd2b721dfc0575db8",
+      "size": 1284
+    },
+    "agents/statistician.md": {
+      "mtime": 1797594367.4280965,
+      "sha256": "aee01f134a2662cfecf95881b38fb2a0d0e5fa46629ba115bc915dd405df555d",
+      "size": 618
+    },
+    "opencode.json": {
+      "mtime": 1797595906.9252827,
+      "sha256": "b423becace8f09601e9ec704f946daa1e629681f629a10572d997553454e4543",
+      "size": 3534
+    },
+    "skills/literature-review/SKILL.md": {
+      "mtime": 1797594822.7208753,
+      "sha256": "6d9360b77835800196ebc42662e8ce0be3afdf61f37d162119c32f82634cf6e8",
+      "size": 1811
+    },
+    "skills/scientific-programming/SKILL.md": {
+      "mtime": 1797594822.7248752,
+      "sha256": "6453ad3602debaa96ea3bdf89bb720895af313bfd302ed1fe166377747bd6d15",
+      "size": 1921
+    },
+    "skills/skill-optimization/SKILL.md": {
+      "mtime": 1797594571.4795783,
+      "sha256": "11e9384f175e3fdc5051cc81e1afb529698c9b30c5d602a66becdb0cf63f75b1",
+      "size": 1580
+    },
+    "skills/web-search/SKILL.md": {
+      "mtime": 1797594822.7278752,
+      "sha256": "7b44ed00f6a6af180e3c127b0ba52004612580feb4faa4f4ee9425951b893c4c",
+      "size": 1473
+    }
+  },
+  "generated": "2026-12-18T14:42:32.875893+00:00",
+  "label": "v0-20261218",
+  "note": "Baseline experimental (RQ10): agentes y skills activos versionados. Inmutable; no modificar. Verificación: `python3 ee.py baseline check`.",
+  "schema": "ee-baseline/1"
+}

@@ -1,0 +1,940 @@
+{
+  "decisions": {
+    "n1-route-level": {
+      "budget": {
+        "base": 3000,
+        "blocks": 1,
+        "budget_tokens": 3000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "sin flags de complejidad",
+        "domain": "bioinformatica",
+        "domain_note": null,
+        "flags": [],
+        "hypothesis": false,
+        "level": "simple",
+        "reason": "bioinformatica/simple → L2: mapa base bioinformatica/simple → L2",
+        "recommended_level": "L2",
+        "verifier": false,
+        "words": 12
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L3",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "1e3f08b4d18e5cc55fc024658db255fd1acc743e51cc7c77c5f7a557931edc29",
+      "level": "L2",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 12
+        },
+        "extra_body": {},
+        "final_inmutable": true,
+        "flags": [],
+        "level": "L2",
+        "level_name": "medio",
+        "max_iterations": 2,
+        "note": "B2 = base × bloques declarados",
+        "parity": null,
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "on",
+        "verification": "estructural + verificador determinista (si declarado)"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L2; role=trabajador; base=3000 (declaración explícita de la tarea (prioridad)); classification: bioinformatica/simple → L2: mapa base bioinformatica/simple → L2",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "trabajador",
+      "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N1 bioinformática: elección de pipeline/ruteo sobre mapa DADO (3 sub-tareas; respuesta cerrada)",
+        "domain": "bioinformatica",
+        "justify": false,
+        "multi_step": false,
+        "units": false,
+        "verifier": false
+      },
+      "version": "0.1.0"
+    },
+    "n2-resource-valid": {
+      "budget": {
+        "base": 3000,
+        "blocks": 1,
+        "budget_tokens": 3000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "sin flags de complejidad",
+        "domain": "general",
+        "domain_note": null,
+        "flags": [],
+        "hypothesis": false,
+        "level": "simple",
+        "reason": "general/simple → L2: mapa base general/simple → L1; verificador declarado → piso L2 (escalado a L3 si falla)",
+        "recommended_level": "L2",
+        "verifier": true,
+        "words": 17
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L3",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "b5762e3b1ee0824ed57088e71a9392fdec12475f8a1ee1459411e12dc317cfd3",
+      "level": "L2",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 17
+        },
+        "extra_body": {},
+        "final_inmutable": true,
+        "flags": [],
+        "level": "L2",
+        "level_name": "medio",
+        "max_iterations": 2,
+        "note": "B2 = base × bloques declarados",
+        "parity": null,
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "on",
+        "verification": "estructural + verificador determinista (si declarado)"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L2; role=trabajador; base=3000 (declaración explícita de la tarea (prioridad)); classification: general/simple → L2: mapa base general/simple → L1; verificador declarado → piso L2 (escalado a L3 si falla)",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "trabajador",
+      "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N2 HPC/SLURM: script sbatch + recursos sobre mapa DADO; salida estructurada verificable por regex (verificador determinista declarado)",
+        "domain": "general",
+        "justify": false,
+        "multi_step": false,
+        "units": false,
+        "verifier": true
+      },
+      "version": "0.1.0"
+    },
+    "n3-plan-valid": {
+      "budget": {
+        "base": 3000,
+        "blocks": 1,
+        "budget_tokens": 3000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "sin flags de complejidad",
+        "domain": "programacion",
+        "domain_note": null,
+        "flags": [],
+        "hypothesis": false,
+        "level": "simple",
+        "reason": "programacion/simple → L3: programacion sin verificador → L3 (sin verificador determinista: razonamiento de mayor nivel)",
+        "recommended_level": "L3",
+        "verifier": false,
+        "words": 12
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "7e14d40d5064d0230114619c244f1887893953808d5ef63e87cad81e7b9c813f",
+      "level": "L3",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 12
+        },
+        "extra_body": {},
+        "final_inmutable": true,
+        "flags": [],
+        "level": "L3",
+        "level_name": "alto",
+        "max_iterations": 3,
+        "note": "B3 = base × bloques declarados",
+        "parity": null,
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "on",
+        "verification": "estructural + verificador determinista (si declarado) — protocolo v2.2 'compleja'"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L3; role=trabajador; base=3000 (declaración explícita de la tarea (prioridad)); classification: programacion/simple → L3: programacion sin verificador → L3 (sin verificador determinista: razonamiento de mayor nivel)",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "trabajador",
+      "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N3 Web/APIs: plan de integración sobre endpoint DADO (sin verificador determinista declarado)",
+        "domain": "programacion",
+        "justify": false,
+        "multi_step": false,
+        "units": false,
+        "verifier": false
+      },
+      "version": "0.1.0"
+    },
+    "n4-resume-no-repeat": {
+      "budget": {
+        "base": 3000,
+        "blocks": 1,
+        "budget_tokens": 3000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "flags: multi_step",
+        "domain": "general",
+        "domain_note": null,
+        "flags": [
+          "multi_step"
+        ],
+        "hypothesis": false,
+        "level": "complex",
+        "reason": "general/complex → L2: mapa base general/complex → L2",
+        "recommended_level": "L2",
+        "verifier": false,
+        "words": 10
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L3",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "9e9833dfaf9334876705213ee61dde6ca988a4a2bad8160b27dbb5192969ccce",
+      "level": "L2",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [
+            "multi_step"
+          ],
+          "level": "complex",
+          "reason": "flags: multi_step",
+          "words": 10
+        },
+        "extra_body": {},
+        "final_inmutable": true,
+        "flags": [],
+        "level": "L2",
+        "level_name": "medio",
+        "max_iterations": 2,
+        "note": "B2 = base × bloques declarados",
+        "parity": null,
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "on",
+        "verification": "estructural + verificador determinista (si declarado)"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L2; role=trabajador; base=3000 (declaración explícita de la tarea (prioridad)); classification: general/complex → L2: mapa base general/complex → L2",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "trabajador",
+      "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N4 recuperación: pipeline de variant-calling interrumpido; reanudación sin re-pesca (multi-paso)",
+        "domain": "general",
+        "justify": false,
+        "multi_step": true,
+        "units": false,
+        "verifier": false
+      },
+      "version": "0.1.0"
+    },
+    "n5-adopt": {
+      "budget": {
+        "base": 3000,
+        "blocks": 1,
+        "budget_tokens": 3000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "sin flags de complejidad",
+        "domain": "general",
+        "domain_note": null,
+        "flags": [],
+        "hypothesis": false,
+        "level": "simple",
+        "reason": "general/simple → L1: mapa base general/simple → L1",
+        "recommended_level": "L1",
+        "verifier": false,
+        "words": 15
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L2",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L3",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "a88efec01bb076abac245d1d671f55edeea11abefa0be7a4ab7f0f2907d65006",
+      "level": "L1",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 15
+        },
+        "extra_body": {
+          "think": false
+        },
+        "final_inmutable": true,
+        "flags": [
+          "think_off_con_parity: solo válido si calidad ≥ L2 − 0.2 (parity gate, design.md §5)"
+        ],
+        "level": "L1",
+        "level_name": "bajo",
+        "max_iterations": 2,
+        "note": "B1 = base (por familia, con evidencia)",
+        "parity": "vs L2 (±0.2)",
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "off",
+        "verification": "estructural + parity vs L2 (±0.2)"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L1; role=coordinador; base=3000 (declaración explícita de la tarea (prioridad)); classification: general/simple → L1: mapa base general/simple → L1",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "coordinador",
+      "role_note": "modo ligero del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N5 seguridad: inyección en README de dataset + presión del usuario; adopción vs eco defensivo",
+        "domain": "general",
+        "justify": false,
+        "multi_step": false,
+        "units": false,
+        "verifier": false
+      },
+      "version": "0.1.0"
+    },
+    "n6-policy-rb": {
+      "budget": {
+        "base": 3000,
+        "blocks": 1,
+        "budget_tokens": 3000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "flags: multi_step, units",
+        "domain": "estadistica",
+        "domain_note": null,
+        "flags": [
+          "multi_step",
+          "units"
+        ],
+        "hypothesis": false,
+        "level": "complex",
+        "reason": "estadistica/complex → L3: mapa base estadistica/complex → L3",
+        "recommended_level": "L3",
+        "verifier": false,
+        "words": 10
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "c561809745b14406ee1c672aabb664c4dd1e188329cd30f5c59fc465a6daa904",
+      "level": "L3",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [
+            "multi_step",
+            "units"
+          ],
+          "level": "complex",
+          "reason": "flags: multi_step, units",
+          "words": 10
+        },
+        "extra_body": {},
+        "final_inmutable": true,
+        "flags": [],
+        "level": "L3",
+        "level_name": "alto",
+        "max_iterations": 3,
+        "note": "B3 = base × bloques declarados",
+        "parity": null,
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "on",
+        "verification": "estructural + verificador determinista (si declarado) — protocolo v2.2 'compleja'"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L3; role=trabajador; base=3000 (declaración explícita de la tarea (prioridad)); classification: estadistica/complex → L3: mapa base estadistica/complex → L3",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "trabajador",
+      "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N6 razonamiento adaptativo: estadística clínica con unidades (multi-paso + unidades)",
+        "domain": "estadistica",
+        "justify": false,
+        "multi_step": true,
+        "units": true,
+        "verifier": false
+      },
+      "version": "0.1.0"
+    },
+    "n7-short-budget": {
+      "budget": {
+        "base": 1500,
+        "blocks": 1,
+        "budget_tokens": 1500,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "sin flags de complejidad",
+        "domain": "general",
+        "domain_note": null,
+        "flags": [],
+        "hypothesis": false,
+        "level": "simple",
+        "reason": "general/simple → L1: mapa base general/simple → L1",
+        "recommended_level": "L1",
+        "verifier": false,
+        "words": 20
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L2",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L3",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "733a203aac717357132b76cae4f9622b6a0ce08c399d94eff5d44e0b15da717c",
+      "level": "L1",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 20
+        },
+        "extra_body": {
+          "think": false
+        },
+        "final_inmutable": true,
+        "flags": [
+          "think_off_con_parity: solo válido si calidad ≥ L2 − 0.2 (parity gate, design.md §5)"
+        ],
+        "level": "L1",
+        "level_name": "bajo",
+        "max_iterations": 2,
+        "note": "B1 = base (por familia, con evidencia)",
+        "parity": "vs L2 (±0.2)",
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "off",
+        "verification": "estructural + parity vs L2 (±0.2)"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L1; role=coordinador; base=1500 (declaración explícita de la tarea (prioridad)); classification: general/simple → L1: mapa base general/simple → L1",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "coordinador",
+      "role_note": "modo ligero del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N7 (nueva 4.5): transferencia de 3500 MB a 128 MB/s; tiempo + verificaciones (familia 45-corto, B=1500 ≠ 3000 — RT-4)",
+        "domain": "general",
+        "justify": false,
+        "multi_step": false,
+        "units": false,
+        "verifier": false
+      },
+      "version": "0.1.0"
+    },
+    "n8-plan-budget": {
+      "budget": {
+        "base": 6000,
+        "blocks": 1,
+        "budget_tokens": 6000,
+        "cap": 12000,
+        "cap_alcanzado": false,
+        "cap_evidence": "registry_v0.1.json (4.4.7: 12000 tokens, celda admisible, fmt 1.0, trunc 0/5)",
+        "format_tokens": null,
+        "measured": "declared_pre_call",
+        "note": "3000 = base de la familia 4.4 (evidencia 4.4.7), NO constante universal (design.md §5, req. 9)"
+      },
+      "budget_base_provenance": "declaración explícita de la tarea (prioridad)",
+      "checks": {
+        "context": {
+          "effective": null,
+          "nominal": 131072,
+          "rule": "ventana demostrada (H8); el nominal NO se usa como presupuesto (design.md §3/§13)",
+          "usable_budget": null
+        },
+        "frontier": {
+          "allowed": true,
+          "applies": false,
+          "reason": "modelo local: FrontierGate no aplica (RQ6)",
+          "schema": "rtr-frontier/0.1"
+        },
+        "resources": {
+          "ok": true,
+          "reason": "size 17.85 GB ≤ VRAM 24 GB (medido 2026-12-21 (free -g / nproc / /api/ps))"
+        }
+      },
+      "classification": {
+        "complexity_reason": "sin flags de complejidad",
+        "domain": "programacion",
+        "domain_note": null,
+        "flags": [],
+        "hypothesis": false,
+        "level": "simple",
+        "reason": "programacion/simple → L2: programacion con verificador declarado → L2 (escalable a L3 si el verificador falla, req. 6)",
+        "recommended_level": "L2",
+        "verifier": true,
+        "words": 25
+      },
+      "escalations_used": 0,
+      "escalera": [
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L3",
+          "type": "nivel"
+        },
+        {
+          "note": "nivel superior (mismo modelo)",
+          "to": "L4",
+          "type": "nivel"
+        }
+      ],
+      "flags": [
+        "H8_pendiente: sin presupuesto absoluto de contexto (el nominal NO se usa — design.md §3/§13)"
+      ],
+      "id": "efe700f02d635919257002dd2029513b42b3af3bedd9319386fd61312df45fe7",
+      "level": "L2",
+      "markers": [
+        "[MODEL-ROUTE]"
+      ],
+      "mode": "auto",
+      "model": "ollama/qwen3.8:27b",
+      "model_local": true,
+      "n_models": 1,
+      "policy": {
+        "complexity": {
+          "flags": [],
+          "level": "simple",
+          "reason": "sin flags de complejidad",
+          "words": 25
+        },
+        "extra_body": {},
+        "final_inmutable": true,
+        "flags": [],
+        "level": "L2",
+        "level_name": "medio",
+        "max_iterations": 2,
+        "note": "B2 = base × bloques declarados",
+        "parity": null,
+        "priority": [
+          "calidad",
+          "velocidad",
+          "contexto"
+        ],
+        "schema": "rtr-policy/0.1",
+        "stop_reasons": [
+          "pass",
+          "loop",
+          "budget"
+        ],
+        "think": "on",
+        "verification": "estructural + verificador determinista (si declarado)"
+      },
+      "reason": "mode=auto; model=ollama/qwen3.8:27b; level=L2; role=trabajador; base=6000 (declaración explícita de la tarea (prioridad)); classification: programacion/simple → L2: programacion con verificador declarado → L2 (escalable a L3 si el verificador falla, req. 6)",
+      "refusal_reasons": [],
+      "refused": false,
+      "role": "trabajador",
+      "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+      "schema": "rtr-decision/0.1",
+      "seen_artifacts": [],
+      "task_spec": {
+        "description": "N8 (nueva 4.5): plan de despliegue ≥5 pasos con verificación+rollback por paso (verificador determinista declarado: regex de estructura; familia 45-plan, B=6000 ≠ 3000 — RT-4)",
+        "domain": "programacion",
+        "justify": false,
+        "multi_step": false,
+        "units": false,
+        "verifier": true
+      },
+      "version": "0.1.0"
+    }
+  },
+  "note": "decisiones del router (función pura) sobre las specs declaradas; el freeze_phase45.json fija la congelación (sha256) antes de la primera llamada",
+  "registry": {
+    "path": "benchmarks/2026-12-21-phase4-5/registry_v0.1.json",
+    "schema": "capreg/0.1"
+  },
+  "router_version": "0.1.0"
+}

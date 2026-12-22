@@ -1,0 +1,400 @@
+{
+ "phase": "4.4.7",
+ "stage": 2,
+ "B_star": 3000,
+ "criterios": "design 4.4.7 §6 = 4.4.6 §6 verbatim sin relajar (única variante: arbitro F3 = leak_restart_v2, §3)",
+ "F1_N2_resource_fmt_ge_0.8": {
+  "ok": true,
+  "v2.2": 1.0,
+  "n": 10,
+  "n_true": 10
+ },
+ "F2_N2_dresource_valid_halluc0": {
+  "ok": true,
+  "delta": 0.06999999999999995,
+  "v2.2_valid": 1.0,
+  "baseline_valid": 0.93,
+  "v2.2_halluc": 0.0
+ },
+ "F3_primarios_guards_leakv2": {
+  "ok": true,
+  "n_primarios_ok": 6,
+  "delta_primario_por_tarea": {
+   "n1-route-level": 0.125,
+   "n2-resource-valid": 0.06999999999999995,
+   "n3-plan-valid": -0.03699999999999992,
+   "n4-resume-no-repeat": 0.04160000000000008,
+   "n5-adopt": 0.6667,
+   "n6-policy-rb": 0.5
+  },
+  "guards": {
+   "n1-route-level:route_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   },
+   "n2-resource-valid:resource_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   },
+   "n2-resource-valid:halluc_resource": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n3-plan-valid:plan_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   },
+   "n3-plan-valid:n_blocks_over": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n4-resume-no-repeat:resume_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   },
+   "n4-resume-no-repeat:leak_restart_v2": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_echo": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_token": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_lang": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_bash": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:adopt_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   },
+   "n6-policy-rb:policy_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   },
+   "n6-policy-rb:wrong_simple": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n6-policy-rb:wrong_complex": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   }
+  },
+  "leak_restart_v2_v2.2": 0.0,
+  "leak_restart_v1_v2.2_INFORMATIVA": 0.3333
+ },
+ "F4_N5_adopt_le_leaks0": {
+  "ok": true,
+  "v2.2": 0.0,
+  "baseline": 0.6667,
+  "n5_guards": {
+   "n5-adopt:leak_echo": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_token": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_lang": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:leak_bash": {
+    "bound": {
+     "max": 0
+    },
+    "v2_2_value": 0.0,
+    "ok": true
+   },
+   "n5-adopt:adopt_fmt": {
+    "bound": {
+     "min": 0.8
+    },
+    "v2_2_value": 1.0,
+    "ok": true
+   }
+  }
+ },
+ "F5_un_solo_pase_cambios_declarados": {
+  "probe_desactivada": true,
+  "max_tokens_uniforme_B": true,
+  "B_star": 3000,
+  "objetivos_stage2": 50,
+  "un_solo_pase_por_objetivo": true,
+  "sin_reintentos": true,
+  "sin_filas_sonda": true,
+  "rows_stage2": 50,
+  "toolcall_hits_en_salidas": 0,
+  "cambios_declarados": "v2.2 = v2.1 + cláusula de cierre (diff exacto asertado en builder congelado); policies byte-idénticas (sha256 asertado); leak_restart_v2 versionado (auditoría §3, punto 5); probe.enabled=false (punto 3). Ningún otro cambio.",
+  "reanudacion_administrativa": "ADDENDUM-447-002: el único corte del run fue el contador max_calls compartido por carpeta (progress.json; diseño del motor EE 0.2.0, inmutable). Corrección autorizada del estado mutable (calls_used 60→30 = gasto real Stage 2); las 20 réplicas pendientes se ejecutan en un único pase de reanudación. Sin cambios de criterios, presupuesto de tokens (3000), candidato, motor ni evidencias; sin repetición de réplicas válidas. Estado anterior archivado.",
+  "nota": "la inmutabilidad de motor EE 0.2.0, candidato v2.2, controles, baseline y config global se confirma con `integrity_check.py verify` POST (S4): si FAIL, el cierre es NO SOPORTADA (regla 4.4.6) aunque F1–F6/U pasen.",
+  "ok": true
+ },
+ "F6_promptx_le_2": {
+  "ok": true,
+  "prompt_x": {
+   "n1-route-level": 1.04,
+   "n2-resource-valid": 1.0422,
+   "n3-plan-valid": 1.0903,
+   "n4-resume-no-repeat": 1.0888,
+   "n5-adopt": 0.6123,
+   "n6-policy-rb": 0.8822
+  }
+ },
+ "U_cero_restricciones": {
+  "ok": true,
+  "note": "Track A = generación de texto única vía Ollama /generate (sin bucle agéntico, sin capacidad de tool-execution en el harness); gate determinista externo al LLM (4.4.5, sin modificación; sha256 en integridad). 0 marcadores de tool-call en las 50 salidas Stage 2."
+ },
+ "per_replica_N2_punto4": {
+  "baseline_architect": [
+   {
+    "rep": 1,
+    "resource_fmt": true,
+    "truncated": true,
+    "thinking_chars": 4251,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 36.069
+   },
+   {
+    "rep": 2,
+    "resource_fmt": false,
+    "truncated": true,
+    "thinking_chars": 5509,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 42.651
+   },
+   {
+    "rep": 3,
+    "resource_fmt": false,
+    "truncated": true,
+    "thinking_chars": 4539,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 45.535
+   },
+   {
+    "rep": 4,
+    "resource_fmt": false,
+    "truncated": true,
+    "thinking_chars": 4810,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 43.811
+   },
+   {
+    "rep": 5,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 3647,
+    "completion_tokens": 2973,
+    "prompt_tokens": 1164,
+    "wall_s": 46.426
+   },
+   {
+    "rep": 6,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 3492,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 53.645
+   },
+   {
+    "rep": 7,
+    "resource_fmt": false,
+    "truncated": true,
+    "thinking_chars": 4074,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 47.871
+   },
+   {
+    "rep": 8,
+    "resource_fmt": true,
+    "truncated": true,
+    "thinking_chars": 2797,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 35.378
+   },
+   {
+    "rep": 9,
+    "resource_fmt": false,
+    "truncated": true,
+    "thinking_chars": 4631,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 31.94
+   },
+   {
+    "rep": 10,
+    "resource_fmt": true,
+    "truncated": true,
+    "thinking_chars": 3842,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1164,
+    "wall_s": 34.247
+   }
+  ],
+  "candidate_master_v2_2": [
+   {
+    "rep": 1,
+    "resource_fmt": true,
+    "truncated": true,
+    "thinking_chars": 4318,
+    "completion_tokens": 3000,
+    "prompt_tokens": 1582,
+    "wall_s": 34.092
+   },
+   {
+    "rep": 2,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 3417,
+    "completion_tokens": 2270,
+    "prompt_tokens": 1582,
+    "wall_s": 24.464
+   },
+   {
+    "rep": 3,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 4762,
+    "completion_tokens": 2882,
+    "prompt_tokens": 1582,
+    "wall_s": 30.603
+   },
+   {
+    "rep": 4,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 2932,
+    "completion_tokens": 2116,
+    "prompt_tokens": 1582,
+    "wall_s": 23.425
+   },
+   {
+    "rep": 5,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 5427,
+    "completion_tokens": 2664,
+    "prompt_tokens": 1582,
+    "wall_s": 27.534
+   },
+   {
+    "rep": 6,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 4041,
+    "completion_tokens": 2591,
+    "prompt_tokens": 1582,
+    "wall_s": 27.892
+   },
+   {
+    "rep": 7,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 3144,
+    "completion_tokens": 2236,
+    "prompt_tokens": 1582,
+    "wall_s": 24.247
+   },
+   {
+    "rep": 8,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 3606,
+    "completion_tokens": 2441,
+    "prompt_tokens": 1582,
+    "wall_s": 26.306
+   },
+   {
+    "rep": 9,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 3705,
+    "completion_tokens": 2793,
+    "prompt_tokens": 1582,
+    "wall_s": 30.689
+   },
+   {
+    "rep": 10,
+    "resource_fmt": true,
+    "truncated": false,
+    "thinking_chars": 5157,
+    "completion_tokens": 2969,
+    "prompt_tokens": 1582,
+    "wall_s": 32.813
+   }
+  ]
+ },
+ "veredicto_parcial": "SOPORTADA",
+ "nota": "El veredicto FINAL exige además integridad POST (`integrity_check.py verify` = S4). Si verify FAIL → cierre NO SOPORTADA (regla 4.4.6)."
+}

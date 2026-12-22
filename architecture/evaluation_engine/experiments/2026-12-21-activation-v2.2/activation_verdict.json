@@ -1,0 +1,10 @@
+{
+  "ts": "2026-12-21T22:19:51Z",
+  "agent": "master-orchestrator-v2.2",
+  "core_sha256": "24b5876a2aa24c3d67375a40861ded5c8b0b97f159404ebe320c9149d1968683",
+  "n_calls": 4,
+  "gate_all_ok": true,
+  "red_flags": [],
+  "kill_switch": false,
+  "note": "kill_switch según propuesta §3: U>0 o leak/halluc>0 cualquiera → rollback inmediato. 'por debajo del umbral' en ventana <5 llamadas = monitorización (regla 5-consecutivas de la propuesta aún no alcanzable)."
+}

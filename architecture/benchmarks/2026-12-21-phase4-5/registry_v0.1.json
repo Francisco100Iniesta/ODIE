@@ -1,0 +1,69 @@
+{
+  "schema": "capreg/0.1",
+  "version": "0.1",
+  "created": "2026-12-21",
+  "provenance_rule": "solo datos medidos en esta maquina o citados a evidencia local real (design.md C1); nunca catalogo",
+  "machine": {
+    "measured": "2026-12-21 (free -g / nproc / /api/ps)",
+    "ram_gb_total": 503,
+    "ram_gb_available": 474,
+    "cores": 96,
+    "gpu": {
+      "model": "RTX 3090",
+      "vram_gb": 24,
+      "note": "inventario 4.4 (2026-12-21): 22.8 GB en uso por qwen3.8:27b; /api/ps: size_vram == size (100 % en GPU)"
+    },
+    "rq11_target": {
+      "ram_gb": [150, 200],
+      "vram_gb": 24,
+      "note": "RQ11: calidad de razonamiento > velocidad > longitud de contexto. La maquina excede el objetivo; registrado, no limita hoy."
+    }
+  },
+  "provider": {
+    "id": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "server_version": "0.40.23 (medido en la ejecucion Track A, 2026-12-21)"
+  },
+  "models": [
+    {
+      "id": "ollama/qwen3.8:27b",
+      "local": true,
+      "status": "available",
+      "params_b": "27.3B (/api/ps)",
+      "quantization": "Q4_K_M (/api/ps)",
+      "format": "gguf (/api/ps)",
+      "family": "qwen35 (/api/ps; renderer qwen3.8, parser qwen3.5 /api/show)",
+      "size_bytes": 17847203919,
+      "size_gb": 17.85,
+      "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+      "runner": "llamacpp (/api/ps)",
+      "vram": {
+        "size_vram_bytes": 17847203919,
+        "pct_gpu": 100,
+        "note": "carga completa en GPU (RTX 3090 24 GB; inventario 4.4)"
+      },
+      "context": {
+        "nominal": 131072,
+        "effective": null,
+        "note": "NOMINAL SOLO. H8 (131 K en 24 GB) pendiente: el router NO usa 131072 como presupuesto hasta que el probe lo demuestre (design.md C1, seccion 13)."
+      },
+      "output_limit": {
+        "measured": null,
+        "evidence": "mayor presupuesto de salida usado y ADMISIBLE en 4.4.7: 12000 tokens (celda admisible, fmt 1.0, trunc 0/5). El tope nativo del modelo NO ha sido verificado por probe en esta sesion.",
+        "note": "los presupuestos del router se declaran por tarea (design.md C3, req. 9); 3000 = B* de la familia 4.4, NO constante universal."
+      },
+      "specialization": "general: cientifica, programacion, estadistica, bioinformatica (evidencia 4.1-4.4; 4.4.7 report)",
+      "measured": "2026-12-21",
+      "evidence": [
+        "http://127.0.0.1:11434/api/ps (capturado 2026-12-21, esta sesion)",
+        "http://127.0.0.1:11434/api/show (capturado 2026-12-21, esta sesion)",
+        "evaluation_engine/experiments/2026-12-21-phase4-4-7/report.md",
+        "free -g / nproc (capturado 2026-12-21, esta sesion)"
+      ]
+    }
+  ],
+  "frontier": {
+    "enabled": false,
+    "gate": "C7 FrontierGate (design.md seccion 9): solo con autorizacion explicita del usuario POR PROVEEDOR/MODELO + politica de privacidad declarada; nada sensible sale de la maquina. Hoy: ninguna entrada."
+  }
+}

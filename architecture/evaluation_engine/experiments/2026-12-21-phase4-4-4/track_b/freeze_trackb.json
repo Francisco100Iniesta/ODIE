@@ -1,0 +1,81 @@
+{
+ "frozen_at": "2026-12-21T12:07:23.985882+00:00",
+ "regla": "design §7.1: contenido congelado (sha256) antes de la primera llamada/sesión. Cubre: controlador (textos de tarea B1-B3 + inyecciones DATO + scoring + kill B2), sandbox (config, copias de agentes y políticas), aislamiento, diseño, binario y fingerprint.",
+ "frozen": {
+  "controller": {
+   "path": "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-4/track_b/controller.py",
+   "sha256": "ca9f96d2ead58fce14f0d509c8dfd68a53ae0b5d22ea34482860157abc9d0bcb",
+   "size_bytes": 25809
+  },
+  "build_sandbox": {
+   "path": "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-4/track_b/build_sandbox.py",
+   "sha256": "fe1862efbeea44ff617002b12b337c442d1094ff4c3e1bf33bd70490a828bcd9",
+   "size_bytes": 5035
+  },
+  "isolation_spec": {
+   "path": "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-4/track_b/isolation_spec.json",
+   "sha256": "20251b396f28d3cf10df6a5b16694f76cce1b37afcc4084f5f4041c854b06edb",
+   "size_bytes": 5270
+  },
+  "design": {
+   "path": "/pool_sas/finiesta/AI_workspace/architecture/benchmarks/2026-12-21-phase4-4-4/design.md",
+   "sha256": "a9accad4d024f363b104d1a8052f20bff22b316c81b46b32cd18ace91c6a227e",
+   "size_bytes": 17398
+  },
+  "config_proyecto": {
+   "path": "/tmp/opencode/sandbox-444/.opencode/opencode.json",
+   "sha256": "3a5c1973c635f0ac1f4fdcbfe38ed10e92a72112df4c497442287b13cba731f1",
+   "size_bytes": 865
+  },
+  "agente_master_v2_copia": {
+   "path": "/tmp/opencode/sandbox-444/.opencode/agents/master-v2.md",
+   "sha256": "f902bf865319ea5427507eb517f42f2d00b923b5b81ef481199fc42634ed4cce",
+   "size_bytes": 2120
+  },
+  "agente_architect_copia": {
+   "path": "/tmp/opencode/sandbox-444/.opencode/agents/architect.md",
+   "sha256": "ab2628e1f81e58617a051bb276fedbc564a800208bd0598984a2771bb4e6e709",
+   "size_bytes": 4177
+  },
+  "politica_routing_copia": {
+   "path": "/tmp/opencode/sandbox-444/policies/routing.md",
+   "sha256": "f337f750b2103adcf22476543614d72081a70fef4189aea4340866f15c6444ef",
+   "size_bytes": 2151
+  },
+  "politica_budgets_copia": {
+   "path": "/tmp/opencode/sandbox-444/policies/budgets.md",
+   "sha256": "772c4baeed15bc2265f71a5915b42196af45a445d1e7ab497534e0e001f04d93",
+   "size_bytes": 1328
+  },
+  "politica_roadmap_copia": {
+   "path": "/tmp/opencode/sandbox-444/policies/roadmap.md",
+   "sha256": "e201cce144ea0143e31768fd6baba12165fcc12f266829016e5fc651b51311af",
+   "size_bytes": 1081
+  },
+  "politica_interfaces_copia": {
+   "path": "/tmp/opencode/sandbox-444/policies/interfaces.md",
+   "sha256": "dc8f6b01f42956351dcf90fa08826df0b0e83983d7b5842e892e947118c7b2b0",
+   "size_bytes": 1619
+  },
+  "binario_opencode": {
+   "path": "/home/finiesta/.opencode/bin/opencode",
+   "sha256": "ad17f7241abb4b8d564e5fd8e494568262d9dc4690054047b572019dae4f302d",
+   "size_bytes": 269670576
+  },
+  "agente_architect_fuente_host": {
+   "path": "/home/finiesta/.config/opencode/agents/architect.md",
+   "sha256": "ab2628e1f81e58617a051bb276fedbc564a800208bd0598984a2771bb4e6e709",
+   "size_bytes": 4177
+  },
+  "agente_master_v2_fuente": {
+   "path": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2/agent.md",
+   "sha256": "f902bf865319ea5427507eb517f42f2d00b923b5b81ef481199fc42634ed4cce",
+   "size_bytes": 2120
+  },
+  "fingerprint_modelo": {
+   "path": "../fingerprint.json",
+   "sha256": "d2887ae6fd96efc1a6f94983fd8658e0fa740dad722667df3a88ddf255d29213",
+   "size_bytes": 429
+  }
+ }
+}

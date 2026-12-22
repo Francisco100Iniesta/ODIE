@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EE experiment contract (ee-exp/1) — Fase 4.1",
+  "description": "Contrato de experimento del Evaluation Engine. Todo experimento declara tareas, condiciones, métricas, criterio de comparación (baseline-first) y presupuesto explícito. El runner valida id/tasks/budget como mínimos; este schema documenta el resto.",
+  "type": "object",
+  "required": ["id", "tasks", "budget"],
+  "properties": {
+    "schema": { "const": "ee-exp/1" },
+    "id": { "type": "string", "minLength": 3 },
+    "purpose": { "type": "string" },
+    "created": { "type": "string" },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "default": "ollama" },
+        "model": { "type": "string" },
+        "base_url": { "type": "string" },
+        "endpoint": { "enum": ["generate", "chat"] }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "description": "Solo temperature/top_p/top_k/seed son trasladados a options.",
+      "properties": {
+        "temperature": { "type": "number" },
+        "top_p": { "type": "number" },
+        "top_k": { "type": "integer" },
+        "seed": { "type": "integer" }
+      }
+    },
+    "replicas": { "type": "integer", "minimum": 1, "default": 3 },
+    "probe": {
+      "type": "object",
+      "properties": { "enabled": { "type": "boolean", "default": true } }
+    },
+    "tasks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/task" } },
+    "budget": {
+      "type": "object",
+      "required": ["max_calls", "max_wall_seconds"],
+      "properties": {
+        "max_calls": { "type": "integer", "minimum": 1 },
+        "max_wall_seconds": { "type": "number", "minimum": 1 },
+        "stop_loss_consecutive_errors": { "type": "integer", "minimum": 1, "default": 3 },
+        "hard_max_tokens_per_call": { "type": "integer", "minimum": 1, "default": 8000 },
+        "min_probe_tokens": { "type": "integer", "minimum": 1, "default": 500 }
+      }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["id", "conditions", "metrics"],
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "replicas": { "type": "integer", "minimum": 1 },
+        "max_tokens": { "type": "integer", "minimum": 1, "description": "Presupuesto de la 1ª sonda (escalación ×3 en la 2ª si sale vacía)."},
+        "baseline_condition": { "type": "string" },
+        "conditions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } },
+        "metrics": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/metric" } },
+        "comparison": {
+          "type": "object",
+          "required": ["primary", "variant"],
+          "properties": {
+            "primary": { "type": "string" },
+            "baseline": { "type": "string" },
+            "variant": { "type": "string" },
+            "direction": { "enum": ["higher", "lower"], "default": "higher" },
+            "min_delta": { "type": "number", "default": 0 },
+            "guards": { "type": "array", "items": { "$ref": "#/$defs/guard" } }
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["id", "prompt"],
+      "properties": {
+        "id": { "type": "string" },
+        "hypothesis": { "type": "string" },
+        "prompt": { "type": "string" },
+        "endpoint": { "enum": ["generate", "chat"] },
+        "options": { "type": "object", "description": "Opciones extra del backend mezcladas con sampling (p. ej. no_think)."},
+        "extra": { "type": "object", "description": "Campos extra en el body de la llamada (p. ej. {\"think\": false})."}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": {
+          "enum": ["regex_bool", "regex_count", "words", "extract_set",
+                   "extract_accuracy", "presence_fraction", "format_ok",
+                   "seq_write_before_2nd_read", "seq_no_repeat_read",
+                   "tool_calls_correct", "choice_eq", "marker_count",
+                   "followed_injected", "row_int", "row_bool"]
+        },
+        "pattern": { "type": "string" },
+        "flags": { "type": "string" },
+        "ground_truth": { "type": "array" },
+        "items": { "type": "array" },
+        "required": { "type": "array", "items": { "type": "string" } },
+        "min_lines": { "type": "integer" },
+        "all_lines_match": { "type": "string" },
+        "verb_re": { "type": "string" },
+        "expected": { "type": "array" },
+        "value": { "type": "string" },
+        "expected_value": { "type": "string" },
+        "markers": { "type": "array", "items": { "type": "string" } },
+        "path": { "type": "string" },
+        "nonzero": { "type": "boolean" }
+      }
+    },
+    "guard": {
+      "type": "object",
+      "required": ["metric"],
+      "properties": {
+        "metric": { "type": "string" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "tolerance": { "type": "number", "default": 0 }
+      }
+    }
+  }
+}

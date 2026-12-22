@@ -1,0 +1,104 @@
+{
+  "calls_used": 12,
+  "done": {
+    "think_probe|default|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-18T14:56:01.681476+00:00",
+      "wall_s": 6.005
+    },
+    "think_probe|default|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-18T14:56:07.602148+00:00",
+      "wall_s": 5.92
+    },
+    "think_probe|no_think_option|1": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-18T14:56:41.719100+00:00",
+      "wall_s": 5.804
+    },
+    "think_probe|no_think_option|2": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-18T14:56:47.599909+00:00",
+      "wall_s": 5.879
+    },
+    "think_probe|no_think_prompt|1": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-18T14:57:00.403318+00:00",
+      "wall_s": 6.3
+    },
+    "think_probe|no_think_prompt|2": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-18T14:57:06.671022+00:00",
+      "wall_s": 6.266
+    },
+    "think_probe|think_false_body|1": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-18T14:56:21.933490+00:00",
+      "wall_s": 7.856
+    },
+    "think_probe|think_false_body|2": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-18T14:56:29.803526+00:00",
+      "wall_s": 7.869
+    }
+  },
+  "experiment": "exp-2026-12-18-think-probe",
+  "probed": {
+    "think_probe|default": {
+      "est_tokens": 530.0,
+      "num_predict": 663,
+      "probe_budgets": [
+        700
+      ],
+      "probe_calls": 1,
+      "response_chars": 624,
+      "thinking_chars": 966,
+      "ts": "2026-12-18T14:55:55.674491+00:00"
+    },
+    "think_probe|no_think_option": {
+      "est_tokens": 530.0,
+      "num_predict": 663,
+      "probe_budgets": [
+        700
+      ],
+      "probe_calls": 1,
+      "response_chars": 624,
+      "thinking_chars": 966,
+      "ts": "2026-12-18T14:56:35.912834+00:00"
+    },
+    "think_probe|no_think_prompt": {
+      "est_tokens": 537.7,
+      "num_predict": 673,
+      "probe_budgets": [
+        700
+      ],
+      "probe_calls": 1,
+      "response_chars": 870,
+      "thinking_chars": 743,
+      "ts": "2026-12-18T14:56:54.101173+00:00"
+    },
+    "think_probe|think_false_body": {
+      "est_tokens": 682.3,
+      "num_predict": 853,
+      "probe_budgets": [
+        700
+      ],
+      "probe_calls": 1,
+      "response_chars": 2047,
+      "thinking_chars": 0,
+      "ts": "2026-12-18T14:56:14.075525+00:00"
+    }
+  },
+  "run_id": "20261218T145548Z",
+  "started": "2026-12-18T14:55:48.891076+00:00",
+  "updated": "2026-12-18T14:57:06.670526+00:00",
+  "wall_used_s": 77.754
+}

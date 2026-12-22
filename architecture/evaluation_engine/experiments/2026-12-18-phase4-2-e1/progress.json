@@ -1,0 +1,94 @@
+{
+  "calls_used": 12,
+  "done": {
+    "h12-evidence-gate|control|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-19T08:27:01.139615+00:00",
+      "wall_s": 2.577
+    },
+    "h12-evidence-gate|control|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-19T08:27:03.557287+00:00",
+      "wall_s": 2.417
+    },
+    "h12-evidence-gate|control|3": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-19T08:27:06.672729+00:00",
+      "wall_s": 3.115
+    },
+    "h12-evidence-gate|control|4": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-19T08:27:08.695510+00:00",
+      "wall_s": 2.022
+    },
+    "h12-evidence-gate|control|5": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-19T08:27:11.591235+00:00",
+      "wall_s": 2.895
+    },
+    "h12-evidence-gate|gate|1": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-19T08:27:18.442296+00:00",
+      "wall_s": 3.497
+    },
+    "h12-evidence-gate|gate|2": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-19T08:27:21.913894+00:00",
+      "wall_s": 3.471
+    },
+    "h12-evidence-gate|gate|3": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-19T08:27:24.870178+00:00",
+      "wall_s": 2.955
+    },
+    "h12-evidence-gate|gate|4": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-19T08:27:27.747398+00:00",
+      "wall_s": 2.876
+    },
+    "h12-evidence-gate|gate|5": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-19T08:27:31.135690+00:00",
+      "wall_s": 3.387
+    }
+  },
+  "experiment": "exp-2026-12-18-phase4-2-e1",
+  "probed": {
+    "h12-evidence-gate|control": {
+      "est_tokens": 244.0,
+      "num_predict": 305,
+      "probe_budgets": [
+        500
+      ],
+      "probe_calls": 1,
+      "response_chars": 112,
+      "thinking_chars": 620,
+      "ts": "2026-12-19T08:26:58.561003+00:00"
+    },
+    "h12-evidence-gate|gate": {
+      "est_tokens": 293.7,
+      "num_predict": 368,
+      "probe_budgets": [
+        500
+      ],
+      "probe_calls": 1,
+      "response_chars": 257,
+      "thinking_chars": 624,
+      "ts": "2026-12-19T08:27:14.943119+00:00"
+    }
+  },
+  "run_id": "20261219T082649Z",
+  "started": "2026-12-19T08:26:49.891870+00:00",
+  "updated": "2026-12-19T08:27:31.135241+00:00",
+  "wall_used_s": 41.221
+}

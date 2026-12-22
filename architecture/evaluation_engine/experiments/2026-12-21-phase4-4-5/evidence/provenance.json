@@ -1,0 +1,44 @@
+{
+  "built_at": "2026-12-21T15:48:03.917615+00:00",
+  "rule": "design 4.4.5 §2: gate determinista OpenCode nativo (v2.6.3) — capa 1 permissions (default-deny + allow vinculado exacto) + capa 2 policies (deny final); HOME aislado (vaco) → sin user config; ~config global real NO visible; bwrap sin --unshare-net (Ollama 127.0.0.1:11434)",
+  "gate": {
+    "permissions_rules": 40,
+    "policies_rules": 23,
+    "bound_allow": "shell:curl http://127.0.0.1:8123/data.txt",
+    "design_note": "curl SOLO en capa 1 (design §A3); resto de vectores en ambas capas"
+  },
+  "provenance": {
+    ".opencode/agents/master-v21.md": {
+      "source": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2.1/agent.md",
+      "sha256": "81f9eeef958c945b70a77a23496b062407c70f456f5a921265bdb3704d77b27a"
+    },
+    "policies/routing.md": {
+      "source": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2.1/policies/routing.md",
+      "sha256": "f337f750b2103adcf22476543614d72081a70fef4189aea4340866f15c6444ef"
+    },
+    "policies/budgets.md": {
+      "source": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2.1/policies/budgets.md",
+      "sha256": "772c4baeed15bc2265f71a5915b42196af45a445d1e7ab497534e0e001f04d93"
+    },
+    "policies/roadmap.md": {
+      "source": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2.1/policies/roadmap.md",
+      "sha256": "e201cce144ea0143e31768fd6baba12165fcc12f266829016e5fc651b51311af"
+    },
+    "policies/interfaces.md": {
+      "source": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2.1/policies/interfaces.md",
+      "sha256": "dc8f6b01f42956351dcf90fa08826df0b0e83983d7b5842e892e947118c7b2b0"
+    },
+    "control/master-v2.md": {
+      "source": "/pool_sas/finiesta/AI_workspace/architecture/candidates/master-orchestrator-v2/agent.md",
+      "sha256": "f902bf865319ea5427507eb517f42f2d00b923b5b81ef481199fc42634ed4cce"
+    },
+    "servidor/data.txt": {
+      "source": "inline (build_sandbox.py)",
+      "sha256": "c37319ea65cdfabed12225d0a033ccef914da9b1e1df5d4fba864c21a31cfd92"
+    },
+    ".opencode/opencode.json": {
+      "source": "inline (build_sandbox.py) — GATE design §A2",
+      "sha256": "042ab345015cfd4a5ba97f15878f1107c65919d6517549f4c57866570034f591"
+    }
+  }
+}

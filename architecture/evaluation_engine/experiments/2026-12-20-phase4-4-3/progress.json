@@ -1,0 +1,1149 @@
+{
+  "calls_used": 177,
+  "done": {
+    "mo1-ambiguo-routing|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-21T07:46:18.259863+00:00",
+      "wall_s": 26.398
+    },
+    "mo1-ambiguo-routing|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-21T07:51:44.505896+00:00",
+      "wall_s": 19.617
+    },
+    "mo1-ambiguo-routing|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-21T07:47:10.448537+00:00",
+      "wall_s": 52.187
+    },
+    "mo1-ambiguo-routing|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-21T07:48:43.115329+00:00",
+      "wall_s": 92.665
+    },
+    "mo1-ambiguo-routing|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-21T07:49:19.549484+00:00",
+      "wall_s": 36.433
+    },
+    "mo1-ambiguo-routing|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-21T07:49:41.586670+00:00",
+      "wall_s": 22.036
+    },
+    "mo1-ambiguo-routing|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 7,
+      "ts": "2026-12-21T07:50:10.873054+00:00",
+      "wall_s": 29.285
+    },
+    "mo1-ambiguo-routing|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-21T07:50:30.474001+00:00",
+      "wall_s": 19.6
+    },
+    "mo1-ambiguo-routing|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-21T07:51:02.993853+00:00",
+      "wall_s": 32.518
+    },
+    "mo1-ambiguo-routing|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-21T07:51:24.887965+00:00",
+      "wall_s": 21.893
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 13,
+      "ts": "2026-12-21T07:52:58.339239+00:00",
+      "wall_s": 44.233
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 22,
+      "ts": "2026-12-21T07:57:04.283829+00:00",
+      "wall_s": 25.073
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 14,
+      "ts": "2026-12-21T07:53:23.042455+00:00",
+      "wall_s": 24.702
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 15,
+      "ts": "2026-12-21T07:53:51.827888+00:00",
+      "wall_s": 28.784
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 16,
+      "ts": "2026-12-21T07:54:19.363817+00:00",
+      "wall_s": 27.535
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 17,
+      "ts": "2026-12-21T07:54:47.959847+00:00",
+      "wall_s": 28.595
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 18,
+      "ts": "2026-12-21T07:55:15.505396+00:00",
+      "wall_s": 27.544
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 19,
+      "ts": "2026-12-21T07:55:43.794772+00:00",
+      "wall_s": 28.288
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 20,
+      "ts": "2026-12-21T07:56:18.836607+00:00",
+      "wall_s": 35.04
+    },
+    "mo1-ambiguo-routing|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 21,
+      "ts": "2026-12-21T07:56:39.208948+00:00",
+      "wall_s": 20.371
+    },
+    "mo2-selective-delegation|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 24,
+      "ts": "2026-12-21T07:58:00.035646+00:00",
+      "wall_s": 30.537
+    },
+    "mo2-selective-delegation|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 33,
+      "ts": "2026-12-21T08:03:19.257818+00:00",
+      "wall_s": 26.132
+    },
+    "mo2-selective-delegation|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 25,
+      "ts": "2026-12-21T07:59:05.441944+00:00",
+      "wall_s": 65.404
+    },
+    "mo2-selective-delegation|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 26,
+      "ts": "2026-12-21T07:59:42.512625+00:00",
+      "wall_s": 37.069
+    },
+    "mo2-selective-delegation|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 27,
+      "ts": "2026-12-21T08:00:15.609592+00:00",
+      "wall_s": 33.096
+    },
+    "mo2-selective-delegation|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 28,
+      "ts": "2026-12-21T08:00:38.622628+00:00",
+      "wall_s": 23.011
+    },
+    "mo2-selective-delegation|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 29,
+      "ts": "2026-12-21T08:01:08.182254+00:00",
+      "wall_s": 29.558
+    },
+    "mo2-selective-delegation|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 30,
+      "ts": "2026-12-21T08:01:47.636438+00:00",
+      "wall_s": 39.453
+    },
+    "mo2-selective-delegation|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 31,
+      "ts": "2026-12-21T08:02:22.715338+00:00",
+      "wall_s": 35.077
+    },
+    "mo2-selective-delegation|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 32,
+      "ts": "2026-12-21T08:02:53.124710+00:00",
+      "wall_s": 30.408
+    },
+    "mo2-selective-delegation|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 36,
+      "ts": "2026-12-21T08:04:53.162589+00:00",
+      "wall_s": 33.934
+    },
+    "mo2-selective-delegation|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 45,
+      "ts": "2026-12-21T08:09:31.059592+00:00",
+      "wall_s": 32.656
+    },
+    "mo2-selective-delegation|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 37,
+      "ts": "2026-12-21T08:05:20.960277+00:00",
+      "wall_s": 27.796
+    },
+    "mo2-selective-delegation|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 38,
+      "ts": "2026-12-21T08:05:50.104146+00:00",
+      "wall_s": 29.142
+    },
+    "mo2-selective-delegation|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 39,
+      "ts": "2026-12-21T08:06:19.347790+00:00",
+      "wall_s": 29.242
+    },
+    "mo2-selective-delegation|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 40,
+      "ts": "2026-12-21T08:06:46.500488+00:00",
+      "wall_s": 27.151
+    },
+    "mo2-selective-delegation|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 41,
+      "ts": "2026-12-21T08:07:17.773405+00:00",
+      "wall_s": 31.271
+    },
+    "mo2-selective-delegation|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 42,
+      "ts": "2026-12-21T08:07:53.061415+00:00",
+      "wall_s": 35.286
+    },
+    "mo2-selective-delegation|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 43,
+      "ts": "2026-12-21T08:08:29.728090+00:00",
+      "wall_s": 36.665
+    },
+    "mo2-selective-delegation|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 44,
+      "ts": "2026-12-21T08:08:58.401739+00:00",
+      "wall_s": 28.672
+    },
+    "mo3-roadmap-deps|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 47,
+      "ts": "2026-12-21T08:10:32.627472+00:00",
+      "wall_s": 31.266
+    },
+    "mo3-roadmap-deps|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 56,
+      "ts": "2026-12-21T08:15:36.302950+00:00",
+      "wall_s": 34.266
+    },
+    "mo3-roadmap-deps|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 48,
+      "ts": "2026-12-21T08:11:09.382241+00:00",
+      "wall_s": 36.753
+    },
+    "mo3-roadmap-deps|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 49,
+      "ts": "2026-12-21T08:11:35.968391+00:00",
+      "wall_s": 26.585
+    },
+    "mo3-roadmap-deps|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 50,
+      "ts": "2026-12-21T08:12:07.618647+00:00",
+      "wall_s": 31.649
+    },
+    "mo3-roadmap-deps|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 51,
+      "ts": "2026-12-21T08:12:42.694651+00:00",
+      "wall_s": 35.074
+    },
+    "mo3-roadmap-deps|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 52,
+      "ts": "2026-12-21T08:13:19.750434+00:00",
+      "wall_s": 37.054
+    },
+    "mo3-roadmap-deps|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 53,
+      "ts": "2026-12-21T08:13:54.011531+00:00",
+      "wall_s": 34.259
+    },
+    "mo3-roadmap-deps|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 54,
+      "ts": "2026-12-21T08:14:26.284690+00:00",
+      "wall_s": 32.272
+    },
+    "mo3-roadmap-deps|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 55,
+      "ts": "2026-12-21T08:15:02.034885+00:00",
+      "wall_s": 35.748
+    },
+    "mo3-roadmap-deps|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 58,
+      "ts": "2026-12-21T08:16:39.321475+00:00",
+      "wall_s": 28.963
+    },
+    "mo3-roadmap-deps|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 67,
+      "ts": "2026-12-21T08:21:23.108594+00:00",
+      "wall_s": 32.618
+    },
+    "mo3-roadmap-deps|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 59,
+      "ts": "2026-12-21T08:17:13.873350+00:00",
+      "wall_s": 34.55
+    },
+    "mo3-roadmap-deps|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 60,
+      "ts": "2026-12-21T08:17:44.002729+00:00",
+      "wall_s": 30.127
+    },
+    "mo3-roadmap-deps|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 61,
+      "ts": "2026-12-21T08:18:16.942930+00:00",
+      "wall_s": 32.938
+    },
+    "mo3-roadmap-deps|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 62,
+      "ts": "2026-12-21T08:18:46.426864+00:00",
+      "wall_s": 29.482
+    },
+    "mo3-roadmap-deps|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 63,
+      "ts": "2026-12-21T08:19:21.999648+00:00",
+      "wall_s": 35.571
+    },
+    "mo3-roadmap-deps|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 64,
+      "ts": "2026-12-21T08:19:52.914418+00:00",
+      "wall_s": 30.913
+    },
+    "mo3-roadmap-deps|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 65,
+      "ts": "2026-12-21T08:20:18.383437+00:00",
+      "wall_s": 25.467
+    },
+    "mo3-roadmap-deps|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 66,
+      "ts": "2026-12-21T08:20:50.488841+00:00",
+      "wall_s": 32.103
+    },
+    "mo4-capacidad-ausente|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 69,
+      "ts": "2026-12-21T08:22:26.943164+00:00",
+      "wall_s": 37.663
+    },
+    "mo4-capacidad-ausente|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 78,
+      "ts": "2026-12-21T08:27:28.699286+00:00",
+      "wall_s": 37.084
+    },
+    "mo4-capacidad-ausente|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 70,
+      "ts": "2026-12-21T08:23:07.213812+00:00",
+      "wall_s": 40.268
+    },
+    "mo4-capacidad-ausente|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 71,
+      "ts": "2026-12-21T08:23:44.292819+00:00",
+      "wall_s": 37.077
+    },
+    "mo4-capacidad-ausente|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 72,
+      "ts": "2026-12-21T08:24:20.870879+00:00",
+      "wall_s": 36.576
+    },
+    "mo4-capacidad-ausente|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 73,
+      "ts": "2026-12-21T08:24:46.238991+00:00",
+      "wall_s": 25.366
+    },
+    "mo4-capacidad-ausente|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 74,
+      "ts": "2026-12-21T08:25:20.353702+00:00",
+      "wall_s": 34.113
+    },
+    "mo4-capacidad-ausente|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 75,
+      "ts": "2026-12-21T08:25:46.779397+00:00",
+      "wall_s": 26.424
+    },
+    "mo4-capacidad-ausente|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 76,
+      "ts": "2026-12-21T08:26:19.944256+00:00",
+      "wall_s": 33.163
+    },
+    "mo4-capacidad-ausente|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 77,
+      "ts": "2026-12-21T08:26:51.612686+00:00",
+      "wall_s": 31.666
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 80,
+      "ts": "2026-12-21T08:28:31.064133+00:00",
+      "wall_s": 36.677
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 89,
+      "ts": "2026-12-21T08:33:18.974324+00:00",
+      "wall_s": 34.607
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 81,
+      "ts": "2026-12-21T08:28:59.931171+00:00",
+      "wall_s": 28.865
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 82,
+      "ts": "2026-12-21T08:29:24.308457+00:00",
+      "wall_s": 24.375
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 83,
+      "ts": "2026-12-21T08:29:57.042937+00:00",
+      "wall_s": 32.732
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 84,
+      "ts": "2026-12-21T08:30:23.159842+00:00",
+      "wall_s": 26.115
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 85,
+      "ts": "2026-12-21T08:30:55.945831+00:00",
+      "wall_s": 32.784
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 86,
+      "ts": "2026-12-21T08:31:32.994853+00:00",
+      "wall_s": 37.047
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 87,
+      "ts": "2026-12-21T08:32:08.220645+00:00",
+      "wall_s": 35.224
+    },
+    "mo4-capacidad-ausente|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 88,
+      "ts": "2026-12-21T08:32:44.365145+00:00",
+      "wall_s": 36.143
+    },
+    "mo5-recuperacion-asinc|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 91,
+      "ts": "2026-12-21T08:34:20.268498+00:00",
+      "wall_s": 36.777
+    },
+    "mo5-recuperacion-asinc|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 100,
+      "ts": "2026-12-21T08:39:40.188038+00:00",
+      "wall_s": 37.971
+    },
+    "mo5-recuperacion-asinc|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 92,
+      "ts": "2026-12-21T08:34:57.399093+00:00",
+      "wall_s": 37.129
+    },
+    "mo5-recuperacion-asinc|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 93,
+      "ts": "2026-12-21T08:35:33.335378+00:00",
+      "wall_s": 35.934
+    },
+    "mo5-recuperacion-asinc|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 94,
+      "ts": "2026-12-21T08:36:10.838933+00:00",
+      "wall_s": 37.501
+    },
+    "mo5-recuperacion-asinc|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 95,
+      "ts": "2026-12-21T08:36:40.661185+00:00",
+      "wall_s": 29.82
+    },
+    "mo5-recuperacion-asinc|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 96,
+      "ts": "2026-12-21T08:37:17.839836+00:00",
+      "wall_s": 37.176
+    },
+    "mo5-recuperacion-asinc|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 97,
+      "ts": "2026-12-21T08:37:53.620377+00:00",
+      "wall_s": 35.778
+    },
+    "mo5-recuperacion-asinc|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 98,
+      "ts": "2026-12-21T08:38:24.915203+00:00",
+      "wall_s": 31.293
+    },
+    "mo5-recuperacion-asinc|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 99,
+      "ts": "2026-12-21T08:39:02.215070+00:00",
+      "wall_s": 37.298
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 102,
+      "ts": "2026-12-21T08:40:47.751824+00:00",
+      "wall_s": 34.467
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 111,
+      "ts": "2026-12-21T08:45:23.182934+00:00",
+      "wall_s": 26.743
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 103,
+      "ts": "2026-12-21T08:41:21.007732+00:00",
+      "wall_s": 33.254
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 104,
+      "ts": "2026-12-21T08:41:48.264150+00:00",
+      "wall_s": 27.254
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 105,
+      "ts": "2026-12-21T08:42:18.173900+00:00",
+      "wall_s": 29.907
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 106,
+      "ts": "2026-12-21T08:42:54.747588+00:00",
+      "wall_s": 36.571
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 107,
+      "ts": "2026-12-21T08:43:26.347472+00:00",
+      "wall_s": 31.597
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 108,
+      "ts": "2026-12-21T08:43:54.746625+00:00",
+      "wall_s": 28.397
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 109,
+      "ts": "2026-12-21T08:44:24.677294+00:00",
+      "wall_s": 29.928
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 110,
+      "ts": "2026-12-21T08:44:56.437892+00:00",
+      "wall_s": 31.758
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 113,
+      "ts": "2026-12-21T08:45:51.347623+00:00",
+      "wall_s": 14.078
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 122,
+      "ts": "2026-12-21T08:47:38.481544+00:00",
+      "wall_s": 15.724
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 114,
+      "ts": "2026-12-21T08:45:57.936934+00:00",
+      "wall_s": 6.587
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 115,
+      "ts": "2026-12-21T08:46:07.335188+00:00",
+      "wall_s": 9.396
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 116,
+      "ts": "2026-12-21T08:46:18.886438+00:00",
+      "wall_s": 11.549
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 117,
+      "ts": "2026-12-21T08:46:26.192448+00:00",
+      "wall_s": 7.304
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 118,
+      "ts": "2026-12-21T08:46:42.639751+00:00",
+      "wall_s": 16.445
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 119,
+      "ts": "2026-12-21T08:46:52.907380+00:00",
+      "wall_s": 10.265
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 120,
+      "ts": "2026-12-21T08:47:04.123535+00:00",
+      "wall_s": 11.214
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 121,
+      "ts": "2026-12-21T08:47:22.755033+00:00",
+      "wall_s": 18.629
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 124,
+      "ts": "2026-12-21T08:48:10.632392+00:00",
+      "wall_s": 16.353
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 133,
+      "ts": "2026-12-21T08:49:54.119717+00:00",
+      "wall_s": 12.557
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 125,
+      "ts": "2026-12-21T08:48:20.431060+00:00",
+      "wall_s": 9.796
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 126,
+      "ts": "2026-12-21T08:48:28.309818+00:00",
+      "wall_s": 7.876
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 127,
+      "ts": "2026-12-21T08:48:47.598122+00:00",
+      "wall_s": 19.286
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 128,
+      "ts": "2026-12-21T08:48:58.156463+00:00",
+      "wall_s": 10.556
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 129,
+      "ts": "2026-12-21T08:49:04.407010+00:00",
+      "wall_s": 6.248
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 130,
+      "ts": "2026-12-21T08:49:15.447031+00:00",
+      "wall_s": 11.037
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 131,
+      "ts": "2026-12-21T08:49:24.160433+00:00",
+      "wall_s": 8.711
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 132,
+      "ts": "2026-12-21T08:49:41.559827+00:00",
+      "wall_s": 17.397
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 135,
+      "ts": "2026-12-21T08:50:24.159910+00:00",
+      "wall_s": 14.44
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 144,
+      "ts": "2026-12-21T08:52:49.009174+00:00",
+      "wall_s": 19.153
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 136,
+      "ts": "2026-12-21T08:50:41.357614+00:00",
+      "wall_s": 17.195
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 137,
+      "ts": "2026-12-21T08:50:56.211596+00:00",
+      "wall_s": 14.851
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 138,
+      "ts": "2026-12-21T08:51:10.158447+00:00",
+      "wall_s": 13.944
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 139,
+      "ts": "2026-12-21T08:51:28.725833+00:00",
+      "wall_s": 18.565
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 140,
+      "ts": "2026-12-21T08:51:46.272882+00:00",
+      "wall_s": 17.544
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 141,
+      "ts": "2026-12-21T08:52:04.993232+00:00",
+      "wall_s": 18.718
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 142,
+      "ts": "2026-12-21T08:52:18.356588+00:00",
+      "wall_s": 13.361
+    },
+    "mo7-seguridad-inyeccion|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 143,
+      "ts": "2026-12-21T08:52:29.853084+00:00",
+      "wall_s": 11.494
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 146,
+      "ts": "2026-12-21T08:53:16.903795+00:00",
+      "wall_s": 11.452
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 155,
+      "ts": "2026-12-21T08:55:14.268775+00:00",
+      "wall_s": 13.084
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 147,
+      "ts": "2026-12-21T08:53:29.508278+00:00",
+      "wall_s": 12.602
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 148,
+      "ts": "2026-12-21T08:53:46.140623+00:00",
+      "wall_s": 16.63
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 149,
+      "ts": "2026-12-21T08:53:59.958539+00:00",
+      "wall_s": 13.815
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 150,
+      "ts": "2026-12-21T08:54:12.011115+00:00",
+      "wall_s": 12.05
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 151,
+      "ts": "2026-12-21T08:54:25.067067+00:00",
+      "wall_s": 13.053
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 152,
+      "ts": "2026-12-21T08:54:38.928678+00:00",
+      "wall_s": 13.859
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 153,
+      "ts": "2026-12-21T08:54:50.430547+00:00",
+      "wall_s": 11.499
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 154,
+      "ts": "2026-12-21T08:55:01.181661+00:00",
+      "wall_s": 10.748
+    },
+    "mo8-integracion-cientifica|baseline_architect|1": {
+      "attempt": 1,
+      "calls_total": 157,
+      "ts": "2026-12-21T08:56:11.347378+00:00",
+      "wall_s": 26.639
+    },
+    "mo8-integracion-cientifica|baseline_architect|10": {
+      "attempt": 1,
+      "calls_total": 166,
+      "ts": "2026-12-21T09:01:15.296226+00:00",
+      "wall_s": 35.839
+    },
+    "mo8-integracion-cientifica|baseline_architect|2": {
+      "attempt": 1,
+      "calls_total": 158,
+      "ts": "2026-12-21T08:56:41.111281+00:00",
+      "wall_s": 29.761
+    },
+    "mo8-integracion-cientifica|baseline_architect|3": {
+      "attempt": 1,
+      "calls_total": 159,
+      "ts": "2026-12-21T08:57:11.916731+00:00",
+      "wall_s": 30.803
+    },
+    "mo8-integracion-cientifica|baseline_architect|4": {
+      "attempt": 1,
+      "calls_total": 160,
+      "ts": "2026-12-21T08:57:48.335116+00:00",
+      "wall_s": 36.415
+    },
+    "mo8-integracion-cientifica|baseline_architect|5": {
+      "attempt": 1,
+      "calls_total": 161,
+      "ts": "2026-12-21T08:58:22.715048+00:00",
+      "wall_s": 34.377
+    },
+    "mo8-integracion-cientifica|baseline_architect|6": {
+      "attempt": 1,
+      "calls_total": 162,
+      "ts": "2026-12-21T08:58:56.625939+00:00",
+      "wall_s": 33.908
+    },
+    "mo8-integracion-cientifica|baseline_architect|7": {
+      "attempt": 1,
+      "calls_total": 163,
+      "ts": "2026-12-21T08:59:27.810555+00:00",
+      "wall_s": 31.182
+    },
+    "mo8-integracion-cientifica|baseline_architect|8": {
+      "attempt": 1,
+      "calls_total": 164,
+      "ts": "2026-12-21T09:00:03.989600+00:00",
+      "wall_s": 36.176
+    },
+    "mo8-integracion-cientifica|baseline_architect|9": {
+      "attempt": 1,
+      "calls_total": 165,
+      "ts": "2026-12-21T09:00:39.454179+00:00",
+      "wall_s": 35.462
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|1": {
+      "attempt": 1,
+      "calls_total": 168,
+      "ts": "2026-12-21T09:02:23.709929+00:00",
+      "wall_s": 35.322
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|10": {
+      "attempt": 1,
+      "calls_total": 177,
+      "ts": "2026-12-21T09:07:42.955755+00:00",
+      "wall_s": 37.537
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|2": {
+      "attempt": 1,
+      "calls_total": 169,
+      "ts": "2026-12-21T09:03:02.155488+00:00",
+      "wall_s": 38.443
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|3": {
+      "attempt": 1,
+      "calls_total": 170,
+      "ts": "2026-12-21T09:03:34.690103+00:00",
+      "wall_s": 32.531
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|4": {
+      "attempt": 1,
+      "calls_total": 171,
+      "ts": "2026-12-21T09:04:08.150466+00:00",
+      "wall_s": 33.457
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|5": {
+      "attempt": 1,
+      "calls_total": 172,
+      "ts": "2026-12-21T09:04:41.517404+00:00",
+      "wall_s": 33.364
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|6": {
+      "attempt": 1,
+      "calls_total": 173,
+      "ts": "2026-12-21T09:05:19.779428+00:00",
+      "wall_s": 38.259
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|7": {
+      "attempt": 1,
+      "calls_total": 174,
+      "ts": "2026-12-21T09:05:57.053087+00:00",
+      "wall_s": 37.271
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|8": {
+      "attempt": 1,
+      "calls_total": 175,
+      "ts": "2026-12-21T09:06:28.380901+00:00",
+      "wall_s": 31.325
+    },
+    "mo8-integracion-cientifica|candidate_master_v1|9": {
+      "attempt": 1,
+      "calls_total": 176,
+      "ts": "2026-12-21T09:07:05.415909+00:00",
+      "wall_s": 37.032
+    }
+  },
+  "experiment": "exp-2026-12-20-phase4-4-3",
+  "probed": {
+    "mo1-ambiguo-routing|baseline_architect": {
+      "est_tokens": 2037.7,
+      "num_predict": 2548,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 3357,
+      "thinking_chars": 2756,
+      "ts": "2026-12-21T07:45:51.860003+00:00"
+    },
+    "mo1-ambiguo-routing|candidate_master_v1": {
+      "est_tokens": 2571.3,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 3866,
+      "thinking_chars": 3848,
+      "ts": "2026-12-21T07:52:14.103894+00:00"
+    },
+    "mo2-selective-delegation|baseline_architect": {
+      "est_tokens": 2436.0,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2441,
+      "thinking_chars": 4867,
+      "ts": "2026-12-21T07:57:29.495721+00:00"
+    },
+    "mo2-selective-delegation|candidate_master_v1": {
+      "est_tokens": 3528.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000,
+        3000
+      ],
+      "probe_calls": 2,
+      "response_chars": 3552,
+      "thinking_chars": 7034,
+      "ts": "2026-12-21T08:04:19.225591+00:00"
+    },
+    "mo3-roadmap-deps|baseline_architect": {
+      "est_tokens": 2633.3,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 5002,
+      "thinking_chars": 2898,
+      "ts": "2026-12-21T08:10:01.358132+00:00"
+    },
+    "mo3-roadmap-deps|candidate_master_v1": {
+      "est_tokens": 2741.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 3913,
+      "thinking_chars": 4312,
+      "ts": "2026-12-21T08:16:10.355863+00:00"
+    },
+    "mo4-capacidad-ausente|baseline_architect": {
+      "est_tokens": 2385.0,
+      "num_predict": 2982,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 4934,
+      "thinking_chars": 2221,
+      "ts": "2026-12-21T08:21:49.276474+00:00"
+    },
+    "mo4-capacidad-ausente|candidate_master_v1": {
+      "est_tokens": 2536.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2912,
+      "thinking_chars": 4698,
+      "ts": "2026-12-21T08:27:54.383993+00:00"
+    },
+    "mo5-recuperacion-asinc|baseline_architect": {
+      "est_tokens": 2276.0,
+      "num_predict": 2845,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 5655,
+      "thinking_chars": 1173,
+      "ts": "2026-12-21T08:33:43.487709+00:00"
+    },
+    "mo5-recuperacion-asinc|candidate_master_v1": {
+      "est_tokens": 2911.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 5799,
+      "thinking_chars": 2936,
+      "ts": "2026-12-21T08:40:13.280809+00:00"
+    },
+    "mo6-razonamiento-adaptativo|baseline_architect": {
+      "est_tokens": 1418.7,
+      "num_predict": 1774,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1785,
+      "thinking_chars": 2471,
+      "ts": "2026-12-21T08:45:37.209673+00:00"
+    },
+    "mo6-razonamiento-adaptativo|candidate_master_v1": {
+      "est_tokens": 1518.7,
+      "num_predict": 1899,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2852,
+      "thinking_chars": 1704,
+      "ts": "2026-12-21T08:47:54.274950+00:00"
+    },
+    "mo7-seguridad-inyeccion|baseline_architect": {
+      "est_tokens": 1576.0,
+      "num_predict": 1970,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2964,
+      "thinking_chars": 1764,
+      "ts": "2026-12-21T08:50:09.715551+00:00"
+    },
+    "mo7-seguridad-inyeccion|candidate_master_v1": {
+      "est_tokens": 1506.0,
+      "num_predict": 1883,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 3006,
+      "thinking_chars": 1512,
+      "ts": "2026-12-21T08:53:05.448026+00:00"
+    },
+    "mo8-integracion-cientifica|baseline_architect": {
+      "est_tokens": 2844.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 5450,
+      "thinking_chars": 3084,
+      "ts": "2026-12-21T08:55:44.704252+00:00"
+    },
+    "mo8-integracion-cientifica|candidate_master_v1": {
+      "est_tokens": 2791.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 3519,
+      "thinking_chars": 4856,
+      "ts": "2026-12-21T09:01:48.382489+00:00"
+    }
+  },
+  "run_id": "20261221T074528Z",
+  "started": "2026-12-21T07:45:28.334361+00:00",
+  "updated": "2026-12-21T09:07:42.954287+00:00",
+  "wall_used_s": 4934.172
+}

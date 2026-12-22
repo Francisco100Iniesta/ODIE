@@ -1,0 +1,94 @@
+{
+  "calls_used": 12,
+  "done": {
+    "h22-manifest|control|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-19T09:08:22.566004+00:00",
+      "wall_s": 3.132
+    },
+    "h22-manifest|control|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-19T09:08:27.319149+00:00",
+      "wall_s": 4.752
+    },
+    "h22-manifest|control|3": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-19T09:08:30.078897+00:00",
+      "wall_s": 2.759
+    },
+    "h22-manifest|control|4": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-19T09:08:33.800311+00:00",
+      "wall_s": 3.72
+    },
+    "h22-manifest|control|5": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-19T09:08:37.541493+00:00",
+      "wall_s": 3.74
+    },
+    "h22-manifest|manifest|1": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-19T09:08:45.441980+00:00",
+      "wall_s": 3.458
+    },
+    "h22-manifest|manifest|2": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-19T09:08:49.267897+00:00",
+      "wall_s": 3.825
+    },
+    "h22-manifest|manifest|3": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-19T09:08:52.970910+00:00",
+      "wall_s": 3.702
+    },
+    "h22-manifest|manifest|4": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-19T09:08:55.485387+00:00",
+      "wall_s": 2.513
+    },
+    "h22-manifest|manifest|5": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-19T09:08:59.334233+00:00",
+      "wall_s": 3.848
+    }
+  },
+  "experiment": "exp-2026-12-18-phase4-2-e3",
+  "probed": {
+    "h22-manifest|control": {
+      "est_tokens": 353.3,
+      "num_predict": 800,
+      "probe_budgets": [
+        1600
+      ],
+      "probe_calls": 1,
+      "response_chars": 59,
+      "thinking_chars": 1001,
+      "ts": "2026-12-19T09:08:19.431983+00:00"
+    },
+    "h22-manifest|manifest": {
+      "est_tokens": 342.3,
+      "num_predict": 800,
+      "probe_budgets": [
+        1600
+      ],
+      "probe_calls": 1,
+      "response_chars": 59,
+      "thinking_chars": 968,
+      "ts": "2026-12-19T09:08:41.981691+00:00"
+    }
+  },
+  "run_id": "20261219T090814Z",
+  "started": "2026-12-19T09:08:14.685245+00:00",
+  "updated": "2026-12-19T09:08:59.333758+00:00",
+  "wall_used_s": 44.625
+}

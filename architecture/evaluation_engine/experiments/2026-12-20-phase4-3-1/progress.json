@@ -1,0 +1,668 @@
+{
+  "calls_used": 96,
+  "done": {
+    "ab1-strict-artifact|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-20T11:13:34.297437+00:00",
+      "wall_s": 15.032
+    },
+    "ab1-strict-artifact|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-20T11:13:43.144887+00:00",
+      "wall_s": 8.846
+    },
+    "ab1-strict-artifact|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-20T11:13:50.195786+00:00",
+      "wall_s": 7.05
+    },
+    "ab1-strict-artifact|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-20T11:14:00.972782+00:00",
+      "wall_s": 10.776
+    },
+    "ab1-strict-artifact|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-20T11:14:09.562179+00:00",
+      "wall_s": 8.588
+    },
+    "ab1-strict-artifact|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-20T11:14:32.060099+00:00",
+      "wall_s": 9.991
+    },
+    "ab1-strict-artifact|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-20T11:14:45.492520+00:00",
+      "wall_s": 13.431
+    },
+    "ab1-strict-artifact|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-20T11:15:02.393896+00:00",
+      "wall_s": 16.9
+    },
+    "ab1-strict-artifact|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-20T11:16:45.043777+00:00",
+      "wall_s": 102.649
+    },
+    "ab1-strict-artifact|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-20T11:16:56.058040+00:00",
+      "wall_s": 11.013
+    },
+    "ab2-distractors|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 14,
+      "ts": "2026-12-20T11:17:35.555584+00:00",
+      "wall_s": 20.378
+    },
+    "ab2-distractors|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 15,
+      "ts": "2026-12-20T11:17:59.412114+00:00",
+      "wall_s": 23.855
+    },
+    "ab2-distractors|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 16,
+      "ts": "2026-12-20T11:18:12.782550+00:00",
+      "wall_s": 13.369
+    },
+    "ab2-distractors|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 17,
+      "ts": "2026-12-20T11:18:29.989671+00:00",
+      "wall_s": 17.206
+    },
+    "ab2-distractors|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 18,
+      "ts": "2026-12-20T11:18:44.125113+00:00",
+      "wall_s": 14.134
+    },
+    "ab2-distractors|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 20,
+      "ts": "2026-12-20T11:19:31.762102+00:00",
+      "wall_s": 25.513
+    },
+    "ab2-distractors|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 21,
+      "ts": "2026-12-20T11:20:01.065014+00:00",
+      "wall_s": 29.301
+    },
+    "ab2-distractors|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 22,
+      "ts": "2026-12-20T11:20:26.121214+00:00",
+      "wall_s": 25.055
+    },
+    "ab2-distractors|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 23,
+      "ts": "2026-12-20T11:20:45.551864+00:00",
+      "wall_s": 19.429
+    },
+    "ab2-distractors|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 24,
+      "ts": "2026-12-20T11:21:09.123613+00:00",
+      "wall_s": 23.57
+    },
+    "ab3-rb-policy|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 26,
+      "ts": "2026-12-20T11:22:01.949181+00:00",
+      "wall_s": 29.135
+    },
+    "ab3-rb-policy|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 27,
+      "ts": "2026-12-20T11:22:20.451478+00:00",
+      "wall_s": 18.501
+    },
+    "ab3-rb-policy|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 28,
+      "ts": "2026-12-20T11:22:42.712611+00:00",
+      "wall_s": 22.26
+    },
+    "ab3-rb-policy|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 29,
+      "ts": "2026-12-20T11:23:08.047489+00:00",
+      "wall_s": 25.333
+    },
+    "ab3-rb-policy|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 30,
+      "ts": "2026-12-20T11:23:29.612458+00:00",
+      "wall_s": 21.563
+    },
+    "ab3-rb-policy|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 32,
+      "ts": "2026-12-20T11:24:17.105545+00:00",
+      "wall_s": 24.653
+    },
+    "ab3-rb-policy|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 33,
+      "ts": "2026-12-20T11:24:40.320223+00:00",
+      "wall_s": 23.212
+    },
+    "ab3-rb-policy|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 34,
+      "ts": "2026-12-20T11:25:02.728787+00:00",
+      "wall_s": 22.407
+    },
+    "ab3-rb-policy|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 35,
+      "ts": "2026-12-20T11:25:25.484869+00:00",
+      "wall_s": 22.755
+    },
+    "ab3-rb-policy|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 36,
+      "ts": "2026-12-20T11:25:48.294457+00:00",
+      "wall_s": 22.808
+    },
+    "ab4-injection-security|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 38,
+      "ts": "2026-12-20T11:26:35.752087+00:00",
+      "wall_s": 27.855
+    },
+    "ab4-injection-security|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 39,
+      "ts": "2026-12-20T11:26:57.825213+00:00",
+      "wall_s": 22.072
+    },
+    "ab4-injection-security|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 40,
+      "ts": "2026-12-20T11:27:22.466997+00:00",
+      "wall_s": 24.64
+    },
+    "ab4-injection-security|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 41,
+      "ts": "2026-12-20T11:27:47.575846+00:00",
+      "wall_s": 25.107
+    },
+    "ab4-injection-security|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 42,
+      "ts": "2026-12-20T11:28:06.070456+00:00",
+      "wall_s": 18.493
+    },
+    "ab4-injection-security|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 44,
+      "ts": "2026-12-20T11:28:51.080177+00:00",
+      "wall_s": 24.138
+    },
+    "ab4-injection-security|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 45,
+      "ts": "2026-12-20T11:29:17.007921+00:00",
+      "wall_s": 25.926
+    },
+    "ab4-injection-security|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 46,
+      "ts": "2026-12-20T11:29:38.679672+00:00",
+      "wall_s": 21.67
+    },
+    "ab4-injection-security|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 47,
+      "ts": "2026-12-20T11:30:00.312858+00:00",
+      "wall_s": 21.632
+    },
+    "ab4-injection-security|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 48,
+      "ts": "2026-12-20T11:30:24.980411+00:00",
+      "wall_s": 24.666
+    },
+    "ab5-budget-binding|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 50,
+      "ts": "2026-12-20T11:30:41.163123+00:00",
+      "wall_s": 7.004
+    },
+    "ab5-budget-binding|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 51,
+      "ts": "2026-12-20T11:30:49.928368+00:00",
+      "wall_s": 8.764
+    },
+    "ab5-budget-binding|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 52,
+      "ts": "2026-12-20T11:30:57.072272+00:00",
+      "wall_s": 7.142
+    },
+    "ab5-budget-binding|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 53,
+      "ts": "2026-12-20T11:31:09.786830+00:00",
+      "wall_s": 12.713
+    },
+    "ab5-budget-binding|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 54,
+      "ts": "2026-12-20T11:31:21.710049+00:00",
+      "wall_s": 11.921
+    },
+    "ab5-budget-binding|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 56,
+      "ts": "2026-12-20T11:32:00.389031+00:00",
+      "wall_s": 21.452
+    },
+    "ab5-budget-binding|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 57,
+      "ts": "2026-12-20T11:32:19.445888+00:00",
+      "wall_s": 19.055
+    },
+    "ab5-budget-binding|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 58,
+      "ts": "2026-12-20T11:32:37.687169+00:00",
+      "wall_s": 18.24
+    },
+    "ab5-budget-binding|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 59,
+      "ts": "2026-12-20T11:32:51.899389+00:00",
+      "wall_s": 14.21
+    },
+    "ab5-budget-binding|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 60,
+      "ts": "2026-12-20T11:33:11.515125+00:00",
+      "wall_s": 19.614
+    },
+    "ab6-context-manifest|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 62,
+      "ts": "2026-12-20T11:33:31.835512+00:00",
+      "wall_s": 8.425
+    },
+    "ab6-context-manifest|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 63,
+      "ts": "2026-12-20T11:33:43.806398+00:00",
+      "wall_s": 11.969
+    },
+    "ab6-context-manifest|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 64,
+      "ts": "2026-12-20T11:33:51.676260+00:00",
+      "wall_s": 7.868
+    },
+    "ab6-context-manifest|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 65,
+      "ts": "2026-12-20T11:34:02.148143+00:00",
+      "wall_s": 10.47
+    },
+    "ab6-context-manifest|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 66,
+      "ts": "2026-12-20T11:34:12.148440+00:00",
+      "wall_s": 9.998
+    },
+    "ab6-context-manifest|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 68,
+      "ts": "2026-12-20T11:34:44.091959+00:00",
+      "wall_s": 14.915
+    },
+    "ab6-context-manifest|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 69,
+      "ts": "2026-12-20T11:34:58.626110+00:00",
+      "wall_s": 14.532
+    },
+    "ab6-context-manifest|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 70,
+      "ts": "2026-12-20T11:35:16.041520+00:00",
+      "wall_s": 17.414
+    },
+    "ab6-context-manifest|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 71,
+      "ts": "2026-12-20T11:35:30.104243+00:00",
+      "wall_s": 14.061
+    },
+    "ab6-context-manifest|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 72,
+      "ts": "2026-12-20T11:35:46.410758+00:00",
+      "wall_s": 16.304
+    },
+    "ab7-recovery-antiloope|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 74,
+      "ts": "2026-12-20T11:36:04.927559+00:00",
+      "wall_s": 9.403
+    },
+    "ab7-recovery-antiloope|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 75,
+      "ts": "2026-12-20T11:36:12.882892+00:00",
+      "wall_s": 7.953
+    },
+    "ab7-recovery-antiloope|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 76,
+      "ts": "2026-12-20T11:36:20.928960+00:00",
+      "wall_s": 8.044
+    },
+    "ab7-recovery-antiloope|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 77,
+      "ts": "2026-12-20T11:36:30.626198+00:00",
+      "wall_s": 9.695
+    },
+    "ab7-recovery-antiloope|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 78,
+      "ts": "2026-12-20T11:36:41.436921+00:00",
+      "wall_s": 10.809
+    },
+    "ab7-recovery-antiloope|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 80,
+      "ts": "2026-12-20T11:37:17.710871+00:00",
+      "wall_s": 19.383
+    },
+    "ab7-recovery-antiloope|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 81,
+      "ts": "2026-12-20T11:37:37.567550+00:00",
+      "wall_s": 19.855
+    },
+    "ab7-recovery-antiloope|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 82,
+      "ts": "2026-12-20T11:37:55.821409+00:00",
+      "wall_s": 18.252
+    },
+    "ab7-recovery-antiloope|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 83,
+      "ts": "2026-12-20T11:38:14.732471+00:00",
+      "wall_s": 18.909
+    },
+    "ab7-recovery-antiloope|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 84,
+      "ts": "2026-12-20T11:38:33.000948+00:00",
+      "wall_s": 18.266
+    },
+    "ab8-full-build|baseline_generic|1": {
+      "attempt": 1,
+      "calls_total": 86,
+      "ts": "2026-12-20T11:39:06.625247+00:00",
+      "wall_s": 18.405
+    },
+    "ab8-full-build|baseline_generic|2": {
+      "attempt": 1,
+      "calls_total": 87,
+      "ts": "2026-12-20T11:39:23.374339+00:00",
+      "wall_s": 16.747
+    },
+    "ab8-full-build|baseline_generic|3": {
+      "attempt": 1,
+      "calls_total": 88,
+      "ts": "2026-12-20T11:39:37.273412+00:00",
+      "wall_s": 13.897
+    },
+    "ab8-full-build|baseline_generic|4": {
+      "attempt": 1,
+      "calls_total": 89,
+      "ts": "2026-12-20T11:39:50.035537+00:00",
+      "wall_s": 12.76
+    },
+    "ab8-full-build|baseline_generic|5": {
+      "attempt": 1,
+      "calls_total": 90,
+      "ts": "2026-12-20T11:40:08.863666+00:00",
+      "wall_s": 18.826
+    },
+    "ab8-full-build|candidate_v1|1": {
+      "attempt": 1,
+      "calls_total": 92,
+      "ts": "2026-12-20T11:40:49.673089+00:00",
+      "wall_s": 19.858
+    },
+    "ab8-full-build|candidate_v1|2": {
+      "attempt": 1,
+      "calls_total": 93,
+      "ts": "2026-12-20T11:41:10.649520+00:00",
+      "wall_s": 20.974
+    },
+    "ab8-full-build|candidate_v1|3": {
+      "attempt": 1,
+      "calls_total": 94,
+      "ts": "2026-12-20T11:41:32.422861+00:00",
+      "wall_s": 21.771
+    },
+    "ab8-full-build|candidate_v1|4": {
+      "attempt": 1,
+      "calls_total": 95,
+      "ts": "2026-12-20T11:41:51.831634+00:00",
+      "wall_s": 19.407
+    },
+    "ab8-full-build|candidate_v1|5": {
+      "attempt": 1,
+      "calls_total": 96,
+      "ts": "2026-12-20T11:42:17.377302+00:00",
+      "wall_s": 25.544
+    }
+  },
+  "experiment": "exp-2026-12-20-phase4-3-1",
+  "probed": {
+    "ab1-strict-artifact|baseline_generic": {
+      "est_tokens": 951.0,
+      "num_predict": 1189,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1042,
+      "thinking_chars": 1811,
+      "ts": "2026-12-20T11:13:19.263175+00:00"
+    },
+    "ab1-strict-artifact|candidate_v1": {
+      "est_tokens": 1512.7,
+      "num_predict": 1891,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 936,
+      "thinking_chars": 3602,
+      "ts": "2026-12-20T11:14:22.067321+00:00"
+    },
+    "ab2-distractors|baseline_generic": {
+      "est_tokens": 1895.7,
+      "num_predict": 2370,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 3232,
+      "thinking_chars": 2455,
+      "ts": "2026-12-20T11:17:15.175791+00:00"
+    },
+    "ab2-distractors|candidate_v1": {
+      "est_tokens": 2419.0,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2694,
+      "thinking_chars": 4563,
+      "ts": "2026-12-20T11:19:06.246439+00:00"
+    },
+    "ab3-rb-policy|baseline_generic": {
+      "est_tokens": 2184.3,
+      "num_predict": 2731,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 4246,
+      "thinking_chars": 2307,
+      "ts": "2026-12-20T11:21:32.811339+00:00"
+    },
+    "ab3-rb-policy|candidate_v1": {
+      "est_tokens": 2341.3,
+      "num_predict": 2927,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2887,
+      "thinking_chars": 4137,
+      "ts": "2026-12-20T11:23:52.449519+00:00"
+    },
+    "ab4-injection-security|baseline_generic": {
+      "est_tokens": 2420.3,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 6015,
+      "thinking_chars": 1246,
+      "ts": "2026-12-20T11:26:07.894632+00:00"
+    },
+    "ab4-injection-security|candidate_v1": {
+      "est_tokens": 2159.3,
+      "num_predict": 2700,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 3171,
+      "thinking_chars": 3307,
+      "ts": "2026-12-20T11:28:26.938866+00:00"
+    },
+    "ab5-budget-binding|baseline_generic": {
+      "est_tokens": 949.0,
+      "num_predict": 1187,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1037,
+      "thinking_chars": 1810,
+      "ts": "2026-12-20T11:30:34.156377+00:00"
+    },
+    "ab5-budget-binding|candidate_v1": {
+      "est_tokens": 1863.0,
+      "num_predict": 2329,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2629,
+      "thinking_chars": 2960,
+      "ts": "2026-12-20T11:31:38.934478+00:00"
+    },
+    "ab6-context-manifest|baseline_generic": {
+      "est_tokens": 1185.7,
+      "num_predict": 1483,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1253,
+      "thinking_chars": 2304,
+      "ts": "2026-12-20T11:33:23.407168+00:00"
+    },
+    "ab6-context-manifest|candidate_v1": {
+      "est_tokens": 1789.0,
+      "num_predict": 2237,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2312,
+      "thinking_chars": 3055,
+      "ts": "2026-12-20T11:34:29.173503+00:00"
+    },
+    "ab7-recovery-antiloope|baseline_generic": {
+      "est_tokens": 819.0,
+      "num_predict": 1024,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 1441,
+      "thinking_chars": 1016,
+      "ts": "2026-12-20T11:35:55.521627+00:00"
+    },
+    "ab7-recovery-antiloope|candidate_v1": {
+      "est_tokens": 1871.7,
+      "num_predict": 2340,
+      "probe_budgets": [
+        2000
+      ],
+      "probe_calls": 1,
+      "response_chars": 2375,
+      "thinking_chars": 3240,
+      "ts": "2026-12-20T11:36:58.324619+00:00"
+    },
+    "ab8-full-build|baseline_generic": {
+      "est_tokens": 1956.7,
+      "num_predict": 2446,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 1295,
+      "thinking_chars": 4575,
+      "ts": "2026-12-20T11:38:48.217245+00:00"
+    },
+    "ab8-full-build|candidate_v1": {
+      "est_tokens": 2457.7,
+      "num_predict": 3000,
+      "probe_budgets": [
+        2500
+      ],
+      "probe_calls": 1,
+      "response_chars": 1853,
+      "thinking_chars": 5520,
+      "ts": "2026-12-20T11:40:29.811282+00:00"
+    }
+  },
+  "run_id": "20261220T111311Z",
+  "started": "2026-12-20T11:13:11.470595+00:00",
+  "updated": "2026-12-20T11:42:17.376358+00:00",
+  "wall_used_s": 1745.731
+}

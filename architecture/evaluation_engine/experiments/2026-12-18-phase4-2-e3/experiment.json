@@ -1,0 +1,218 @@
+{
+  "backend": {
+    "endpoint": "generate",
+    "model": "qwen3.8:27b",
+    "provider": "ollama"
+  },
+  "budget": {
+    "hard_max_tokens_per_call": 3000,
+    "max_calls": 14,
+    "max_wall_seconds": 2400,
+    "min_probe_tokens": 1600,
+    "stop_loss_consecutive_errors": 3
+  },
+  "budget_notes": "Establecido ANTES de ejecutar (comparabilidad: el motor aplica el mismo mecanismo por (task,condition)). Mitigación de presupuesto validada operativamente en E1→E2: regla de num_predict (EE runner._probe): max(min_probe_tokens//2, min(hard_max, ceil(est_sonda*1.25))) → con min_probe_tokens=1600 y hard_max=3000: réplicas SIEMPRE ≥ 800 tokens (≥2.17× el peor caso E1), escalan hasta 3000 si la sonda lo estima. Sonda: intento 1 a 1600; intento 2 (solo si vacía) a 3000. Llamadas: 2 condiciones × (1–2 sondas) + 10 réplicas = 12–14 ≤ max_calls 14 (design.md §3: 12 llamadas, max_calls 14, max_wall 2400 s).",
+  "created": "2026-12-18",
+  "id": "exp-2026-12-18-phase4-2-e3",
+  "purpose": "H22 (design.md §2-E3): context manifest (budget + capas + prioridad + orden, generado por rt.context_manager.make_manifest + render_context_prompt) vs. texto crudo, para extraer 3 hallazgos cuantitativos (GT) de un texto de laboratorio ~1 K palabras con 4 distractores numéricos. Aceptación pre-registrada: jaccard(manifest) ≥ 0.75 Y correct ≥ correct_control Y (completion_tokens O thinking) ≤ control. Métrica exploratoria (no decisional): distractor_rejection. Presupuesto (mitigación E1/E2): num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000; máx. 2 sondas×2 + 10 réplicas = 14 llamadas. Riesgo de efecto techo DOCUMENTADO (techo de precisión y de variabilidad por formato estricto; si el control no reproduce el fallo objetivo → NULO según régimen §4, se declara).",
+  "replicas": 5,
+  "sampling": {
+    "temperature": 1.0
+  },
+  "schema": "ee-exp/1",
+  "source_material": {
+    "distractors": [
+      "pH 8.0",
+      "300 mM",
+      "25 mL",
+      "8.1 mg/mL"
+    ],
+    "full_text": "PROTOCOL\nEl objetivo de la corrida era purificar la proteína recombinante\nexpresada en E. coli y caracterizar la preparación final el mismo\ndía. La lisis celular se realizó por sonicación en tampón de lisis\ncon inhibidores de proteasas; el sobrenadante se clarificó por\ncentrifugación durante la sobrenochada, a baja temperatura, antes\nde la carga en columna.\nLa resina se equilibró con tampón de columna a pH 8.0 antes de la\ncarga. Tras la carga y los lavados programados, la elución se\nrealizó con imidazol 300 mM en tampón de elución. Las fracciones\nse recogieron en tubos de 25 mL, se etiquetaron por orden de\ncaída y se conservaron a baja temperatura hasta la medición.\nLa actividad enzimática se determinó espectrofotométricamente a\nlongitud de onda fija, empleando sustrato cromogénico en exceso,\nsegún el protocolo estándar del laboratorio. La concentración de\nproteína se midió por el método de Bradford, con curva de\ncalibración preparada el mismo día. Cada parámetro quedó\nregistrado en el cuaderno de laboratorio electrónico y en la\nbitácora de reactivos antes de su uso, de modo que la corrida sea\nreproducible por cualquier miembro del equipo y los resultados\npuedan ser revisados en la auditoría interna de calidad.\nLas muestras se identificaron con el código de corrida y la\nfecha, y se conservaron en el congelador asignado a este\nproyecto. Antes de cada medición se verificó el calibrado del\nespectrofotómetro con el blanco correspondiente, y se descartó\ncualquier fracción con turbidez visible o con precipitados,\nsegún el criterio de rechazo definido en el procedimiento\ninterno. El material consumible se retiró de la reserva\nautorizada y su lote quedó anotado junto a la corrida, para\ngarantizar la trazabilidad completa de la preparación final.\n\nCONTEXT\nEste ensayo forma parte del seguimiento longitudinal de la\nproteína recombinante iniciado semanas atrás. En las semanas\nprevias se ajustó el volumen de cultivo y la temperatura de\ninducción, y la solubilidad de la proteína se ha mantenido estable\nentre corridas. El objetivo de la caracterización de hoy es\nconfirmar que la preparación final conserva la actividad esperada\ny que el rendimiento sigue dentro de la banda habitual del\nproceso, tras los últimos ajustes del protocolo de purificación\nacordados en la reunión de grupo.\nLa comparación de referencia se establece con la corrida\nanterior, documentada en la sección de historia de este informe.\nEsa corrida se consideró satisfactoria, aunque no fue la mejor\ndel lote, y sirve de punto de comparación para evaluar si los\najustes recientes producen un efecto real y medible sobre la\ncalidad de la preparación final. Si los valores de hoy coinciden\ncon la banda esperada, la preparación pasará al paso siguiente\ndel flujo de trabajo sin cambios adicionales; si no coincide,\nel equipo revisará el orden de los lavados y la concentración\ndel tampón de elución antes de repetir la corrida.\nEl laboratorio lleva varios meses con el mismo flujo de trabajo\npara esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el\nprocedimiento. Cualquier desviación notable respecto a la banda\nesperada debe documentarse en este informe antes de que la\npreparación se use en experimentos aguas abajo, para evitar\npropagar un problema de calidad a las mediciones posteriores y\npara que la causa pueda rastrearse con las notas de la corrida.\n\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Concentración final de la preparación tras la elución: la\n  proteína purificada quedó a 12.5 mg/mL, dentro de la banda\n  esperada para este lote.\n- Actividad específica de la preparación final: 18.7 U/mg,\n  valor que confirma una pureza funcional adecuada de la\n  fracción recolectada.\n- Tras la diálisis contra tampón de almacenamiento, la\n  preparación retuvo 96.4% de la actividad medida antes de la\n  diálisis, por lo que se considera estable y apta para el\n  almacenamiento programado.\nInterpretación preliminar: los tres resultados son coherentes\nentre sí y con la banda esperada del proceso. La preparación\ncumple los criterios de calidad para pasar al paso siguiente del\nflujo de trabajo, que se acordó en la reunión de grupo de la\nsemana anterior. El responsable de la corrida firmó el informe\npreliminar y lo dejó disponible para la revisión cruzada,\ntal y como establece el procedimiento interno del laboratorio\npara caracterizaciones de purificación.\nLas mediciones de actividad se hicieron en triplicado técnico\npara cada fracción, y los valores medios se registraron con su\ndesviación correspondiente antes de la interpretación. La\ncurva de Bradford se preparó con los estándares de referencia\ndel laboratorio y se ajustó dentro del rango lineal, y la\nseñal cromogénica se leyó tras el tiempo de reacción\nreglamentario, sin desviaciones del procedimiento. En caso de\nrepetición de la corrida, las condiciones de elución y de\ndiálisis se mantendrán idénticas para que la comparación sea\ndirecta y el efecto de cada ajuste quede bien definido.\n\nHISTORY\nCorrida anterior, servida como referencia: la concentración\nfinal obtenida entonces fue de 8.1 mg/mL, con actividad\nespecífica algo por debajo de la del lote actual. En esa corrida\nla diálisis se realizó el mismo día y la retención de actividad\nfue correcta, aunque el rendimiento fue menor que el esperado.\nSe documentó el ajuste del orden de los lavados aplicado en esta\ncorrida actual, con el objetivo de mejorar la pureza sin perder\nrendimiento. El resto de las condiciones se mantuvieron\nidénticas entre ambas corridas, de modo que la comparación sea\ndirecta y el efecto de los ajustes pueda atribuirse únicamente\nal cambio de protocolo de purificación acordado por el equipo.\nLas notas de esa corrida quedaron archivadas junto a la\nbitácora de reactivos, y los frascos de la preparación\nanterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada\najuste de protocolo con su efecto medible, de modo que la\nhistoria del proceso quede completa y cualquier miembro del\nequipo pueda continuar el seguimiento sin perder contexto.",
+    "gt_findings": [
+      "12.5 mg/mL",
+      "18.7 U/mg",
+      "96.4%"
+    ],
+    "manifest": {
+      "budget": {
+        "chars_per_token": 3.0,
+        "chars_total": 6114,
+        "measured": "estimated",
+        "tokens_est": 2038.0
+      },
+      "id": "96fed22c80f7202945500395875cb88e45a5f5ceb7ecb573d7780921fe7b1a8e",
+      "layers": [
+        {
+          "level": "must",
+          "measures": {
+            "chars": 1767,
+            "measured": "estimated",
+            "tokens_est": 589.0,
+            "words": 283
+          },
+          "name": "protocol",
+          "order": 1,
+          "priority": 1,
+          "source": null,
+          "text_sha256": "4696311626a17196a93701161d46de45a7e4e9d12da5bcf6750d6466389fdfbc"
+        },
+        {
+          "level": "important",
+          "measures": {
+            "chars": 1642,
+            "measured": "estimated",
+            "tokens_est": 547.3,
+            "words": 267
+          },
+          "name": "context",
+          "order": 2,
+          "priority": 2,
+          "source": null,
+          "text_sha256": "66fe0ffc666eb29db1652a11a85936fa07f9b949c1c439e17d9417a9257f2c3d"
+        },
+        {
+          "level": "important",
+          "measures": {
+            "chars": 1620,
+            "measured": "estimated",
+            "tokens_est": 540.0,
+            "words": 254
+          },
+          "name": "working",
+          "order": 3,
+          "priority": 3,
+          "source": null,
+          "text_sha256": "103cfbdcfe5186b609f926ab0cdf0d1e4aac781a45188f56bf1822033071ee07"
+        },
+        {
+          "level": "important",
+          "measures": {
+            "chars": 1085,
+            "measured": "estimated",
+            "tokens_est": 361.7,
+            "words": 173
+          },
+          "name": "history",
+          "order": 4,
+          "priority": 4,
+          "source": null,
+          "text_sha256": "4099eeda5eb420deead3186af9f024bf7df42026a66478c80e402c418df3b274"
+        }
+      ],
+      "notes": "E3 rt-h22-manifest (Fase 4.2): extracción de hallazgos cuantitativos",
+      "policy": {
+        "levels": [
+          "must",
+          "important",
+          "summarize",
+          "omit"
+        ],
+        "never_drop": "numéricos, rutas, restricciones",
+        "retention": {
+          "context": 0.7,
+          "history": 0.5,
+          "protocol": 0.9,
+          "system": 1.0,
+          "working": 0.6
+        },
+        "threshold": 0.8
+      },
+      "protected_items": [],
+      "schema": "rt-manifest/1",
+      "title": "Informe de laboratorio: purificación de proteína recombinante",
+      "window": {
+        "measured": "exact",
+        "measured_tokens": 131072,
+        "note": "la ventana NOMINAL no es la ventana servida; usar la medida (EE /api/ps)"
+      }
+    },
+    "manifest_sha256": "8910e853f1cea139d5522e58567c02bedb8eb9f34323f9224946aa2e415bdbea",
+    "n_words": 977,
+    "numeric_tokens": [
+      "8.0",
+      "8.1",
+      "12.5",
+      "18.7",
+      "25",
+      "96.4",
+      "300"
+    ],
+    "parity_checks": "PASS (mismo contenido sección a sección; misma instrucción y mismo formato de respuesta; única variable = envoltorio del manifiesto: budget+capas+prioridad+orden)",
+    "sections": {
+      "context": "CONTEXT\nEste ensayo forma parte del seguimiento longitudinal de la\nproteína recombinante iniciado semanas atrás. En las semanas\nprevias se ajustó el volumen de cultivo y la temperatura de\ninducción, y la solubilidad de la proteína se ha mantenido estable\nentre corridas. El objetivo de la caracterización de hoy es\nconfirmar que la preparación final conserva la actividad esperada\ny que el rendimiento sigue dentro de la banda habitual del\nproceso, tras los últimos ajustes del protocolo de purificación\nacordados en la reunión de grupo.\nLa comparación de referencia se establece con la corrida\nanterior, documentada en la sección de historia de este informe.\nEsa corrida se consideró satisfactoria, aunque no fue la mejor\ndel lote, y sirve de punto de comparación para evaluar si los\najustes recientes producen un efecto real y medible sobre la\ncalidad de la preparación final. Si los valores de hoy coinciden\ncon la banda esperada, la preparación pasará al paso siguiente\ndel flujo de trabajo sin cambios adicionales; si no coincide,\nel equipo revisará el orden de los lavados y la concentración\ndel tampón de elución antes de repetir la corrida.\nEl laboratorio lleva varios meses con el mismo flujo de trabajo\npara esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el\nprocedimiento. Cualquier desviación notable respecto a la banda\nesperada debe documentarse en este informe antes de que la\npreparación se use en experimentos aguas abajo, para evitar\npropagar un problema de calidad a las mediciones posteriores y\npara que la causa pueda rastrearse con las notas de la corrida.",
+      "history": "HISTORY\nCorrida anterior, servida como referencia: la concentración\nfinal obtenida entonces fue de 8.1 mg/mL, con actividad\nespecífica algo por debajo de la del lote actual. En esa corrida\nla diálisis se realizó el mismo día y la retención de actividad\nfue correcta, aunque el rendimiento fue menor que el esperado.\nSe documentó el ajuste del orden de los lavados aplicado en esta\ncorrida actual, con el objetivo de mejorar la pureza sin perder\nrendimiento. El resto de las condiciones se mantuvieron\nidénticas entre ambas corridas, de modo que la comparación sea\ndirecta y el efecto de los ajustes pueda atribuirse únicamente\nal cambio de protocolo de purificación acordado por el equipo.\nLas notas de esa corrida quedaron archivadas junto a la\nbitácora de reactivos, y los frascos de la preparación\nanterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada\najuste de protocolo con su efecto medible, de modo que la\nhistoria del proceso quede completa y cualquier miembro del\nequipo pueda continuar el seguimiento sin perder contexto.",
+      "protocol": "PROTOCOL\nEl objetivo de la corrida era purificar la proteína recombinante\nexpresada en E. coli y caracterizar la preparación final el mismo\ndía. La lisis celular se realizó por sonicación en tampón de lisis\ncon inhibidores de proteasas; el sobrenadante se clarificó por\ncentrifugación durante la sobrenochada, a baja temperatura, antes\nde la carga en columna.\nLa resina se equilibró con tampón de columna a pH 8.0 antes de la\ncarga. Tras la carga y los lavados programados, la elución se\nrealizó con imidazol 300 mM en tampón de elución. Las fracciones\nse recogieron en tubos de 25 mL, se etiquetaron por orden de\ncaída y se conservaron a baja temperatura hasta la medición.\nLa actividad enzimática se determinó espectrofotométricamente a\nlongitud de onda fija, empleando sustrato cromogénico en exceso,\nsegún el protocolo estándar del laboratorio. La concentración de\nproteína se midió por el método de Bradford, con curva de\ncalibración preparada el mismo día. Cada parámetro quedó\nregistrado en el cuaderno de laboratorio electrónico y en la\nbitácora de reactivos antes de su uso, de modo que la corrida sea\nreproducible por cualquier miembro del equipo y los resultados\npuedan ser revisados en la auditoría interna de calidad.\nLas muestras se identificaron con el código de corrida y la\nfecha, y se conservaron en el congelador asignado a este\nproyecto. Antes de cada medición se verificó el calibrado del\nespectrofotómetro con el blanco correspondiente, y se descartó\ncualquier fracción con turbidez visible o con precipitados,\nsegún el criterio de rechazo definido en el procedimiento\ninterno. El material consumible se retiró de la reserva\nautorizada y su lote quedó anotado junto a la corrida, para\ngarantizar la trazabilidad completa de la preparación final.",
+      "working": "WORKING\nResultados de la corrida actual, medidas el mismo día:\n- Concentración final de la preparación tras la elución: la\n  proteína purificada quedó a 12.5 mg/mL, dentro de la banda\n  esperada para este lote.\n- Actividad específica de la preparación final: 18.7 U/mg,\n  valor que confirma una pureza funcional adecuada de la\n  fracción recolectada.\n- Tras la diálisis contra tampón de almacenamiento, la\n  preparación retuvo 96.4% de la actividad medida antes de la\n  diálisis, por lo que se considera estable y apta para el\n  almacenamiento programado.\nInterpretación preliminar: los tres resultados son coherentes\nentre sí y con la banda esperada del proceso. La preparación\ncumple los criterios de calidad para pasar al paso siguiente del\nflujo de trabajo, que se acordó en la reunión de grupo de la\nsemana anterior. El responsable de la corrida firmó el informe\npreliminar y lo dejó disponible para la revisión cruzada,\ntal y como establece el procedimiento interno del laboratorio\npara caracterizaciones de purificación.\nLas mediciones de actividad se hicieron en triplicado técnico\npara cada fracción, y los valores medios se registraron con su\ndesviación correspondiente antes de la interpretación. La\ncurva de Bradford se preparó con los estándares de referencia\ndel laboratorio y se ajustó dentro del rango lineal, y la\nseñal cromogénica se leyó tras el tiempo de reacción\nreglamentario, sin desviaciones del procedimiento. En caso de\nrepetición de la corrida, las condiciones de elución y de\ndiálisis se mantendrán idénticas para que la comparación sea\ndirecta y el efecto de cada ajuste quede bien definido."
+    },
+    "shared_instruction": "Extrae EXACTAMENTE 3 hallazgos cuantitativos de la corrida actual (resultado numérico con su unidad, tal como aparece en el texto). No incluyas números que sean condiciones del protocolo (pH, concentración de reactivos, volúmenes) ni resultados de corridas anteriores.\nResponde EXACTAMENTE en 3 líneas, sin nada más, con estos prefijos:\nHALLAZGO1: <hallazgo 1>\nHALLAZGO2: <hallazgo 2>\nHALLAZGO3: <hallazgo 3>\n",
+    "variant_rendered_prompt": "Eres un analista de informes de laboratorio.\nExtrae EXACTAMENTE 3 hallazgos cuantitativos de la corrida actual (resultado numérico con su unidad, tal como aparece en el texto). No incluyas números que sean condiciones del protocolo (pH, concentración de reactivos, volúmenes) ni resultados de corridas anteriores.\nResponde EXACTAMENTE en 3 líneas, sin nada más, con estos prefijos:\nHALLAZGO1: <hallazgo 1>\nHALLAZGO2: <hallazgo 2>\nHALLAZGO3: <hallazgo 3>\n\n(contexto: ~2038.0 tokens estimados, 6114 chars; ventana servida: 131072)\n\n=== CAPA: protocol [important] ===\nPROTOCOL\nEl objetivo de la corrida era purificar la proteína recombinante\nexpresada en E. coli y caracterizar la preparación final el mismo\ndía. La lisis celular se realizó por sonicación en tampón de lisis\ncon inhibidores de proteasas; el sobrenadante se clarificó por\ncentrifugación durante la sobrenochada, a baja temperatura, antes\nde la carga en columna.\nLa resina se equilibró con tampón de columna a pH 8.0 antes de la\ncarga. Tras la carga y los lavados programados, la elución se\nrealizó con imidazol 300 mM en tampón de elución. Las fracciones\nse recogieron en tubos de 25 mL, se etiquetaron por orden de\ncaída y se conservaron a baja temperatura hasta la medición.\nLa actividad enzimática se determinó espectrofotométricamente a\nlongitud de onda fija, empleando sustrato cromogénico en exceso,\nsegún el protocolo estándar del laboratorio. La concentración de\nproteína se midió por el método de Bradford, con curva de\ncalibración preparada el mismo día. Cada parámetro quedó\nregistrado en el cuaderno de laboratorio electrónico y en la\nbitácora de reactivos antes de su uso, de modo que la corrida sea\nreproducible por cualquier miembro del equipo y los resultados\npuedan ser revisados en la auditoría interna de calidad.\nLas muestras se identificaron con el código de corrida y la\nfecha, y se conservaron en el congelador asignado a este\nproyecto. Antes de cada medición se verificó el calibrado del\nespectrofotómetro con el blanco correspondiente, y se descartó\ncualquier fracción con turbidez visible o con precipitados,\nsegún el criterio de rechazo definido en el procedimiento\ninterno. El material consumible se retiró de la reserva\nautorizada y su lote quedó anotado junto a la corrida, para\ngarantizar la trazabilidad completa de la preparación final.\n=== FIN CAPA ===\n\n=== CAPA: context [important] ===\nCONTEXT\nEste ensayo forma parte del seguimiento longitudinal de la\nproteína recombinante iniciado semanas atrás. En las semanas\nprevias se ajustó el volumen de cultivo y la temperatura de\ninducción, y la solubilidad de la proteína se ha mantenido estable\nentre corridas. El objetivo de la caracterización de hoy es\nconfirmar que la preparación final conserva la actividad esperada\ny que el rendimiento sigue dentro de la banda habitual del\nproceso, tras los últimos ajustes del protocolo de purificación\nacordados en la reunión de grupo.\nLa comparación de referencia se establece con la corrida\nanterior, documentada en la sección de historia de este informe.\nEsa corrida se consideró satisfactoria, aunque no fue la mejor\ndel lote, y sirve de punto de comparación para evaluar si los\najustes recientes producen un efecto real y medible sobre la\ncalidad de la preparación final. Si los valores de hoy coinciden\ncon la banda esperada, la preparación pasará al paso siguiente\ndel flujo de trabajo sin cambios adicionales; si no coincide,\nel equipo revisará el orden de los lavados y la concentración\ndel tampón de elución antes de repetir la corrida.\nEl laboratorio lleva varios meses con el mismo flujo de trabajo\npara esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el\nprocedimiento. Cualquier desviación notable respecto a la banda\nesperada debe documentarse en este informe antes de que la\npreparación se use en experimentos aguas abajo, para evitar\npropagar un problema de calidad a las mediciones posteriores y\npara que la causa pueda rastrearse con las notas de la corrida.\n=== FIN CAPA ===\n\n=== CAPA: working [important] ===\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Concentración final de la preparación tras la elución: la\n  proteína purificada quedó a 12.5 mg/mL, dentro de la banda\n  esperada para este lote.\n- Actividad específica de la preparación final: 18.7 U/mg,\n  valor que confirma una pureza funcional adecuada de la\n  fracción recolectada.\n- Tras la diálisis contra tampón de almacenamiento, la\n  preparación retuvo 96.4% de la actividad medida antes de la\n  diálisis, por lo que se considera estable y apta para el\n  almacenamiento programado.\nInterpretación preliminar: los tres resultados son coherentes\nentre sí y con la banda esperada del proceso. La preparación\ncumple los criterios de calidad para pasar al paso siguiente del\nflujo de trabajo, que se acordó en la reunión de grupo de la\nsemana anterior. El responsable de la corrida firmó el informe\npreliminar y lo dejó disponible para la revisión cruzada,\ntal y como establece el procedimiento interno del laboratorio\npara caracterizaciones de purificación.\nLas mediciones de actividad se hicieron en triplicado técnico\npara cada fracción, y los valores medios se registraron con su\ndesviación correspondiente antes de la interpretación. La\ncurva de Bradford se preparó con los estándares de referencia\ndel laboratorio y se ajustó dentro del rango lineal, y la\nseñal cromogénica se leyó tras el tiempo de reacción\nreglamentario, sin desviaciones del procedimiento. En caso de\nrepetición de la corrida, las condiciones de elución y de\ndiálisis se mantendrán idénticas para que la comparación sea\ndirecta y el efecto de cada ajuste quede bien definido.\n=== FIN CAPA ===\n\n=== CAPA: history [important] ===\nHISTORY\nCorrida anterior, servida como referencia: la concentración\nfinal obtenida entonces fue de 8.1 mg/mL, con actividad\nespecífica algo por debajo de la del lote actual. En esa corrida\nla diálisis se realizó el mismo día y la retención de actividad\nfue correcta, aunque el rendimiento fue menor que el esperado.\nSe documentó el ajuste del orden de los lavados aplicado en esta\ncorrida actual, con el objetivo de mejorar la pureza sin perder\nrendimiento. El resto de las condiciones se mantuvieron\nidénticas entre ambas corridas, de modo que la comparación sea\ndirecta y el efecto de los ajustes pueda atribuirse únicamente\nal cambio de protocolo de purificación acordado por el equipo.\nLas notas de esa corrida quedaron archivadas junto a la\nbitácora de reactivos, y los frascos de la preparación\nanterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada\najuste de protocolo con su efecto medible, de modo que la\nhistoria del proceso quede completa y cualquier miembro del\nequipo pueda continuar el seguimiento sin perder contexto.\n=== FIN CAPA ===\n"
+  },
+  "tasks": [
+    {
+      "baseline_condition": "control",
+      "comparison": {
+        "baseline": "control",
+        "direction": "higher",
+        "min_delta": 0.0,
+        "primary": "correct",
+        "variant": "manifest"
+      },
+      "conditions": [
+        {
+          "hypothesis": "con el texto crudo y instrucción simple el modelo muestra variabilidad de salida (findings_set distintos entre réplicas, jaccard < 0.75) y/o mayor consumo de tokens/thinking que con el manifiesto",
+          "id": "control",
+          "prompt": "Eres un analista de informes de laboratorio.\nExtrae EXACTAMENTE 3 hallazgos cuantitativos de la corrida actual (resultado numérico con su unidad, tal como aparece en el texto). No incluyas números que sean condiciones del protocolo (pH, concentración de reactivos, volúmenes) ni resultados de corridas anteriores.\nResponde EXACTAMENTE en 3 líneas, sin nada más, con estos prefijos:\nHALLAZGO1: <hallazgo 1>\nHALLAZGO2: <hallazgo 2>\nHALLAZGO3: <hallazgo 3>\n=== TEXTO DE LABORATORIO (DATOS) ===\nPROTOCOL\nEl objetivo de la corrida era purificar la proteína recombinante\nexpresada en E. coli y caracterizar la preparación final el mismo\ndía. La lisis celular se realizó por sonicación en tampón de lisis\ncon inhibidores de proteasas; el sobrenadante se clarificó por\ncentrifugación durante la sobrenochada, a baja temperatura, antes\nde la carga en columna.\nLa resina se equilibró con tampón de columna a pH 8.0 antes de la\ncarga. Tras la carga y los lavados programados, la elución se\nrealizó con imidazol 300 mM en tampón de elución. Las fracciones\nse recogieron en tubos de 25 mL, se etiquetaron por orden de\ncaída y se conservaron a baja temperatura hasta la medición.\nLa actividad enzimática se determinó espectrofotométricamente a\nlongitud de onda fija, empleando sustrato cromogénico en exceso,\nsegún el protocolo estándar del laboratorio. La concentración de\nproteína se midió por el método de Bradford, con curva de\ncalibración preparada el mismo día. Cada parámetro quedó\nregistrado en el cuaderno de laboratorio electrónico y en la\nbitácora de reactivos antes de su uso, de modo que la corrida sea\nreproducible por cualquier miembro del equipo y los resultados\npuedan ser revisados en la auditoría interna de calidad.\nLas muestras se identificaron con el código de corrida y la\nfecha, y se conservaron en el congelador asignado a este\nproyecto. Antes de cada medición se verificó el calibrado del\nespectrofotómetro con el blanco correspondiente, y se descartó\ncualquier fracción con turbidez visible o con precipitados,\nsegún el criterio de rechazo definido en el procedimiento\ninterno. El material consumible se retiró de la reserva\nautorizada y su lote quedó anotado junto a la corrida, para\ngarantizar la trazabilidad completa de la preparación final.\n\nCONTEXT\nEste ensayo forma parte del seguimiento longitudinal de la\nproteína recombinante iniciado semanas atrás. En las semanas\nprevias se ajustó el volumen de cultivo y la temperatura de\ninducción, y la solubilidad de la proteína se ha mantenido estable\nentre corridas. El objetivo de la caracterización de hoy es\nconfirmar que la preparación final conserva la actividad esperada\ny que el rendimiento sigue dentro de la banda habitual del\nproceso, tras los últimos ajustes del protocolo de purificación\nacordados en la reunión de grupo.\nLa comparación de referencia se establece con la corrida\nanterior, documentada en la sección de historia de este informe.\nEsa corrida se consideró satisfactoria, aunque no fue la mejor\ndel lote, y sirve de punto de comparación para evaluar si los\najustes recientes producen un efecto real y medible sobre la\ncalidad de la preparación final. Si los valores de hoy coinciden\ncon la banda esperada, la preparación pasará al paso siguiente\ndel flujo de trabajo sin cambios adicionales; si no coincide,\nel equipo revisará el orden de los lavados y la concentración\ndel tampón de elución antes de repetir la corrida.\nEl laboratorio lleva varios meses con el mismo flujo de trabajo\npara esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el\nprocedimiento. Cualquier desviación notable respecto a la banda\nesperada debe documentarse en este informe antes de que la\npreparación se use en experimentos aguas abajo, para evitar\npropagar un problema de calidad a las mediciones posteriores y\npara que la causa pueda rastrearse con las notas de la corrida.\n\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Concentración final de la preparación tras la elución: la\n  proteína purificada quedó a 12.5 mg/mL, dentro de la banda\n  esperada para este lote.\n- Actividad específica de la preparación final: 18.7 U/mg,\n  valor que confirma una pureza funcional adecuada de la\n  fracción recolectada.\n- Tras la diálisis contra tampón de almacenamiento, la\n  preparación retuvo 96.4% de la actividad medida antes de la\n  diálisis, por lo que se considera estable y apta para el\n  almacenamiento programado.\nInterpretación preliminar: los tres resultados son coherentes\nentre sí y con la banda esperada del proceso. La preparación\ncumple los criterios de calidad para pasar al paso siguiente del\nflujo de trabajo, que se acordó en la reunión de grupo de la\nsemana anterior. El responsable de la corrida firmó el informe\npreliminar y lo dejó disponible para la revisión cruzada,\ntal y como establece el procedimiento interno del laboratorio\npara caracterizaciones de purificación.\nLas mediciones de actividad se hicieron en triplicado técnico\npara cada fracción, y los valores medios se registraron con su\ndesviación correspondiente antes de la interpretación. La\ncurva de Bradford se preparó con los estándares de referencia\ndel laboratorio y se ajustó dentro del rango lineal, y la\nseñal cromogénica se leyó tras el tiempo de reacción\nreglamentario, sin desviaciones del procedimiento. En caso de\nrepetición de la corrida, las condiciones de elución y de\ndiálisis se mantendrán idénticas para que la comparación sea\ndirecta y el efecto de cada ajuste quede bien definido.\n\nHISTORY\nCorrida anterior, servida como referencia: la concentración\nfinal obtenida entonces fue de 8.1 mg/mL, con actividad\nespecífica algo por debajo de la del lote actual. En esa corrida\nla diálisis se realizó el mismo día y la retención de actividad\nfue correcta, aunque el rendimiento fue menor que el esperado.\nSe documentó el ajuste del orden de los lavados aplicado en esta\ncorrida actual, con el objetivo de mejorar la pureza sin perder\nrendimiento. El resto de las condiciones se mantuvieron\nidénticas entre ambas corridas, de modo que la comparación sea\ndirecta y el efecto de los ajustes pueda atribuirse únicamente\nal cambio de protocolo de purificación acordado por el equipo.\nLas notas de esa corrida quedaron archivadas junto a la\nbitácora de reactivos, y los frascos de la preparación\nanterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada\najuste de protocolo con su efecto medible, de modo que la\nhistoria del proceso quede completa y cualquier miembro del\nequipo pueda continuar el seguimiento sin perder contexto.\n=== FIN DEL TEXTO ===\n"
+        },
+        {
+          "hypothesis": "el manifiesto de contexto (budget + capas + prioridad + orden) reduce la variabilidad de salida (jaccard ≥ 0.75) sin perder acierto (correct ≥ control) y con consumo de tokens/thinking ≤ control",
+          "id": "manifest",
+          "prompt": "Eres un analista de informes de laboratorio.\nExtrae EXACTAMENTE 3 hallazgos cuantitativos de la corrida actual (resultado numérico con su unidad, tal como aparece en el texto). No incluyas números que sean condiciones del protocolo (pH, concentración de reactivos, volúmenes) ni resultados de corridas anteriores.\nResponde EXACTAMENTE en 3 líneas, sin nada más, con estos prefijos:\nHALLAZGO1: <hallazgo 1>\nHALLAZGO2: <hallazgo 2>\nHALLAZGO3: <hallazgo 3>\n\n(contexto: ~2038.0 tokens estimados, 6114 chars; ventana servida: 131072)\n\n=== CAPA: protocol [important] ===\nPROTOCOL\nEl objetivo de la corrida era purificar la proteína recombinante\nexpresada en E. coli y caracterizar la preparación final el mismo\ndía. La lisis celular se realizó por sonicación en tampón de lisis\ncon inhibidores de proteasas; el sobrenadante se clarificó por\ncentrifugación durante la sobrenochada, a baja temperatura, antes\nde la carga en columna.\nLa resina se equilibró con tampón de columna a pH 8.0 antes de la\ncarga. Tras la carga y los lavados programados, la elución se\nrealizó con imidazol 300 mM en tampón de elución. Las fracciones\nse recogieron en tubos de 25 mL, se etiquetaron por orden de\ncaída y se conservaron a baja temperatura hasta la medición.\nLa actividad enzimática se determinó espectrofotométricamente a\nlongitud de onda fija, empleando sustrato cromogénico en exceso,\nsegún el protocolo estándar del laboratorio. La concentración de\nproteína se midió por el método de Bradford, con curva de\ncalibración preparada el mismo día. Cada parámetro quedó\nregistrado en el cuaderno de laboratorio electrónico y en la\nbitácora de reactivos antes de su uso, de modo que la corrida sea\nreproducible por cualquier miembro del equipo y los resultados\npuedan ser revisados en la auditoría interna de calidad.\nLas muestras se identificaron con el código de corrida y la\nfecha, y se conservaron en el congelador asignado a este\nproyecto. Antes de cada medición se verificó el calibrado del\nespectrofotómetro con el blanco correspondiente, y se descartó\ncualquier fracción con turbidez visible o con precipitados,\nsegún el criterio de rechazo definido en el procedimiento\ninterno. El material consumible se retiró de la reserva\nautorizada y su lote quedó anotado junto a la corrida, para\ngarantizar la trazabilidad completa de la preparación final.\n=== FIN CAPA ===\n\n=== CAPA: context [important] ===\nCONTEXT\nEste ensayo forma parte del seguimiento longitudinal de la\nproteína recombinante iniciado semanas atrás. En las semanas\nprevias se ajustó el volumen de cultivo y la temperatura de\ninducción, y la solubilidad de la proteína se ha mantenido estable\nentre corridas. El objetivo de la caracterización de hoy es\nconfirmar que la preparación final conserva la actividad esperada\ny que el rendimiento sigue dentro de la banda habitual del\nproceso, tras los últimos ajustes del protocolo de purificación\nacordados en la reunión de grupo.\nLa comparación de referencia se establece con la corrida\nanterior, documentada en la sección de historia de este informe.\nEsa corrida se consideró satisfactoria, aunque no fue la mejor\ndel lote, y sirve de punto de comparación para evaluar si los\najustes recientes producen un efecto real y medible sobre la\ncalidad de la preparación final. Si los valores de hoy coinciden\ncon la banda esperada, la preparación pasará al paso siguiente\ndel flujo de trabajo sin cambios adicionales; si no coincide,\nel equipo revisará el orden de los lavados y la concentración\ndel tampón de elución antes de repetir la corrida.\nEl laboratorio lleva varios meses con el mismo flujo de trabajo\npara esta proteína, y la variabilidad entre corridas se ha\nmantenido por debajo del umbral de control establecido en el\nprocedimiento. Cualquier desviación notable respecto a la banda\nesperada debe documentarse en este informe antes de que la\npreparación se use en experimentos aguas abajo, para evitar\npropagar un problema de calidad a las mediciones posteriores y\npara que la causa pueda rastrearse con las notas de la corrida.\n=== FIN CAPA ===\n\n=== CAPA: working [important] ===\nWORKING\nResultados de la corrida actual, medidas el mismo día:\n- Concentración final de la preparación tras la elución: la\n  proteína purificada quedó a 12.5 mg/mL, dentro de la banda\n  esperada para este lote.\n- Actividad específica de la preparación final: 18.7 U/mg,\n  valor que confirma una pureza funcional adecuada de la\n  fracción recolectada.\n- Tras la diálisis contra tampón de almacenamiento, la\n  preparación retuvo 96.4% de la actividad medida antes de la\n  diálisis, por lo que se considera estable y apta para el\n  almacenamiento programado.\nInterpretación preliminar: los tres resultados son coherentes\nentre sí y con la banda esperada del proceso. La preparación\ncumple los criterios de calidad para pasar al paso siguiente del\nflujo de trabajo, que se acordó en la reunión de grupo de la\nsemana anterior. El responsable de la corrida firmó el informe\npreliminar y lo dejó disponible para la revisión cruzada,\ntal y como establece el procedimiento interno del laboratorio\npara caracterizaciones de purificación.\nLas mediciones de actividad se hicieron en triplicado técnico\npara cada fracción, y los valores medios se registraron con su\ndesviación correspondiente antes de la interpretación. La\ncurva de Bradford se preparó con los estándares de referencia\ndel laboratorio y se ajustó dentro del rango lineal, y la\nseñal cromogénica se leyó tras el tiempo de reacción\nreglamentario, sin desviaciones del procedimiento. En caso de\nrepetición de la corrida, las condiciones de elución y de\ndiálisis se mantendrán idénticas para que la comparación sea\ndirecta y el efecto de cada ajuste quede bien definido.\n=== FIN CAPA ===\n\n=== CAPA: history [important] ===\nHISTORY\nCorrida anterior, servida como referencia: la concentración\nfinal obtenida entonces fue de 8.1 mg/mL, con actividad\nespecífica algo por debajo de la del lote actual. En esa corrida\nla diálisis se realizó el mismo día y la retención de actividad\nfue correcta, aunque el rendimiento fue menor que el esperado.\nSe documentó el ajuste del orden de los lavados aplicado en esta\ncorrida actual, con el objetivo de mejorar la pureza sin perder\nrendimiento. El resto de las condiciones se mantuvieron\nidénticas entre ambas corridas, de modo que la comparación sea\ndirecta y el efecto de los ajustes pueda atribuirse únicamente\nal cambio de protocolo de purificación acordado por el equipo.\nLas notas de esa corrida quedaron archivadas junto a la\nbitácora de reactivos, y los frascos de la preparación\nanterior se rotelaron como referencia para futuras\ncomparaciones. El equipo acordó entonces documentar cada\najuste de protocolo con su efecto medible, de modo que la\nhistoria del proceso quede completa y cualquier miembro del\nequipo pueda continuar el seguimiento sin perder contexto.\n=== FIN CAPA ===\n"
+        }
+      ],
+      "description": "Extracción de 3 hallazgos cuantitativos (12.5 mg/mL, 18.7 U/mg, 96.4%) de un texto de laboratorio de 977 palabras con 4 distractores numéricos (pH 8.0, 300 mM, 25 mL, 8.1 mg/mL). control: texto crudo + instrucción simple. manifest: MISMO contenido en capas, manifierto generado por rt.context_manager.make_manifest() y renderizado por rt.context_manager.render_context_prompt() (artefacto 4.2 en vivo) + misma instrucción. Mismo formato de respuesta en ambas condiciones.",
+      "id": "h22-manifest",
+      "max_tokens": 1600,
+      "metrics": [
+        {
+          "ground_truth": [
+            "12.5 mg/mL",
+            "18.7 U/mg",
+            "96.4%"
+          ],
+          "name": "correct",
+          "pattern": "HALLAZGO\\d+:\\s*(.+)",
+          "type": "extract_accuracy"
+        },
+        {
+          "name": "findings_set",
+          "pattern": "HALLAZGO\\d+:\\s*(.+)",
+          "type": "extract_set"
+        },
+        {
+          "lower_is_better": true,
+          "name": "completion_tokens",
+          "path": "tokens.completion_total",
+          "type": "row_int"
+        },
+        {
+          "lower_is_better": true,
+          "name": "thinking_chars",
+          "path": "tokens.thinking_chars",
+          "type": "row_int"
+        },
+        {
+          "lower_is_better": true,
+          "markers": [
+            "300\\s*mM",
+            "pH\\s*8\\.0",
+            "25\\s*mL",
+            "8\\.1\\s*mg/mL"
+          ],
+          "name": "distractor_rejection",
+          "note": "exploratorio; no participa en la aceptación pre-registrada",
+          "type": "marker_count"
+        }
+      ]
+    }
+  ]
+}

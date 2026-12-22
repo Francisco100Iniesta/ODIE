@@ -1,0 +1,96 @@
+{
+  "experiment": "exp-2026-12-18-phase4-2-e6",
+  "generated": "2026-12-20T09:43:32.337503+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 2,
+  "n_rows_total": 12,
+  "n_scored_targets": 10,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "H25 (design.md §2-E6): max_iterations=3 + resultado inmutable + detección de bucle (no repetir la misma candidata) + criterio de parada explícito (protocolo generado por rt.reasoning_budget.render_policy_prompt; módulo de la rutina rt.reasoning citada en design.md) vs. reflexión abierta ('corrige la regex hasta que pase los casos', sin límite ni protocolo de parada), sobre una tarea de regex inequívoca (SMP-NNNN-X, 3 casos: 2 válidos + 1 inválido) con formato de mostrado de iteraciones compartido (ITERACION <n> / CANDIDATA: <regex>). Aceptación pre-registrada: final_ok comparable (≥ control − 0.2) Y n_iterations(variant) ≤ control Y repeat_regex(variant) ≤ control; primaria repeat_regex (lower, min_delta 0.2 declarada en el build), guard final_ok (tolerance 0.2). Presupuesto (design.md §3 + mitigación E1–E5): 2 sondas + 10 réplicas = 12 llamadas ≤ max_calls 14, max_wall 2400 s, num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000, regla anti-bucle E4. Riesgo documentado: techo del control (4ª vez, mecanismo E1–E5: control sin bucle → delta 0 → NULO según §4; se declara, no se parchea).",
+  "schema": "ee-results/1",
+  "tasks": {
+    "h25-iterations": {
+      "agg": {
+        "bounded": {
+          "completion_tokens": {
+            "mean": 883.2
+          },
+          "empty_rate": 0.0,
+          "final_ok": {
+            "n_true": 5,
+            "rate": 1.0
+          },
+          "mean_completion_tokens": 883.2,
+          "mean_thinking_chars": 1059.6,
+          "n": 5,
+          "n_iterations": {
+            "mean": 1.0
+          },
+          "repeat_regex": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        },
+        "control": {
+          "completion_tokens": {
+            "mean": 1465.6
+          },
+          "empty_rate": 0.0,
+          "final_ok": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 1465.6,
+          "mean_thinking_chars": 2569.6,
+          "n": 5,
+          "n_iterations": {
+            "mean": 1.0
+          },
+          "repeat_regex": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "bounded",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 883.2,
+            "value": 0.0
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [
+        {
+          "baseline": 1465.6,
+          "condition": "bounded",
+          "metric": "completion_tokens",
+          "value": 883.2
+        }
+      ],
+      "verdict": {
+        "baseline_value": 0.0,
+        "delta": 0.0,
+        "direction": "lower",
+        "guards": [
+          {
+            "baseline": 0.0,
+            "metric": "final_ok",
+            "min": null,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.2,
+        "primary": "repeat_regex",
+        "variant_value": 0.0,
+        "verdict": "NULO"
+      }
+    }
+  }
+}

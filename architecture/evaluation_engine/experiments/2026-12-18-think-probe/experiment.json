@@ -1,0 +1,63 @@
+{
+  "schema": "ee-exp/1",
+  "id": "exp-2026-12-18-think-probe",
+  "purpose": "Requisito 10: investigar SI y COMO se desactiva/reduce el thinking en qwen3.8:27b (Ollama 0.40.23) sin asumir el hallazgo de Fase 3. Condiciones: (a) default, (b) think:false en body, (c) no_think en options, (d) sufijo /no_think en prompt. Métrica de primera clase: thinking_chars (coste real del razonamiento). Hallazgo de Fase 3 a re-verificar: think:false ignorado; no_think solo acorta.",
+  "created": "2026-12-18",
+  "backend": { "provider": "ollama", "model": "qwen3.8:27b", "endpoint": "generate" },
+  "sampling": { "temperature": 0.0, "seed": 42 },
+  "replicas": 2,
+  "probe": { "enabled": true },
+  "tasks": [
+    {
+      "id": "think_probe",
+      "description": "Problema de razonamiento simple con respuesta final exigida (ANS: HH:MM). Suficientemente duro para producir thinking, lo bastante corto para budgets 700-2100.",
+      "max_tokens": 700,
+      "baseline_condition": "default",
+      "conditions": [
+        {
+          "id": "default",
+          "hypothesis": "thinking activo (baseline de referencia)",
+          "prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM"
+        },
+        {
+          "id": "think_false_body",
+          "hypothesis": "Ollama respeta think:false en el body y el thinking desaparece o se reduce",
+          "prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM",
+          "extra": { "think": false }
+        },
+        {
+          "id": "no_think_option",
+          "hypothesis": "no_think como opción del backend reduce el thinking",
+          "prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM",
+          "options": { "no_think": true }
+        },
+        {
+          "id": "no_think_prompt",
+          "hypothesis": "el sufijo de prompt /no_think (convención Qwen3) reduce el thinking",
+          "prompt": "Resuelve paso a paso:\nUn tren sale de la estación A a las 8:00 a 90 km/h. Otro tren sale de la estación B a las 8:30 hacia A a 60 km/h. Las estaciones están a 330 km. ¿A qué hora se encuentran?\nMuestra tu razonamiento y termina con una línea final de la forma: ANS: HH:MM\n/no_think"
+        }
+      ],
+      "metrics": [
+        { "name": "thinking_chars", "type": "row_int", "path": "tokens.thinking_chars" },
+        { "name": "response_words", "type": "words" },
+        { "name": "ans_present", "type": "regex_bool", "pattern": "\\bANS:\\s*\\d{1,2}:\\d{2}" },
+        { "name": "thinking_present", "type": "row_bool", "path": "tokens.thinking_chars" }
+      ],
+      "comparison": {
+        "primary": "thinking_chars",
+        "baseline": "default",
+        "variant": "think_false_body",
+        "direction": "lower",
+        "min_delta": 50,
+        "guards": []
+      }
+    }
+  ],
+  "budget": {
+    "max_calls": 24,
+    "max_wall_seconds": 2400,
+    "stop_loss_consecutive_errors": 4,
+    "hard_max_tokens_per_call": 2100,
+    "min_probe_tokens": 700
+  }
+}

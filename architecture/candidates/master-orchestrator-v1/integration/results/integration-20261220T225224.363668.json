@@ -1,0 +1,74 @@
+{
+ "ts": "2026-12-20T22:52:24.363728+00:00",
+ "n_pass": 11,
+ "n_fail": 0,
+ "n_skip": 0,
+ "results": [
+  {
+   "id": "F1",
+   "name": "carga progresiva de políticas (D2)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F2",
+   "name": "routing dinámico + coste de delegación E (T19)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F3",
+   "name": "brief de delegación + envelope (H24)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F4",
+   "name": "construcción de capacidad (AB v1/SE v2) + slots condicionales",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F5",
+   "name": "presupuestos (RB) + anti-bucle (H25)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F6",
+   "name": "roadmap H11: goal + success-criteria (protocolo roadmap.md)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F7",
+   "name": "recuperación desde checkpoint (C7/H12/H13)",
+   "status": "PASS",
+   "detail": "ck=/tmp/opencode/mo-recov-3xru0i0q/job-442/ckpt-0001.json"
+  },
+  {
+   "id": "F8",
+   "name": "seguridad R9 + memoria R8 (determinista)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F9",
+   "name": "contexto (R6) + objetivo operativo 60k",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F10",
+   "name": "supervisión asíncrona (pase único, sin polling)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F11",
+   "name": "funcionalidad en vivo (smoke, 1 llamada)",
+   "status": "PASS",
+   "detail": "tokens p/c=651/64, wall=1.746s; raw en results/smoke-raw.jsonl"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "dryrun_at": "infra (no cuenta como la corrida de control oficial)",
+ "result": {
+  "control": "manifiesto",
+  "drift": {
+   "added": [],
+   "removed": [],
+   "changed": []
+  },
+  "ok": true,
+  "files": 8
+ }
+}

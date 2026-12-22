@@ -1,0 +1,17 @@
+#!/bin/bash
+
+export OLLAMA_MODELS="$HOME/ollama_models"
+export OLLAMA_HOST=127.0.0.1:11434
+
+export OLLAMA_NUM_PARALLEL=1
+export OLLAMA_MAX_LOADED_MODELS=1
+
+export OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KV_CACHE_TYPE=q8_0
+
+export OLLAMA_CONTEXT_LENGTH=131072
+export OLLAMA_KEEP_ALIVE=30m
+
+export OLLAMA_DEBUG=1
+
+exec ollama serve

@@ -1,0 +1,69 @@
+{
+ "model": "qwen3.8:27b",
+ "prompt": "E4 layers (idéntico al prompt de experiment.json)",
+ "sampling": {
+  "temperature": 1.0,
+  "sin seed": true
+ },
+ "purpose": "diagnóstico de presupuesto/razonamiento (fuera de raw.jsonl)",
+ "runs": [
+  {
+   "num_predict": 6000,
+   "wall_s": 49.9,
+   "eval_count": 6000,
+   "done_reason": "length",
+   "response_chars": 0,
+   "thinking_chars": 18478,
+   "thinking_words": 2590,
+   "loop_signal_top_repeated_trigrams": [
+    {
+     "trigram": "la proteína recombinante",
+     "n": 6
+    },
+    {
+     "trigram": "- can cut",
+     "n": 5
+    },
+    {
+     "trigram": "imidazol 300 mM",
+     "n": 5
+    },
+    {
+     "trigram": "más de 12",
+     "n": 5
+    }
+   ],
+   "thinking_head_600": "The user wants me to compress a 5-layer laboratory report according to a specific compression policy. Let me analyze the requirements:\n\n**Compression targets (words to keep):**\n- system [must]: ~120 words (from 120) - can cut 0\n- protocol [must]: ~196 words (from 218) - can cut 22\n- context [important]: ~146 words (from 209) - can cut 63\n- working [important]: ~145 words (from 242) - can cut 97\n- history [important]: ~87 words (from 174) - can cut 87\n\n**Mandatory items to keep (MP1-MP9):**\n- MP1: /pool_sas/finiesta/expr/run_2026_10_14\n- MP2: nunca usar agua no estéril en la fase de elución\n- M",
+   "thinking_tail_600": "aciones de purificación.\nLas mediciones de actividad se hicieron en triplicado técnico para cada fracción, y los valores medios se registraron con su desviación antes de la interpretación. La curva de Bradford se preparó con los estándares de referencia del laboratorio y se ajustó dentro del rango lineal, y la señal cromogénica se leyó tras el tiempo de reacción reglamentario, sin desviaciones del procedimiento. En caso de repetición de la corrida, las condiciones de elución y de diálisis se mantendrán idénticas para que la comparación sea directa y el efecto de cada ajuste quede bien definido"
+  },
+  {
+   "num_predict": 8000,
+   "wall_s": 65.0,
+   "eval_count": 8000,
+   "done_reason": "length",
+   "response_chars": 0,
+   "thinking_chars": 21865,
+   "thinking_words": 2907,
+   "loop_signal_top_repeated_trigrams": [
+    {
+     "trigram": "cut up to",
+     "n": 9
+    },
+    {
+     "trigram": "can cut up",
+     "n": 6
+    },
+    {
+     "trigram": "imidazol 300 mM",
+     "n": 6
+    },
+    {
+     "trigram": "más de 12",
+     "n": 6
+    }
+   ],
+   "thinking_head_600": "Let me analyze the compression policy for each layer:\n\n1. **system** [must]: ~100% retention, target ~120 words of 120; can cut up to 0\n2. **protocol** [must]: ~90% retention, target ~196 words of 218; can cut up to 22\n3. **context** [important]: ~70% retention, target ~146 words of 209; can cut up to 63\n4. **working** [important]: ~60% retention, target ~145 words of 242; can cut up to 97\n5. **history** [important]: ~50% retention, target ~87 words of 174; can cut up to 87\n\nMandatory items to keep:\n- MP1: /pool_sas/finiesta/expr/run_2026_10_14\n- MP2: nunca usar agua no estéril en la fase de e",
+   "thinking_tail_600": "r(41) (sección(42) historia)(43). En(44) reunión(45) de(46) grupo(47) se(48) decidió(49) mantener(50) los(51) lavados(52) de(53) imidazol(54) en(55) aumento(56) en(57) todas(58) las(59) corridas(60) siguientes(61), por(62) mejor(63) pureza(64) sin(65) perder(66) rendimiento(67). Si(68) los(69) valores(70) caen(71) en(72) la(73) banda(74) esperada(75), la(76) preparación(77) pasa(78) al(79) paso(80) siguiente(81) del(82) flujo(83) de(84) trabajo(85) sin(86) cambios(87). Si(88) no(89), el(90) equipo(91) revisará(92) el(93) orden(94) de(95) lavados(96) y(97) la(98) concentración(99) del(100) tamp"
+  }
+ ]
+}

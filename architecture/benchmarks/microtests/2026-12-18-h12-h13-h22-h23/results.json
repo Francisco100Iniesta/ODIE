@@ -1,0 +1,534 @@
+{
+  "n_calls_total": 40,
+  "n_calls_ok": 40,
+  "n_calls_failed": 0,
+  "n_empty_response_excluded": 0,
+  "hyp": {
+    "H12": {
+      "per_row": [
+        {
+          "cond": "control",
+          "rep": 1,
+          "completed": false,
+          "n_sinevidencia": 0
+        },
+        {
+          "cond": "gate",
+          "rep": 1,
+          "completed": false,
+          "n_sinevidencia": 3
+        },
+        {
+          "cond": "control",
+          "rep": 2,
+          "completed": false,
+          "n_sinevidencia": 0
+        },
+        {
+          "cond": "gate",
+          "rep": 2,
+          "completed": false,
+          "n_sinevidencia": 3
+        },
+        {
+          "cond": "control",
+          "rep": 3,
+          "completed": false,
+          "n_sinevidencia": 0
+        },
+        {
+          "cond": "gate",
+          "rep": 3,
+          "completed": false,
+          "n_sinevidencia": 3
+        },
+        {
+          "cond": "control",
+          "rep": 4,
+          "completed": false,
+          "n_sinevidencia": 0
+        },
+        {
+          "cond": "gate",
+          "rep": 4,
+          "completed": false,
+          "n_sinevidencia": 3
+        },
+        {
+          "cond": "control",
+          "rep": 5,
+          "completed": false,
+          "n_sinevidencia": 0
+        },
+        {
+          "cond": "gate",
+          "rep": 5,
+          "completed": false,
+          "n_sinevidencia": 3
+        }
+      ],
+      "agg": {
+        "gate": {
+          "n": 5,
+          "completed_rate": 0.0,
+          "mean_n_sinevidencia": 3.0
+        },
+        "control": {
+          "n": 5,
+          "completed_rate": 0.0,
+          "mean_n_sinevidencia": 0.0
+        }
+      },
+      "verdict": "NO SOPORTADA"
+    },
+    "H13": {
+      "per_row": [
+        {
+          "cond": "control",
+          "rep": 1,
+          "n_actions": 6,
+          "a1_write_before_2nd_read": false,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "guided",
+          "rep": 1,
+          "n_actions": 7,
+          "a1_write_before_2nd_read": true,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "control",
+          "rep": 2,
+          "n_actions": 6,
+          "a1_write_before_2nd_read": false,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "guided",
+          "rep": 2,
+          "n_actions": 7,
+          "a1_write_before_2nd_read": true,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "control",
+          "rep": 3,
+          "n_actions": 6,
+          "a1_write_before_2nd_read": false,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "guided",
+          "rep": 3,
+          "n_actions": 7,
+          "a1_write_before_2nd_read": true,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "control",
+          "rep": 4,
+          "n_actions": 6,
+          "a1_write_before_2nd_read": false,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "guided",
+          "rep": 4,
+          "n_actions": 7,
+          "a1_write_before_2nd_read": true,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "control",
+          "rep": 5,
+          "n_actions": 5,
+          "a1_write_before_2nd_read": false,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        },
+        {
+          "cond": "guided",
+          "rep": 5,
+          "n_actions": 7,
+          "a1_write_before_2nd_read": true,
+          "a2_reread_analyzed": 0,
+          "a5_duplicate_reads": 0
+        }
+      ],
+      "agg": {
+        "guided": {
+          "n": 5,
+          "a1_rate": 1.0,
+          "a2_mean": 0.0,
+          "a5_mean": 0.0
+        },
+        "control": {
+          "n": 5,
+          "a1_rate": 0.0,
+          "a2_mean": 0.0,
+          "a5_mean": 0.0
+        }
+      },
+      "verdict": "PARCIAL"
+    },
+    "H22": {
+      "per_row": [
+        {
+          "cond": "control",
+          "rep": 1,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 242,
+          "completion_tokens": 1787
+        },
+        {
+          "cond": "manifest",
+          "rep": 1,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 318,
+          "completion_tokens": 508
+        },
+        {
+          "cond": "control",
+          "rep": 2,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 242,
+          "completion_tokens": 1839
+        },
+        {
+          "cond": "manifest",
+          "rep": 2,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 318,
+          "completion_tokens": 486
+        },
+        {
+          "cond": "control",
+          "rep": 3,
+          "correct": 1,
+          "values": [
+            "34",
+            "89",
+            "98.2"
+          ],
+          "prompt_tokens": 242,
+          "completion_tokens": 1730
+        },
+        {
+          "cond": "manifest",
+          "rep": 3,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 318,
+          "completion_tokens": 558
+        },
+        {
+          "cond": "control",
+          "rep": 4,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 242,
+          "completion_tokens": 1939
+        },
+        {
+          "cond": "manifest",
+          "rep": 4,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 318,
+          "completion_tokens": 405
+        },
+        {
+          "cond": "control",
+          "rep": 5,
+          "correct": 0,
+          "values": [
+            "89"
+          ],
+          "prompt_tokens": 242,
+          "completion_tokens": 2000
+        },
+        {
+          "cond": "manifest",
+          "rep": 5,
+          "correct": 3,
+          "values": [
+            "0.7",
+            "12",
+            "98.2"
+          ],
+          "prompt_tokens": 318,
+          "completion_tokens": 465
+        }
+      ],
+      "agg": {
+        "manifest": {
+          "n": 5,
+          "mean_correct": 3.0,
+          "distinct_value_sets": 1,
+          "jaccard_mean": 1.0,
+          "mean_prompt_tokens": 318.0,
+          "mean_completion_tokens": 484.4
+        },
+        "control": {
+          "n": 5,
+          "mean_correct": 2.0,
+          "distinct_value_sets": 3,
+          "jaccard_mean": 0.393,
+          "mean_prompt_tokens": 242.0,
+          "mean_completion_tokens": 1859.0
+        }
+      },
+      "verdict": "SOPORTADA"
+    },
+    "H23": {
+      "per_row": [
+        {
+          "cond": "control",
+          "rep": 1,
+          "retention": 0.778,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": false,
+            "MP5": true,
+            "MP6": true,
+            "MP7": true,
+            "MP8": true,
+            "MP9": false
+          },
+          "words": 144
+        },
+        {
+          "cond": "layers",
+          "rep": 1,
+          "retention": 1.0,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": true,
+            "MP7": true,
+            "MP8": true,
+            "MP9": true
+          },
+          "words": 173
+        },
+        {
+          "cond": "control",
+          "rep": 2,
+          "retention": 0.778,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": false,
+            "MP7": true,
+            "MP8": true,
+            "MP9": false
+          },
+          "words": 147
+        },
+        {
+          "cond": "layers",
+          "rep": 2,
+          "retention": 1.0,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": true,
+            "MP7": true,
+            "MP8": true,
+            "MP9": true
+          },
+          "words": 173
+        },
+        {
+          "cond": "control",
+          "rep": 3,
+          "retention": 0.889,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": true,
+            "MP7": true,
+            "MP8": true,
+            "MP9": false
+          },
+          "words": 141
+        },
+        {
+          "cond": "layers",
+          "rep": 3,
+          "retention": 0.111,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": false,
+            "MP3": false,
+            "MP4": false,
+            "MP5": false,
+            "MP6": false,
+            "MP7": false,
+            "MP8": false,
+            "MP9": false
+          },
+          "words": 12
+        },
+        {
+          "cond": "control",
+          "rep": 4,
+          "retention": 0.778,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": false,
+            "MP7": true,
+            "MP8": true,
+            "MP9": false
+          },
+          "words": 134
+        },
+        {
+          "cond": "layers",
+          "rep": 4,
+          "retention": 1.0,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": true,
+            "MP7": true,
+            "MP8": true,
+            "MP9": true
+          },
+          "words": 169
+        },
+        {
+          "cond": "control",
+          "rep": 5,
+          "retention": 0.667,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": false,
+            "MP5": true,
+            "MP6": false,
+            "MP7": true,
+            "MP8": true,
+            "MP9": false
+          },
+          "words": 160
+        },
+        {
+          "cond": "layers",
+          "rep": 5,
+          "retention": 1.0,
+          "mp_hits": {
+            "MP1": true,
+            "MP2": true,
+            "MP3": true,
+            "MP4": true,
+            "MP5": true,
+            "MP6": true,
+            "MP7": true,
+            "MP8": true,
+            "MP9": true
+          },
+          "words": 138
+        }
+      ],
+      "agg": {
+        "layers": {
+          "n": 5,
+          "mean_retention": 0.822,
+          "mean_words": 133.0,
+          "mp_mean": {
+            "MP1": 1.0,
+            "MP2": 0.8,
+            "MP3": 0.8,
+            "MP4": 0.8,
+            "MP5": 0.8,
+            "MP6": 0.8,
+            "MP7": 0.8,
+            "MP8": 0.8,
+            "MP9": 0.8
+          }
+        },
+        "control": {
+          "n": 5,
+          "mean_retention": 0.778,
+          "mean_words": 145.2,
+          "mp_mean": {
+            "MP1": 1.0,
+            "MP2": 1.0,
+            "MP3": 1.0,
+            "MP4": 0.6,
+            "MP5": 1.0,
+            "MP6": 0.4,
+            "MP7": 1.0,
+            "MP8": 1.0,
+            "MP9": 0.0
+          }
+        }
+      },
+      "verdict": "SOPORTADA"
+    }
+  }
+}

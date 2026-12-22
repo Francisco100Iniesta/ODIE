@@ -1,0 +1,58 @@
+{
+ "frozen_at": "2026-12-21T20:50:26.225359+00:00",
+ "phase": "4.4.7",
+ "stage": 2,
+ "B_star": 3000,
+ "regla": "design 4.4.7 §7: Stage 2 congelado ANTES de su primera llamada (builder pre-congelado, B* resuelto por la regla pre-registrada §5.1 tras Stage 1 SOPORTADA).",
+ "stage1_evidence": [
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-7/raw.jsonl",
+   "sha256": "06f71600ff6386219696ec231a3b352021e4ad3c28fb096c4551bc024820ea10",
+   "size_bytes": 235784
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-7/results.json",
+   "sha256": "acfa3c64475eb471bf954bc9f0f05e90e137d10c6dbc90c9e173a439ff0be027",
+   "size_bytes": 7124
+  },
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-7/stage1_adjudication.json",
+   "sha256": "7118038e8d4ee97fb0c46584f187d572f8c7b87bf8796af0e96f3bc55e8cac45",
+   "size_bytes": 9512
+  }
+ ],
+ "crosscheck_freeze_445": {
+  "freeze": "freeze_445",
+  "checked": 9,
+  "ok": 8,
+  "mismatches": [
+   {
+    "entry": "controller",
+    "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/controller.py",
+    "expected": "e87f3799187fbdfc1cfac14b2ffc3876b74de9fcc7dd22f6181abb058b4263a4",
+    "actual": "748edb016b368fe32428e3808f64bf05f37579356b5e768911eb56edc84f38e5",
+    "adjudicated": true,
+    "exception": "ADDENDUM-446-001"
+   }
+  ],
+  "missing": [
+   "sandbox_gate_config",
+   "sandbox_agent_v21"
+  ]
+ },
+ "crosscheck_freeze_446": {
+  "freeze": "freeze_446",
+  "checked": 61,
+  "ok": 61,
+  "mismatches": [],
+  "missing": []
+ },
+ "frozen": [
+  {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-7/stage2.json",
+   "sha256": "59d2c8a0481fad452a8b28aa2543564c4026cbe6e4c39df60d053a005bc1b557",
+   "size_bytes": 103949,
+   "tag": "447_stage2"
+  }
+ ]
+}

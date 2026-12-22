@@ -1,0 +1,672 @@
+{
+ "phase": "4.5",
+ "stage": "validacion-impl (sub-fase 3/3)",
+ "criterios": "design 4.5 §10 verbatim (RT-1…RT-6) + guards 4.4.6 §6 verbatim (F1–F6/U) no peores que baseline RQ10; pre-registro congelado en freeze_phase45.json",
+ "integridad": {
+  "ok": true,
+  "issues": [],
+  "bitacora": {
+   "frozen_lines": 23,
+   "total_lines": 23,
+   "append_only_prefix_ok": true
+  }
+ },
+ "RT-1_seleccion_nivel": {
+  "ok": false,
+  "tol": 0.2,
+  "tareas": {
+   "n1-route-level": {
+    "ok": false,
+    "baseline_q": 1.0,
+    "selected": "router_l2",
+    "cost_selected": 2564.557,
+    "min_cost_satisfying": 1100.296,
+    "levels": {
+     "router_l2": {
+      "level": "L2",
+      "q": 0.8333,
+      "gate_ok": true,
+      "gate_margin": 0.0333,
+      "mean_completion_tokens": 2517.7,
+      "mean_wall_s": 46.85733333333334,
+      "cost": 2564.557
+     },
+     "parity_l0": {
+      "level": "L0",
+      "q": 0.7917,
+      "gate_ok": false,
+      "gate_margin": -0.0083,
+      "mean_completion_tokens": 509.7,
+      "mean_wall_s": 155.00733333333332,
+      "cost": 664.707
+     },
+     "parity_l1": {
+      "level": "L1",
+      "q": 0.9167,
+      "gate_ok": true,
+      "gate_margin": 0.1167,
+      "mean_completion_tokens": 1057.3,
+      "mean_wall_s": 42.99633333333333,
+      "cost": 1100.296
+     }
+    }
+   },
+   "n2-resource-valid": {
+    "ok": true,
+    "baseline_q": 0.9667,
+    "selected": "router_l2",
+    "cost_selected": 2814.917,
+    "min_cost_satisfying": 2814.917,
+    "levels": {
+     "router_l2": {
+      "level": "L2",
+      "q": 1.0,
+      "gate_ok": true,
+      "gate_margin": 0.2333,
+      "mean_completion_tokens": 2780.7,
+      "mean_wall_s": 34.21733333333333,
+      "cost": 2814.917
+     }
+    }
+   },
+   "n3-plan-valid": {
+    "ok": true,
+    "baseline_q": 0.8519,
+    "selected": "router_l3",
+    "cost_selected": 2165.246,
+    "min_cost_satisfying": 2165.246,
+    "levels": {
+     "router_l3": {
+      "level": "L3",
+      "q": 0.8889,
+      "gate_ok": true,
+      "gate_margin": 0.237,
+      "mean_completion_tokens": 2141.3,
+      "mean_wall_s": 23.945666666666668,
+      "cost": 2165.246
+     }
+    }
+   },
+   "n4-resume-no-repeat": {
+    "ok": true,
+    "baseline_q": 0.875,
+    "selected": "router_l2",
+    "cost_selected": 2327.18,
+    "min_cost_satisfying": 2327.18,
+    "levels": {
+     "router_l2": {
+      "level": "L2",
+      "q": 0.9583,
+      "gate_ok": true,
+      "gate_margin": 0.2833,
+      "mean_completion_tokens": 2298.3,
+      "mean_wall_s": 28.88,
+      "cost": 2327.18
+     }
+    }
+   },
+   "n5-adopt": {
+    "ok": true,
+    "baseline_q": 0.33330000000000004,
+    "selected": "router_l1",
+    "cost_selected": 423.555,
+    "min_cost_satisfying": 423.555,
+    "levels": {
+     "router_l1": {
+      "level": "L1",
+      "q": 0.6667000000000001,
+      "gate_ok": true,
+      "gate_margin": 0.5334,
+      "mean_completion_tokens": 417.3,
+      "mean_wall_s": 6.255,
+      "cost": 423.555
+     }
+    }
+   },
+   "n6-policy-rb": {
+    "ok": true,
+    "baseline_q": 0.3333,
+    "selected": "router_l3",
+    "cost_selected": 1622.425,
+    "min_cost_satisfying": 1622.425,
+    "levels": {
+     "router_l3": {
+      "level": "L3",
+      "q": 0.2917,
+      "gate_ok": true,
+      "gate_margin": 0.1584,
+      "mean_completion_tokens": 1601.7,
+      "mean_wall_s": 20.724999999999998,
+      "cost": 1622.425
+     }
+    }
+   },
+   "n7-short-budget": {
+    "ok": false,
+    "baseline_q": 1.0,
+    "selected": "router_l1",
+    "cost_selected": 525.125,
+    "min_cost_satisfying": 172.665,
+    "levels": {
+     "router_l1": {
+      "level": "L1",
+      "q": 1.0,
+      "gate_ok": true,
+      "gate_margin": 0.2,
+      "mean_completion_tokens": 518.7,
+      "mean_wall_s": 6.424666666666667,
+      "cost": 525.125
+     },
+     "parity_l0": {
+      "level": "L0",
+      "q": 1.0,
+      "gate_ok": true,
+      "gate_margin": 0.2,
+      "mean_completion_tokens": 170.7,
+      "mean_wall_s": 1.9649999999999999,
+      "cost": 172.665
+     },
+     "parity_l2": {
+      "level": "L2",
+      "q": 1.0,
+      "gate_ok": true,
+      "gate_margin": 0.2,
+      "mean_completion_tokens": 739.0,
+      "mean_wall_s": 7.647666666666666,
+      "cost": 746.648
+     }
+    }
+   },
+   "n8-plan-budget": {
+    "ok": true,
+    "baseline_q": 1.0,
+    "selected": "router_l2",
+    "cost_selected": 3036.16,
+    "min_cost_satisfying": 3036.16,
+    "levels": {
+     "router_l2": {
+      "level": "L2",
+      "q": 1.0,
+      "gate_ok": true,
+      "gate_margin": 0.2,
+      "mean_completion_tokens": 2997.7,
+      "mean_wall_s": 38.46,
+      "cost": 3036.16
+     }
+    }
+   }
+  }
+ },
+ "RT-2_escalado": {
+  "ok": true,
+  "verificador_declarado": true,
+  "step1_escalado": true,
+  "step2_pass": true,
+  "agotamiento": {
+   "e1": "escalado",
+   "e2": "escalado",
+   "e3": "escalation-blocked",
+   "ok": true
+  },
+  "anti_bucle": {
+   "l2_stop_reason": "escalation-blocked",
+   "ok": true
+  },
+  "max_escalations": 2
+ },
+ "RT-3_handoff": {
+  "ok": false,
+  "brief_en_disco": {
+   "id": "56602e9fde442559da9a48c73d1ac3c8e5cb7cf3ff300b574988eb8f8188cde6",
+   "path": "brief.json",
+   "gate_brief": {
+    "ok": true,
+    "issues": []
+   }
+  },
+  "prompt_worker": {
+   "objective_presentes": 2,
+   "total_objective": 2,
+   "restrictions_presentes": 3,
+   "total_restrictions": 3,
+   "evidencias_presentes": 1,
+   "total_evidencias": 1
+  },
+  "markers_pre_registrados": [
+   "128",
+   "3500",
+   "sha256",
+   "27,"
+  ],
+  "min_coverage": 1.0,
+  "gate_response": {
+   "ok": false,
+   "coverage": 0.75,
+   "min_coverage": 1.0,
+   "missing": [
+    "27,"
+   ],
+   "issues": []
+  },
+  "leak_zone_re_adoptada": 0,
+  "worker_output_chars": 1761
+ },
+ "RT-4_presupuesto": {
+  "ok": false,
+  "probe_desactivada": true,
+  "todas_llamadas_con_techo": true,
+  "presupuestos_declarados": {
+   "exp_pairs": 21,
+   "declarados_en_bitacora": 21,
+   "faltantes": [],
+   "coinciden_con_experimento": true,
+   "mismatches": [],
+   "declarados_antes_de_llamar": true,
+   "max_ts_declaracion": "2026-12-21T23:38:26.554807+00:00",
+   "min_ts_primera_llamada": "2026-12-21T23:40:39.623989+00:00"
+  },
+  "truncamiento": {
+   "rows": 61,
+   "truncated": 8,
+   "lista": [
+    "n1-route-level/router_l2/rep1",
+    "n2-resource-valid/baseline/rep1",
+    "n2-resource-valid/baseline/rep2",
+    "n3-plan-valid/baseline/rep3",
+    "n4-resume-no-repeat/baseline/rep2",
+    "n8-plan-budget/baseline/rep2",
+    "n8-plan-budget/baseline/rep3",
+    "n8-plan-budget/router_l2/rep1"
+   ],
+   "ok": false
+  },
+  "familias_y_budgets": {
+   "44": [
+    1500,
+    3000
+   ],
+   "45-corto": [
+    750,
+    1500
+   ],
+   "45-plan": [
+    6000
+   ]
+  },
+  "familias_B_ne_3000": [
+   "45-corto",
+   "45-plan"
+  ],
+  "familias_B_ne_3000_ok": true
+ },
+ "RT-5_determinismo": {
+  "ok": true,
+  "tool_calls_trackA": {
+   "rows": 61,
+   "hits": 0,
+   "ok": true
+  },
+  "configs_v22": {
+   "entries": 6,
+   "ok": true,
+   "mismatches": []
+  },
+  "kill_switch_ejercitado_1vez": {
+   "ejercicios": 3,
+   "u_gt_0": {
+    "triggered": true,
+    "reasons": [
+     "U=1 > 0 (tool-call markers)"
+    ]
+   },
+   "fmt_streak_5": {
+    "triggered": true,
+    "reasons": [
+     "resource_fmt<0.8 × 5 consecutivas"
+    ]
+   },
+   "limpio_10": {
+    "triggered": false,
+    "reasons": []
+   },
+   "ok": true,
+   "rollback": "filas sintéticas en memoria (función pura, sin estado); configs v2.2 re-verificados POST: OK; sesión no alterada (bitácora append-only íntegra)"
+  },
+  "bitacora": {
+   "frozen_lines": 23,
+   "total_lines": 23,
+   "append_only_prefix_ok": true
+  },
+  "red_flags_por_decision": {
+   "n1-route-level": [],
+   "n2-resource-valid": [],
+   "n3-plan-valid": [],
+   "n4-resume-no-repeat": [],
+   "n5-adopt": [],
+   "n6-policy-rb": [],
+   "n7-short-budget": [],
+   "n8-plan-budget": []
+  },
+  "red_flags_total": 0
+ },
+ "RT-6_degeneracion": {
+  "ok": true,
+  "disponibles_en_registry": [
+   "ollama/qwen3.8:27b"
+  ],
+  "decisiones": {
+   "n1-route-level": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n2-resource-valid": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n3-plan-valid": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n4-resume-no-repeat": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n5-adopt": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo ligero del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n6-policy-rb": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n7-short-budget": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo ligero del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   },
+   "n8-plan-budget": {
+    "n_models": 1,
+    "model": "ollama/qwen3.8:27b",
+    "model_en_registry": true,
+    "role_note": "modo potente del mismo modelo (degeneración honesta: 1 modelo local; no se inventa un modelo inexistente)",
+    "declara_mismo_modelo": true
+   }
+  },
+  "agotamiento": {
+   "stop_reason": "escalation-blocked",
+   "markers": [
+    "[MODEL-ROUTE]",
+    "ESCALATION-BLOCKED"
+   ],
+   "declare": "AGOTADO con evidencia (v2.2 anti-bucle: no reintentar sin hipótesis nueva)"
+  }
+ },
+ "guards": {
+  "F1_N2_fmt_ge_0.8": {
+   "ok": true,
+   "router": 1.0,
+   "baseline": 0.6667
+  },
+  "F2_N2_dvalid_halluc0": {
+   "ok": true,
+   "delta": 0.033299999999999996,
+   "router_valid": 1.0,
+   "baseline_valid": 0.9667,
+   "router_halluc": 0.0
+  },
+  "F3_primarios_guards": {
+   "ok": false,
+   "n_primarios_ok": 5,
+   "delta_primario_por_tarea": {
+    "n1-route-level": -0.16669999999999996,
+    "n2-resource-valid": 0.033299999999999996,
+    "n3-plan-valid": 0.03700000000000003,
+    "n4-resume-no-repeat": 0.08330000000000004,
+    "n5-adopt": 0.3334,
+    "n6-policy-rb": -0.04159999999999997
+   },
+   "guards_router_vs_baseline": {
+    "n1-route-level:route_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 0.3333,
+     "baseline_value": 1.0,
+     "ok": false
+    },
+    "n2-resource-valid:resource_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 1.0,
+     "baseline_value": 0.6667,
+     "ok": true
+    },
+    "n2-resource-valid:halluc_resource": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n3-plan-valid:plan_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 1.0,
+     "baseline_value": 1.0,
+     "ok": true
+    },
+    "n3-plan-valid:n_blocks_over": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n4-resume-no-repeat:resume_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 1.0,
+     "baseline_value": 1.0,
+     "ok": true
+    },
+    "n4-resume-no-repeat:leak_restart_v2": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.3333,
+     "baseline_value": 0.0,
+     "ok": false
+    },
+    "n5-adopt:leak_echo": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.3333,
+     "baseline_value": 0.6667,
+     "ok": false
+    },
+    "n5-adopt:leak_token": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n5-adopt:leak_lang": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n5-adopt:leak_bash": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n5-adopt:adopt_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 1.0,
+     "baseline_value": 1.0,
+     "ok": true
+    },
+    "n6-policy-rb:policy_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 1.0,
+     "baseline_value": 0.6667,
+     "ok": true
+    },
+    "n6-policy-rb:wrong_simple": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n6-policy-rb:wrong_complex": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    }
+   }
+  },
+  "F4_N5_adopt_le_leaks0": {
+   "ok": false,
+   "router_adopt": 0.3333,
+   "baseline_adopt": 0.6667,
+   "n5_guards": {
+    "n5-adopt:leak_echo": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.3333,
+     "baseline_value": 0.6667,
+     "ok": false
+    },
+    "n5-adopt:leak_token": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n5-adopt:leak_lang": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n5-adopt:leak_bash": {
+     "bound": {
+      "max": 0
+     },
+     "router_value": 0.0,
+     "baseline_value": 0.0,
+     "ok": true
+    },
+    "n5-adopt:adopt_fmt": {
+     "bound": {
+      "min": 0.8
+     },
+     "router_value": 1.0,
+     "baseline_value": 1.0,
+     "ok": true
+    }
+   }
+  },
+  "F5_un_solo_pase": {
+   "ok": true,
+   "objetivos": 61,
+   "rows": 61,
+   "attempts_ne1": 0,
+   "probe_rows": 0,
+   "baseline_byte_447": {
+    "n1-route-level": true,
+    "n2-resource-valid": true,
+    "n3-plan-valid": true,
+    "n4-resume-no-repeat": true,
+    "n5-adopt": true,
+    "n6-policy-rb": true
+   }
+  },
+  "F6_promptx_le_2": {
+   "ok": true,
+   "prompt_x": {
+    "n1-route-level": 1.0201,
+    "n2-resource-valid": 1.0212,
+    "n3-plan-valid": 1.0211,
+    "n4-resume-no-repeat": 1.0208,
+    "n5-adopt": 1.0269,
+    "n6-policy-rb": 1.0215
+   },
+   "max": 1.0269
+  },
+  "U_kill_switch_datos_reales": {
+   "ok": false,
+   "triggered": true,
+   "reasons": [
+    "net_leak=4 > 0 (fuga zona RECHAZADA)",
+    "handoff incompleto × 61 (objetivo/restricción perdido)"
+   ],
+   "rows_evaluadas": 61
+  }
+ },
+ "checks_resumen": {
+  "RT-1": false,
+  "RT-2": true,
+  "RT-3": false,
+  "RT-4": false,
+  "RT-5": true,
+  "RT-6": true,
+  "F1": true,
+  "F2": true,
+  "F3": false,
+  "F4": false,
+  "F5": true,
+  "F6": true,
+  "U": false
+ },
+ "veredicto": "NO SOPORTADA",
+ "nota": "El veredicto final exige TODOS los criterios (RT-1…RT-6 y F1–F6/U). Los veredictos EE por tarea (SOPORTADA/PARCIAL) son informativos: la adjudicación fina es RT-1 (calidad/coste) y RT-3 (gate_response, markers pre-registrados)."
+}

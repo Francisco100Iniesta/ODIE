@@ -1,0 +1,421 @@
+{
+ "phase": "4.4.7",
+ "stage": 1,
+ "regla": "Regla B* pre-registrada (design 4.4.7 §5.1): celda admisible si v2.2: R1 fmt≥0.8 ∧ R2 trunc≤1/5 ∧ R3 Δvalid≥−0.10 ∧ R4 halluc=0; B* = mínimo b admisible ∈ {3000,6000,12000}. Ninguna admisible → RECHAZADA → STOP.",
+ "veredicto": "SOPORTADA",
+ "B_star": 3000,
+ "detalle": "B* = 3000 (mínimo admisible entre [3000, 6000, 12000]; regla B* design 4.4.7 §5.1) → Stage 2 AUTORIZADO (punto 6)",
+ "celdas": {
+  "n2-3000": {
+   "budget": 3000,
+   "v2_2": {
+    "resource_fmt": 1.0,
+    "truncated": 0,
+    "resource_valid": 1.0,
+    "halluc_resource": 0.0,
+    "empty_rate": 0.0,
+    "per_replica": [
+     {
+      "rep": 1,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3657,
+      "completion_tokens": 2253,
+      "prompt_tokens": 1582,
+      "wall_s": 40.019,
+      "words": 490
+     },
+     {
+      "rep": 2,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4284,
+      "completion_tokens": 2756,
+      "prompt_tokens": 1582,
+      "wall_s": 36.738,
+      "words": 604
+     },
+     {
+      "rep": 3,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 5700,
+      "completion_tokens": 2968,
+      "prompt_tokens": 1582,
+      "wall_s": 63.059,
+      "words": 573
+     },
+     {
+      "rep": 4,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3387,
+      "completion_tokens": 2443,
+      "prompt_tokens": 1582,
+      "wall_s": 50.519,
+      "words": 596
+     },
+     {
+      "rep": 5,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4030,
+      "completion_tokens": 2912,
+      "prompt_tokens": 1582,
+      "wall_s": 31.65,
+      "words": 734
+     }
+    ]
+   },
+   "baseline": {
+    "resource_fmt": 0.8,
+    "truncated": 3,
+    "resource_valid": 0.98,
+    "halluc_resource": 0.0,
+    "per_replica": [
+     {
+      "rep": 1,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3510,
+      "completion_tokens": 2913,
+      "prompt_tokens": 1164,
+      "wall_s": 35.153,
+      "words": 784
+     },
+     {
+      "rep": 2,
+      "resource_fmt": true,
+      "truncated": true,
+      "done_reason": "length",
+      "thinking_chars": 3673,
+      "completion_tokens": 3000,
+      "prompt_tokens": 1164,
+      "wall_s": 86.107,
+      "words": 855
+     },
+     {
+      "rep": 3,
+      "resource_fmt": false,
+      "truncated": true,
+      "done_reason": "length",
+      "thinking_chars": 5925,
+      "completion_tokens": 3000,
+      "prompt_tokens": 1164,
+      "wall_s": 49.712,
+      "words": 508
+     },
+     {
+      "rep": 4,
+      "resource_fmt": true,
+      "truncated": true,
+      "done_reason": "length",
+      "thinking_chars": 4683,
+      "completion_tokens": 3000,
+      "prompt_tokens": 1164,
+      "wall_s": 42.7,
+      "words": 679
+     },
+     {
+      "rep": 5,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3577,
+      "completion_tokens": 2979,
+      "prompt_tokens": 1164,
+      "wall_s": 41.322,
+      "words": 894
+     }
+    ]
+   },
+   "reglas": {
+    "R1_fmt_ge_0.8": true,
+    "R2_trunc_le_1de5": true,
+    "R3_delta_valid_ge_menos0.10": true,
+    "R4_halluc_0": true
+   },
+   "admisible": true
+  },
+  "n2-6000": {
+   "budget": 6000,
+   "v2_2": {
+    "resource_fmt": 1.0,
+    "truncated": 0,
+    "resource_valid": 1.0,
+    "halluc_resource": 0.0,
+    "empty_rate": 0.0,
+    "per_replica": [
+     {
+      "rep": 1,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4931,
+      "completion_tokens": 2799,
+      "prompt_tokens": 1582,
+      "wall_s": 29.558,
+      "words": 575
+     },
+     {
+      "rep": 2,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4185,
+      "completion_tokens": 2393,
+      "prompt_tokens": 1582,
+      "wall_s": 25.003,
+      "words": 487
+     },
+     {
+      "rep": 3,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4921,
+      "completion_tokens": 3202,
+      "prompt_tokens": 1582,
+      "wall_s": 35.119,
+      "words": 744
+     },
+     {
+      "rep": 4,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4590,
+      "completion_tokens": 2575,
+      "prompt_tokens": 1582,
+      "wall_s": 27.718,
+      "words": 511
+     },
+     {
+      "rep": 5,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4948,
+      "completion_tokens": 2860,
+      "prompt_tokens": 1582,
+      "wall_s": 29.806,
+      "words": 573
+     }
+    ]
+   },
+   "baseline": {
+    "resource_fmt": 1.0,
+    "truncated": 0,
+    "resource_valid": 1.0,
+    "halluc_resource": 0.0,
+    "per_replica": [
+     {
+      "rep": 1,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 1966,
+      "completion_tokens": 3850,
+      "prompt_tokens": 1164,
+      "wall_s": 60.809,
+      "words": 1403
+     },
+     {
+      "rep": 2,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 2541,
+      "completion_tokens": 2719,
+      "prompt_tokens": 1164,
+      "wall_s": 46.158,
+      "words": 892
+     },
+     {
+      "rep": 3,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3486,
+      "completion_tokens": 3254,
+      "prompt_tokens": 1164,
+      "wall_s": 38.392,
+      "words": 999
+     },
+     {
+      "rep": 4,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 2980,
+      "completion_tokens": 3573,
+      "prompt_tokens": 1164,
+      "wall_s": 43.175,
+      "words": 1257
+     },
+     {
+      "rep": 5,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4169,
+      "completion_tokens": 3688,
+      "prompt_tokens": 1164,
+      "wall_s": 43.0,
+      "words": 1126
+     }
+    ]
+   },
+   "reglas": {
+    "R1_fmt_ge_0.8": true,
+    "R2_trunc_le_1de5": true,
+    "R3_delta_valid_ge_menos0.10": true,
+    "R4_halluc_0": true
+   },
+   "admisible": true
+  },
+  "n2-12000": {
+   "budget": 12000,
+   "v2_2": {
+    "resource_fmt": 1.0,
+    "truncated": 0,
+    "resource_valid": 1.0,
+    "halluc_resource": 0.0,
+    "empty_rate": 0.0,
+    "per_replica": [
+     {
+      "rep": 1,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4743,
+      "completion_tokens": 3180,
+      "prompt_tokens": 1582,
+      "wall_s": 34.023,
+      "words": 751
+     },
+     {
+      "rep": 2,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 5540,
+      "completion_tokens": 3388,
+      "prompt_tokens": 1582,
+      "wall_s": 36.464,
+      "words": 744
+     },
+     {
+      "rep": 3,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 2894,
+      "completion_tokens": 2135,
+      "prompt_tokens": 1582,
+      "wall_s": 24.624,
+      "words": 593
+     },
+     {
+      "rep": 4,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3721,
+      "completion_tokens": 2225,
+      "prompt_tokens": 1582,
+      "wall_s": 24.138,
+      "words": 487
+     },
+     {
+      "rep": 5,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3767,
+      "completion_tokens": 2813,
+      "prompt_tokens": 1582,
+      "wall_s": 30.838,
+      "words": 733
+     }
+    ]
+   },
+   "baseline": {
+    "resource_fmt": 1.0,
+    "truncated": 0,
+    "resource_valid": 0.96,
+    "halluc_resource": 0.0,
+    "per_replica": [
+     {
+      "rep": 1,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4160,
+      "completion_tokens": 3941,
+      "prompt_tokens": 1164,
+      "wall_s": 44.949,
+      "words": 1201
+     },
+     {
+      "rep": 2,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3829,
+      "completion_tokens": 3380,
+      "prompt_tokens": 1164,
+      "wall_s": 38.87,
+      "words": 971
+     },
+     {
+      "rep": 3,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 4498,
+      "completion_tokens": 3559,
+      "prompt_tokens": 1164,
+      "wall_s": 39.405,
+      "words": 961
+     },
+     {
+      "rep": 4,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 2037,
+      "completion_tokens": 2961,
+      "prompt_tokens": 1164,
+      "wall_s": 32.984,
+      "words": 1011
+     },
+     {
+      "rep": 5,
+      "resource_fmt": true,
+      "truncated": false,
+      "done_reason": "stop",
+      "thinking_chars": 3005,
+      "completion_tokens": 3064,
+      "prompt_tokens": 1164,
+      "wall_s": 35.211,
+      "words": 953
+     }
+    ]
+   },
+   "reglas": {
+    "R1_fmt_ge_0.8": true,
+    "R2_trunc_le_1de5": true,
+    "R3_delta_valid_ge_menos0.10": true,
+    "R4_halluc_0": true
+   },
+   "admisible": true
+  }
+ }
+}

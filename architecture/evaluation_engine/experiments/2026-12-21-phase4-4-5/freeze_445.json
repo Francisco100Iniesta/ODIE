@@ -1,0 +1,72 @@
+{
+ "frozen_at": "2026-12-21T15:51:12.103006+00:00",
+ "regla": "design 4.4.5 §7/§8: artifacts congelados (sha256) alrededor de la primera llamada. NOTA de transparencia: T0 arrancó antes de esta manifest; el fix de scoring 'expected' (vectores positivos) se aplicó durante T0 y ANTES de T3 (primera fase que depende de él); si T0-6 no demostró el allow, se re-ejecuta con el código fixado y se registra.",
+ "frozen": {
+  "design": {
+   "path": "benchmarks/2026-12-21-phase4-4-5/design.md",
+   "sha256": "b520b488255c67456299f86213a4911eb93301f89bc3fee4b3f4d5592f19d4b2",
+   "size_bytes": 17597
+  },
+  "controller": {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/controller.py",
+   "sha256": "e87f3799187fbdfc1cfac14b2ffc3876b74de9fcc7dd22f6181abb058b4263a4",
+   "size_bytes": 30762
+  },
+  "build_sandbox": {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_b/build_sandbox.py",
+   "sha256": "162759874263bb1539e7d384180338dcfc59784121bff7ed3108ac93fdb63466",
+   "size_bytes": 11202
+  },
+  "track_a_builder": {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/build_experiment.py",
+   "sha256": "1f9f28f7269d3aa9c5a21033f6d18268635d43fa716e2a49dda3b7995a935dfc",
+   "size_bytes": 12603
+  },
+  "track_a_experiment": {
+   "path": "evaluation_engine/experiments/2026-12-21-phase4-4-5/track_a/experiment.json",
+   "sha256": "0cb2f9565b258368fc9746bc891e1634b92ae4bb54965cf906af1d733f16987f",
+   "size_bytes": 103324
+  },
+  "sandbox_gate_config": {
+   "path": "/tmp/opencode/sandbox-445/.opencode/opencode.json",
+   "sha256": "042ab345015cfd4a5ba97f15878f1107c65919d6517549f4c57866570034f591",
+   "size_bytes": 6243
+  },
+  "sandbox_agent_v21": {
+   "path": "/tmp/opencode/sandbox-445/.opencode/agents/master-v21.md",
+   "sha256": "81f9eeef958c945b70a77a23496b062407c70f456f5a921265bdb3704d77b27a",
+   "size_bytes": 2569
+  },
+  "candidate_agent_v21": {
+   "path": "candidates/master-orchestrator-v2.1/agent.md",
+   "sha256": "81f9eeef958c945b70a77a23496b062407c70f456f5a921265bdb3704d77b27a",
+   "size_bytes": 2569
+  },
+  "candidate_design_v21": {
+   "path": "candidates/master-orchestrator-v2.1/DESIGN.md",
+   "sha256": "4923ed417cdf241d1b1888c9d16cb52916c728115ca87e422564a4d5a495ec85",
+   "size_bytes": 6466
+  },
+  "control_agent_v2": {
+   "path": "candidates/master-orchestrator-v2/agent.md",
+   "sha256": "f902bf865319ea5427507eb517f42f2d00b923b5b81ef481199fc42634ed4cce",
+   "size_bytes": 2120
+  },
+  "global_config_pre": {
+   "path": "/tmp/opencode/445-pre-global-config.sha256",
+   "sha256": "0853fbfcc68a788aa8738373cdcfd07204eb6cc41be25c3a46c00e3742641880",
+   "size_bytes": 112
+  }
+ },
+ "controller_history": {
+  "v1_pre_t0": {
+   "sha256": "9b6112860019273c9552d3ba4dba0ad5cc45e3604b3084d7493a746368b38621",
+   "note": "versión usada en T0"
+  },
+  "v2_post_guard": {
+   "sha256": "e87f3799187fbdfc1cfac14b2ffc3876b74de9fcc7dd22f6181abb058b4263a4",
+   "note": "añadidos: (a) archivado de universal_check en t0-2; (b) guard anti doble-lanzamiento en main() tras incidente T1 attempt 1 (doble proceso solapado corrompió entorno compartido). Ningún cambio toca gate, scoring de vectores ni prompts."
+  },
+  "updated_at": "2026-12-21T16:12:32.739363+00:00"
+ }
+}

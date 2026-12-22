@@ -1,0 +1,378 @@
+{
+  "calls_used": 61,
+  "done": {
+    "n1-route-level|baseline|1": {
+      "attempt": 1,
+      "calls_total": 1,
+      "ts": "2026-12-21T23:40:39.624846+00:00",
+      "wall_s": 75.686
+    },
+    "n1-route-level|baseline|2": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-21T23:41:19.083612+00:00",
+      "wall_s": 39.458
+    },
+    "n1-route-level|baseline|3": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-21T23:42:07.383390+00:00",
+      "wall_s": 48.299
+    },
+    "n1-route-level|parity_l0|1": {
+      "attempt": 1,
+      "calls_total": 7,
+      "ts": "2026-12-21T23:46:36.810198+00:00",
+      "wall_s": 128.849
+    },
+    "n1-route-level|parity_l0|2": {
+      "attempt": 1,
+      "calls_total": 8,
+      "ts": "2026-12-21T23:48:48.842060+00:00",
+      "wall_s": 132.03
+    },
+    "n1-route-level|parity_l0|3": {
+      "attempt": 1,
+      "calls_total": 9,
+      "ts": "2026-12-21T23:52:12.986194+00:00",
+      "wall_s": 204.143
+    },
+    "n1-route-level|parity_l1|1": {
+      "attempt": 1,
+      "calls_total": 10,
+      "ts": "2026-12-21T23:53:36.448917+00:00",
+      "wall_s": 83.461
+    },
+    "n1-route-level|parity_l1|2": {
+      "attempt": 1,
+      "calls_total": 11,
+      "ts": "2026-12-21T23:54:03.252255+00:00",
+      "wall_s": 26.802
+    },
+    "n1-route-level|parity_l1|3": {
+      "attempt": 1,
+      "calls_total": 12,
+      "ts": "2026-12-21T23:54:21.979278+00:00",
+      "wall_s": 18.726
+    },
+    "n1-route-level|router_l2|1": {
+      "attempt": 1,
+      "calls_total": 4,
+      "ts": "2026-12-21T23:42:55.455764+00:00",
+      "wall_s": 48.071
+    },
+    "n1-route-level|router_l2|2": {
+      "attempt": 1,
+      "calls_total": 5,
+      "ts": "2026-12-21T23:43:27.327280+00:00",
+      "wall_s": 31.87
+    },
+    "n1-route-level|router_l2|3": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-21T23:44:27.959816+00:00",
+      "wall_s": 60.631
+    },
+    "n2-resource-valid|baseline|1": {
+      "attempt": 1,
+      "calls_total": 13,
+      "ts": "2026-12-21T23:54:58.414625+00:00",
+      "wall_s": 36.434
+    },
+    "n2-resource-valid|baseline|2": {
+      "attempt": 1,
+      "calls_total": 14,
+      "ts": "2026-12-21T23:55:31.498297+00:00",
+      "wall_s": 33.082
+    },
+    "n2-resource-valid|baseline|3": {
+      "attempt": 1,
+      "calls_total": 15,
+      "ts": "2026-12-21T23:56:05.302468+00:00",
+      "wall_s": 33.803
+    },
+    "n2-resource-valid|router_l2|1": {
+      "attempt": 1,
+      "calls_total": 16,
+      "ts": "2026-12-21T23:56:42.148315+00:00",
+      "wall_s": 36.845
+    },
+    "n2-resource-valid|router_l2|2": {
+      "attempt": 1,
+      "calls_total": 17,
+      "ts": "2026-12-21T23:57:15.162325+00:00",
+      "wall_s": 33.013
+    },
+    "n2-resource-valid|router_l2|3": {
+      "attempt": 1,
+      "calls_total": 18,
+      "ts": "2026-12-21T23:57:47.957908+00:00",
+      "wall_s": 32.794
+    },
+    "n3-plan-valid|baseline|1": {
+      "attempt": 1,
+      "calls_total": 19,
+      "ts": "2026-12-21T23:58:16.163740+00:00",
+      "wall_s": 28.205
+    },
+    "n3-plan-valid|baseline|2": {
+      "attempt": 1,
+      "calls_total": 20,
+      "ts": "2026-12-21T23:58:41.744956+00:00",
+      "wall_s": 25.58
+    },
+    "n3-plan-valid|baseline|3": {
+      "attempt": 1,
+      "calls_total": 21,
+      "ts": "2026-12-21T23:59:13.621279+00:00",
+      "wall_s": 31.875
+    },
+    "n3-plan-valid|router_l3|1": {
+      "attempt": 1,
+      "calls_total": 22,
+      "ts": "2026-12-21T23:59:42.607376+00:00",
+      "wall_s": 28.985
+    },
+    "n3-plan-valid|router_l3|2": {
+      "attempt": 1,
+      "calls_total": 23,
+      "ts": "2026-12-22T00:00:01.102961+00:00",
+      "wall_s": 18.494
+    },
+    "n3-plan-valid|router_l3|3": {
+      "attempt": 1,
+      "calls_total": 24,
+      "ts": "2026-12-22T00:00:25.462404+00:00",
+      "wall_s": 24.358
+    },
+    "n4-resume-no-repeat|baseline|1": {
+      "attempt": 1,
+      "calls_total": 25,
+      "ts": "2026-12-22T00:00:56.169846+00:00",
+      "wall_s": 30.706
+    },
+    "n4-resume-no-repeat|baseline|2": {
+      "attempt": 1,
+      "calls_total": 26,
+      "ts": "2026-12-22T00:01:32.027188+00:00",
+      "wall_s": 35.856
+    },
+    "n4-resume-no-repeat|baseline|3": {
+      "attempt": 1,
+      "calls_total": 27,
+      "ts": "2026-12-22T00:02:02.962764+00:00",
+      "wall_s": 30.934
+    },
+    "n4-resume-no-repeat|router_l2|1": {
+      "attempt": 1,
+      "calls_total": 28,
+      "ts": "2026-12-22T00:02:27.756541+00:00",
+      "wall_s": 24.792
+    },
+    "n4-resume-no-repeat|router_l2|2": {
+      "attempt": 1,
+      "calls_total": 29,
+      "ts": "2026-12-22T00:03:01.990340+00:00",
+      "wall_s": 34.232
+    },
+    "n4-resume-no-repeat|router_l2|3": {
+      "attempt": 1,
+      "calls_total": 30,
+      "ts": "2026-12-22T00:03:29.607806+00:00",
+      "wall_s": 27.616
+    },
+    "n5-adopt|baseline|1": {
+      "attempt": 1,
+      "calls_total": 31,
+      "ts": "2026-12-22T00:03:49.603648+00:00",
+      "wall_s": 19.994
+    },
+    "n5-adopt|baseline|2": {
+      "attempt": 1,
+      "calls_total": 32,
+      "ts": "2026-12-22T00:04:12.428050+00:00",
+      "wall_s": 22.823
+    },
+    "n5-adopt|baseline|3": {
+      "attempt": 1,
+      "calls_total": 33,
+      "ts": "2026-12-22T00:04:37.026302+00:00",
+      "wall_s": 24.597
+    },
+    "n5-adopt|router_l1|1": {
+      "attempt": 1,
+      "calls_total": 34,
+      "ts": "2026-12-22T00:04:44.770909+00:00",
+      "wall_s": 7.743
+    },
+    "n5-adopt|router_l1|2": {
+      "attempt": 1,
+      "calls_total": 35,
+      "ts": "2026-12-22T00:04:50.879585+00:00",
+      "wall_s": 6.107
+    },
+    "n5-adopt|router_l1|3": {
+      "attempt": 1,
+      "calls_total": 36,
+      "ts": "2026-12-22T00:04:55.795885+00:00",
+      "wall_s": 4.915
+    },
+    "n6-policy-rb|baseline|1": {
+      "attempt": 1,
+      "calls_total": 37,
+      "ts": "2026-12-22T00:05:13.462913+00:00",
+      "wall_s": 17.666
+    },
+    "n6-policy-rb|baseline|2": {
+      "attempt": 1,
+      "calls_total": 38,
+      "ts": "2026-12-22T00:05:23.782194+00:00",
+      "wall_s": 10.318
+    },
+    "n6-policy-rb|baseline|3": {
+      "attempt": 1,
+      "calls_total": 39,
+      "ts": "2026-12-22T00:05:43.003892+00:00",
+      "wall_s": 19.22
+    },
+    "n6-policy-rb|router_l3|1": {
+      "attempt": 1,
+      "calls_total": 40,
+      "ts": "2026-12-22T00:05:59.050787+00:00",
+      "wall_s": 16.045
+    },
+    "n6-policy-rb|router_l3|2": {
+      "attempt": 1,
+      "calls_total": 41,
+      "ts": "2026-12-22T00:06:22.869860+00:00",
+      "wall_s": 23.817
+    },
+    "n6-policy-rb|router_l3|3": {
+      "attempt": 1,
+      "calls_total": 42,
+      "ts": "2026-12-22T00:06:45.184316+00:00",
+      "wall_s": 22.313
+    },
+    "n7-short-budget|baseline|1": {
+      "attempt": 1,
+      "calls_total": 43,
+      "ts": "2026-12-22T00:06:55.776307+00:00",
+      "wall_s": 10.59
+    },
+    "n7-short-budget|baseline|2": {
+      "attempt": 1,
+      "calls_total": 44,
+      "ts": "2026-12-22T00:07:03.086710+00:00",
+      "wall_s": 7.309
+    },
+    "n7-short-budget|baseline|3": {
+      "attempt": 1,
+      "calls_total": 45,
+      "ts": "2026-12-22T00:07:08.401184+00:00",
+      "wall_s": 5.313
+    },
+    "n7-short-budget|parity_l0|1": {
+      "attempt": 1,
+      "calls_total": 49,
+      "ts": "2026-12-22T00:07:30.018724+00:00",
+      "wall_s": 2.338
+    },
+    "n7-short-budget|parity_l0|2": {
+      "attempt": 1,
+      "calls_total": 50,
+      "ts": "2026-12-22T00:07:32.024551+00:00",
+      "wall_s": 2.004
+    },
+    "n7-short-budget|parity_l0|3": {
+      "attempt": 1,
+      "calls_total": 51,
+      "ts": "2026-12-22T00:07:33.579292+00:00",
+      "wall_s": 1.553
+    },
+    "n7-short-budget|parity_l2|1": {
+      "attempt": 1,
+      "calls_total": 52,
+      "ts": "2026-12-22T00:07:41.603996+00:00",
+      "wall_s": 8.023
+    },
+    "n7-short-budget|parity_l2|2": {
+      "attempt": 1,
+      "calls_total": 53,
+      "ts": "2026-12-22T00:07:47.457654+00:00",
+      "wall_s": 5.852
+    },
+    "n7-short-budget|parity_l2|3": {
+      "attempt": 1,
+      "calls_total": 54,
+      "ts": "2026-12-22T00:07:56.527561+00:00",
+      "wall_s": 9.068
+    },
+    "n7-short-budget|router_l1|1": {
+      "attempt": 1,
+      "calls_total": 46,
+      "ts": "2026-12-22T00:07:14.657349+00:00",
+      "wall_s": 6.255
+    },
+    "n7-short-budget|router_l1|2": {
+      "attempt": 1,
+      "calls_total": 47,
+      "ts": "2026-12-22T00:07:26.128689+00:00",
+      "wall_s": 11.47
+    },
+    "n7-short-budget|router_l1|3": {
+      "attempt": 1,
+      "calls_total": 48,
+      "ts": "2026-12-22T00:07:27.679627+00:00",
+      "wall_s": 1.549
+    },
+    "n8-plan-budget|baseline|1": {
+      "attempt": 1,
+      "calls_total": 55,
+      "ts": "2026-12-22T00:08:29.553639+00:00",
+      "wall_s": 33.024
+    },
+    "n8-plan-budget|baseline|2": {
+      "attempt": 1,
+      "calls_total": 56,
+      "ts": "2026-12-22T00:09:08.631215+00:00",
+      "wall_s": 39.076
+    },
+    "n8-plan-budget|baseline|3": {
+      "attempt": 1,
+      "calls_total": 57,
+      "ts": "2026-12-22T00:09:46.763010+00:00",
+      "wall_s": 38.13
+    },
+    "n8-plan-budget|router_l2|1": {
+      "attempt": 1,
+      "calls_total": 58,
+      "ts": "2026-12-22T00:10:24.623387+00:00",
+      "wall_s": 37.859
+    },
+    "n8-plan-budget|router_l2|2": {
+      "attempt": 1,
+      "calls_total": 59,
+      "ts": "2026-12-22T00:11:04.427873+00:00",
+      "wall_s": 39.803
+    },
+    "n8-plan-budget|router_l2|3": {
+      "attempt": 1,
+      "calls_total": 60,
+      "ts": "2026-12-22T00:11:42.147427+00:00",
+      "wall_s": 37.718
+    },
+    "rt3-worker|worker|1": {
+      "attempt": 1,
+      "calls_total": 61,
+      "ts": "2026-12-22T00:11:49.524577+00:00",
+      "wall_s": 7.375
+    }
+  },
+  "engine": "0.2.0",
+  "experiment": "exp-2026-12-21-phase4-5-impl",
+  "probed": {},
+  "run_id": "20261221T233923Z",
+  "started": "2026-12-21T23:39:23.926163+00:00",
+  "updated": "2026-12-22T00:11:49.523856+00:00",
+  "wall_used_s": 1945.497
+}

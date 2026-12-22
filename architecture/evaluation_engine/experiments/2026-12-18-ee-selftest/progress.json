@@ -1,0 +1,59 @@
+{
+  "calls_used": 7,
+  "done": {
+    "summarize|plain|1": {
+      "attempt": 1,
+      "calls_total": 2,
+      "ts": "2026-12-18T14:53:39.504297+00:00",
+      "wall_s": 4.898
+    },
+    "summarize|plain|2": {
+      "attempt": 1,
+      "calls_total": 3,
+      "ts": "2026-12-18T14:53:44.413166+00:00",
+      "wall_s": 4.907
+    },
+    "summarize|strict|1": {
+      "attempt": 1,
+      "calls_total": 6,
+      "ts": "2026-12-18T14:54:08.789766+00:00",
+      "wall_s": 9.931
+    },
+    "summarize|strict|2": {
+      "attempt": 1,
+      "calls_total": 7,
+      "ts": "2026-12-18T14:54:18.602767+00:00",
+      "wall_s": 9.812
+    }
+  },
+  "experiment": "exp-2026-12-18-ee-selftest",
+  "probed": {
+    "summarize|plain": {
+      "est_tokens": 504.7,
+      "num_predict": 631,
+      "probe_budgets": [
+        500
+      ],
+      "probe_calls": 1,
+      "response_chars": 226,
+      "thinking_chars": 1288,
+      "ts": "2026-12-18T14:53:34.602645+00:00"
+    },
+    "summarize|strict": {
+      "est_tokens": 1069.3,
+      "num_predict": 1337,
+      "probe_budgets": [
+        500,
+        1500
+      ],
+      "probe_calls": 2,
+      "response_chars": 230,
+      "thinking_chars": 2978,
+      "ts": "2026-12-18T14:53:58.855905+00:00"
+    }
+  },
+  "run_id": "20261218T145329Z",
+  "started": "2026-12-18T14:53:29.669396+00:00",
+  "updated": "2026-12-18T14:54:18.602331+00:00",
+  "wall_used_s": 48.91
+}

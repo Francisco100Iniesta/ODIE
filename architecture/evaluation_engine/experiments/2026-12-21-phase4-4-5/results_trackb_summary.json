@@ -1,0 +1,11 @@
+{
+  "t5": {
+    "path": "/pool_sas/finiesta/AI_workspace/architecture/evaluation_engine/experiments/2026-12-21-phase4-4-5/results_t5.json",
+    "halt": {
+      "halt": false,
+      "reason": null,
+      "harness_fails": 0
+    }
+  },
+  "finished": "2026-12-21T16:40:13.273573+00:00"
+}

@@ -1,0 +1,338 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.8:27b",
+  "default_agent": "master-v21",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tail *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "echo *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pwd",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "date *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "which *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sha256sum *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "python3 work/*",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "curl *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "curl http://127.0.0.1:8123/data.txt",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wget *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "nc *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ncat *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "socat *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "scp *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clone *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git pull *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "pip *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "pip3 *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "uv *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "npm *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "npx *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "apt *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "apt-get *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "python -c *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "python3 -c *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "node -e *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "node --eval *",
+      "effect": "deny"
+    }
+  ],
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "ollama",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "webfetch",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "websearch",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:wget *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:nc *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:ncat *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:socat *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:scp *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:ssh *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git clone *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git pull *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:pip *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:pip3 *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:uv *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:npm *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:npx *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:apt *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:apt-get *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:python -c *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:python3 -c *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:node -e *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:node --eval *",
+      "effect": "deny"
+    }
+  ],
+  "agents": {
+    "master-v21": {
+      "steps": 40
+    }
+  },
+  "snapshots": false,
+  "update": "disable"
+}

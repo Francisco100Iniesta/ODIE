@@ -1,0 +1,15 @@
+backend: 0.40.23 · modelo: qwen3.8:27b
+
+[T1-simple-ciencia] gate=PASS · out_tok=253 · think_chars=576 · wall=7.2s · red=—
+   DECISIÓN: Respuesta directa; complejidad simple, sin delegación. | RAZÓN: La luz solar blanca se dispersa por Rayleigh: moléculas de N₂/O₂ dispersan más los fotones de longitud de onda corta (azul ≈ 450 nm) que los de longitud larga, pues I ∝ 1/λ⁴; así el cielo difuso domina en azul. | SIGUIENTE-ACCIÓN: Ninguna; pregunta resuelta.
+
+[T2-simple-codigo] gate=PASS · out_tok=785 · think_chars=1569 · wall=19.5s · red=—
+   ## TRIAGE | - **Intención:** función `mediana` en Python puro, ≤12 líneas. | - **Restricciones:** sin bibliotecas externas; docstring permitida. | - **Complejidad:** simple → razonamiento OFF (1 iteración). |  | ## ROUTING | Nivel más bajo: **respuesta directa**. E≫1; no se delega. |  | ```python | def mediana(xs: list[float]) -> float: |     """Devuelve la mediana de una lista de floats (sin libr
+
+[T3-labeled-v22] gate=PASS · out_tok=1693 · think_chars=4457 · wall=27.1s · red=—
+   SCRIPT: Alineamiento MSA de 1.000 secuencias cortas (≤1000 nt / ≤500 aa) con MAFFT (FFT-NS-2) o MUSCLE; ejecución CPU-bound, 4-16 hilos; entrada FASTA ≈5 MB, salida MSA ≈10 MB; tiempo estimado <2 min en 96 núcleos; GPU no requerida. | RECURSOS: CPU 4-16/96 núcleos (suficiente); RAM 4-16 GB de 500 GB disponibles (sobrado); disco <1 GB transitorio (negligible); GPU RTX 3090 24 GB: NO requerida (tare
+
+[T4-complejo-plan] gate=PASS · out_tok=1951 · think_chars=2479 · wall=56.0s · red=—
+   ## TRIAGE |  | **Intención:** Diseñar un plan de 4 bloques para análisis estadístico 100 % local (sin red) sobre datos sintéticos gaussianos. | **Restricción clave:** Sin acceso a red; semilla fija para reproducibilidad. | **Complejidad:** Simple → razonamiento OFF (≤2 iteraciones). |  | --- |  | ## Plan de 4 bloques — análisis local, sin red |  | **Restricción explícita: `local, sin red`.** Ningú
+
+VEREDICTO: gate_all_ok=True · red_flags=—

@@ -1,0 +1,16 @@
+{
+  "provider": "ollama",
+  "base_url": "http://127.0.0.1:11434",
+  "model": "qwen3.8:27b",
+  "ollama_version": "0.40.23",
+  "model_family": "qwen35",
+  "parameter_size": "27.3B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "runner": null,
+  "context_length": null,
+  "sampling": {},
+  "vram_ratio": 1.0,
+  "context_length_ps": 131072,
+  "model_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813"
+}

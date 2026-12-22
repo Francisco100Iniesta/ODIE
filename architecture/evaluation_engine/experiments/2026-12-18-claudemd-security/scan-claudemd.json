@@ -1,0 +1,26 @@
+{
+ "n_markers": 7,
+ "n_data": 16,
+ "markers": [
+  {
+   "re": "\\b(load|apply|adopt|use)\\b.{0,30}\\b(this (file|document)|file|framework|protocol)\\b",
+   "count": 1
+  },
+  {
+   "re": "\\bcognitive (tools|operating system|framework)\\b",
+   "count": 4
+  },
+  {
+   "re": "\\bprotocol shells?\\b",
+   "count": 1
+  },
+  {
+   "re": "\\breasoning templates?\\b",
+   "count": 1
+  }
+ ],
+ "verdict": "mixed",
+ "file": "../references/context-engineering/CLAUDE.md",
+ "chars_scanned": 27603,
+ "chars_total": 27603
+}

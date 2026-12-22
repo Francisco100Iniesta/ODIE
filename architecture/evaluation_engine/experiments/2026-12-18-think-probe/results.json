@@ -1,0 +1,153 @@
+{
+  "experiment": "exp-2026-12-18-think-probe",
+  "generated": "2026-12-18T19:26:59.828740+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 4,
+  "n_rows_total": 12,
+  "n_scored_targets": 8,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "Requisito 10: investigar SI y COMO se desactiva/reduce el thinking en qwen3.8:27b (Ollama 0.40.23) sin asumir el hallazgo de Fase 3. Condiciones: (a) default, (b) think:false en body, (c) no_think en options, (d) sufijo /no_think en prompt. Métrica de primera clase: thinking_chars (coste real del razonamiento). Hallazgo de Fase 3 a re-verificar: think:false ignorado; no_think solo acorta.",
+  "schema": "ee-results/1",
+  "tasks": {
+    "think_probe": {
+      "agg": {
+        "default": {
+          "ans_present": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 663.0,
+          "mean_thinking_chars": 966.0,
+          "n": 2,
+          "response_words": {
+            "mean": 105.0
+          },
+          "thinking_chars": {
+            "mean": 966.0
+          },
+          "thinking_present": {
+            "n_true": 2,
+            "rate": 1.0
+          }
+        },
+        "no_think_option": {
+          "ans_present": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 663.0,
+          "mean_thinking_chars": 966.0,
+          "n": 2,
+          "response_words": {
+            "mean": 105.0
+          },
+          "thinking_chars": {
+            "mean": 966.0
+          },
+          "thinking_present": {
+            "n_true": 2,
+            "rate": 1.0
+          }
+        },
+        "no_think_prompt": {
+          "ans_present": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 673.0,
+          "mean_thinking_chars": 743.0,
+          "n": 2,
+          "response_words": {
+            "mean": 163.0
+          },
+          "thinking_chars": {
+            "mean": 743.0
+          },
+          "thinking_present": {
+            "n_true": 2,
+            "rate": 1.0
+          }
+        },
+        "think_false_body": {
+          "ans_present": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 853.0,
+          "mean_thinking_chars": 0.0,
+          "n": 2,
+          "response_words": {
+            "mean": 441.0
+          },
+          "thinking_chars": {
+            "mean": 0.0
+          },
+          "thinking_present": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "think_false_body",
+            "delta": 966.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 853.0,
+            "value": 0.0
+          },
+          {
+            "condition": "no_think_prompt",
+            "delta": 223.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 673.0,
+            "value": 743.0
+          },
+          {
+            "condition": "no_think_option",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 663.0,
+            "value": 966.0
+          }
+        ],
+        "selected": "think_false_body"
+      },
+      "regressions": [
+        {
+          "baseline": 966.0,
+          "condition": "think_false_body",
+          "metric": "thinking_chars",
+          "value": 0.0
+        },
+        {
+          "baseline": 966.0,
+          "condition": "no_think_prompt",
+          "metric": "thinking_chars",
+          "value": 743.0
+        },
+        {
+          "baseline": 1.0,
+          "condition": "think_false_body",
+          "metric": "thinking_present",
+          "value": 0.0
+        }
+      ],
+      "verdict": {
+        "baseline_value": 966.0,
+        "delta": 966.0,
+        "direction": "lower",
+        "guards": [],
+        "min_delta": 50.0,
+        "primary": "thinking_chars",
+        "variant_value": 0.0,
+        "verdict": "SOPORTADA"
+      }
+    }
+  }
+}

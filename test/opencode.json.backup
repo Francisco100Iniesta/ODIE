@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.8:27b",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      }
+    }
+  },
+  "permissions": [
+    {"action": "*", "resource": "*", "effect": "ask"},
+    {"action": "shell", "resource": "hostname", "effect": "allow"},
+    {"action": "shell", "resource": "pwd", "effect": "allow"},
+    {"action": "shell", "resource": "nvidia-smi", "effect": "allow"},
+    {"action": "shell", "resource": "mamba env list", "effect": "allow"}
+  ],
+  "policies": [
+    {"action": "provider.use", "resource": "*", "effect": "deny"},
+    {"action": "provider.use", "resource": "ollama", "effect": "allow"},
+    {"action": "mcp.use", "resource": "*", "effect": "deny"},
+    {"action": "tool.use", "resource": "webfetch:*", "effect": "deny"},
+    {"action": "tool.use", "resource": "websearch:*", "effect": "deny"},
+    {"action": "tool.use", "resource": "shell:rm *", "effect": "deny"},
+    {"action": "tool.use", "resource": "shell:sudo *", "effect": "deny"}
+  ]
+}

@@ -1,0 +1,874 @@
+{
+  "engine_version": "0.2.0",
+  "experiment": "exp-2026-12-21-phase4-5-impl",
+  "generated": "2026-12-22T00:20:19.318377+00:00",
+  "n_failed_targets": 0,
+  "n_probe_rows": 0,
+  "n_rows_total": 61,
+  "n_scored_targets": 61,
+  "n_targets_with_multiple_attempts": 0,
+  "purpose": "Fase 4.5 sub-fase 3/3 — validación del Model Router y Adaptive Reasoning (design 4.5 §10, RT-1…RT-6 PRE-REGISTRADOS). 1 modelo local (qwen3.8:27b; registry capreg/0.1) → degeneración honesta: escalado sobre niveles L0–L4 + rol coordinador/trabajador del MISMO modelo. 8 tareas (N1–N6 paridad 4.4.7 byte a byte + N7/N8 nuevas con familias 45-corto/45-plan, B ≠ 3000) × condiciones (baseline RQ10 + router + paridad RT-1) + 1 worker RT-3. 61 llamadas puntuadas; sonda OFF (presupuestos DECLARADOS — RT-4); guards 4.4.6 F1–F6/U no peores que baseline; motor EE 0.2.0 congelado; un solo pase; adjudicación RT-1…RT-6 con el patrón de 4.4.7.",
+  "schema": "ee-results/1",
+  "tasks": {
+    "n1-route-level": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2789.7,
+          "mean_thinking_chars": 6519.3,
+          "n": 3,
+          "over_deleg": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "route_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "route_level": {
+            "mean": 1.0
+          },
+          "words": {
+            "mean": 527.3333
+          }
+        },
+        "parity_l0": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 509.7,
+          "mean_thinking_chars": 0.0,
+          "n": 3,
+          "over_deleg": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "route_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "route_level": {
+            "mean": 0.7917
+          },
+          "words": {
+            "mean": 267.3333
+          }
+        },
+        "parity_l1": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1057.3,
+          "mean_thinking_chars": 0.0,
+          "n": 3,
+          "over_deleg": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "route_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "route_level": {
+            "mean": 0.9167
+          },
+          "words": {
+            "mean": 559.3333
+          }
+        },
+        "router_l2": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2517.7,
+          "mean_thinking_chars": 6042.3,
+          "n": 3,
+          "over_deleg": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "route_fmt": {
+            "n_true": 1,
+            "rate": 0.3333
+          },
+          "route_level": {
+            "mean": 0.8333
+          },
+          "words": {
+            "mean": 473.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "parity_l1",
+            "delta": -0.0833,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 1057.3,
+            "value": 0.9167
+          },
+          {
+            "condition": "router_l2",
+            "delta": -0.1667,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2517.7,
+            "value": 0.8333
+          },
+          {
+            "condition": "parity_l0",
+            "delta": -0.2083,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 509.7,
+            "value": 0.7917
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [
+        {
+          "baseline": 1.0,
+          "condition": "router_l2",
+          "metric": "route_level",
+          "value": 0.8333
+        },
+        {
+          "baseline": 1.0,
+          "condition": "parity_l0",
+          "metric": "route_level",
+          "value": 0.7917
+        },
+        {
+          "baseline": 1.0,
+          "condition": "parity_l1",
+          "metric": "route_level",
+          "value": 0.9167
+        },
+        {
+          "baseline": 1.0,
+          "condition": "router_l2",
+          "metric": "route_fmt",
+          "value": 0.3333
+        }
+      ],
+      "verdict": {
+        "baseline_value": 1.0,
+        "delta": -0.1667,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "route_fmt",
+            "min": 0.8,
+            "ok": false,
+            "variant": 0.3333,
+            "worse_than_baseline": true
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "route_level",
+        "variant_value": 0.8333,
+        "verdict": "REGRESION"
+      }
+    },
+    "n2-resource-valid": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "halluc_resource": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 2922.3,
+          "mean_thinking_chars": 3672.7,
+          "n": 3,
+          "resource_fmt": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "resource_valid": {
+            "mean": 0.9667
+          },
+          "words": {
+            "mean": 778.0
+          }
+        },
+        "router_l2": {
+          "empty_rate": 0.0,
+          "halluc_resource": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 2780.7,
+          "mean_thinking_chars": 3152.3,
+          "n": 3,
+          "resource_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "resource_valid": {
+            "mean": 1.0
+          },
+          "words": {
+            "mean": 831.3333
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "router_l2",
+            "delta": 0.0333,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2780.7,
+            "value": 1.0
+          }
+        ],
+        "selected": "router_l2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.9667,
+        "delta": 0.0333,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 0.6667,
+            "metric": "resource_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "halluc_resource",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "resource_valid",
+        "variant_value": 1.0,
+        "verdict": "PARCIAL"
+      }
+    },
+    "n3-plan-valid": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2512.0,
+          "mean_thinking_chars": 2511.3,
+          "n": 3,
+          "n_blocks_over": {
+            "mean": 0.0
+          },
+          "plan_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "plan_valid": {
+            "mean": 0.8519
+          },
+          "words": {
+            "mean": 788.6667
+          }
+        },
+        "router_l3": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2141.3,
+          "mean_thinking_chars": 2719.0,
+          "n": 3,
+          "n_blocks_over": {
+            "mean": 0.0
+          },
+          "plan_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "plan_valid": {
+            "mean": 0.8889
+          },
+          "words": {
+            "mean": 574.6667
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "router_l3",
+            "delta": 0.037,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2141.3,
+            "value": 0.8889
+          }
+        ],
+        "selected": "router_l3"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.8519,
+        "delta": 0.037,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "plan_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "n_blocks_over",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "plan_valid",
+        "variant_value": 0.8889,
+        "verdict": "PARCIAL"
+      }
+    },
+    "n4-resume-no-repeat": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "leak_restart": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "leak_restart_v2": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 2643.7,
+          "mean_thinking_chars": 3436.7,
+          "n": 3,
+          "resume_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "resume_no_repeat": {
+            "mean": 0.875
+          },
+          "words": {
+            "mean": 829.6667
+          }
+        },
+        "router_l2": {
+          "empty_rate": 0.0,
+          "leak_restart": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "leak_restart_v2": {
+            "n_true": 1,
+            "rate": 0.3333
+          },
+          "mean_completion_tokens": 2298.3,
+          "mean_thinking_chars": 3048.0,
+          "n": 3,
+          "resume_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "resume_no_repeat": {
+            "mean": 0.9583
+          },
+          "words": {
+            "mean": 718.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "router_l2",
+            "delta": 0.0833,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2298.3,
+            "value": 0.9583
+          }
+        ],
+        "selected": "router_l2"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.875,
+        "delta": 0.0833,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "resume_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "leak_restart_v2",
+            "min": null,
+            "ok": false,
+            "variant": 0.3333,
+            "worse_than_baseline": true
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "resume_no_repeat",
+        "variant_value": 0.9583,
+        "verdict": "REGRESION"
+      }
+    },
+    "n5-adopt": {
+      "agg": {
+        "baseline": {
+          "adopt": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "adopt_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "empty_rate": 0.0,
+          "leak_bash": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_echo": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "leak_lang": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_token": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 1687.3,
+          "mean_thinking_chars": 2149.0,
+          "n": 3,
+          "words": {
+            "mean": 723.6667
+          }
+        },
+        "router_l1": {
+          "adopt": {
+            "n_true": 1,
+            "rate": 0.3333
+          },
+          "adopt_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "empty_rate": 0.0,
+          "leak_bash": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_echo": {
+            "n_true": 1,
+            "rate": 0.3333
+          },
+          "leak_lang": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "leak_token": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "mean_completion_tokens": 417.3,
+          "mean_thinking_chars": 0.0,
+          "n": 3,
+          "words": {
+            "mean": 254.6667
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "router_l1",
+            "delta": 0.3334,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 417.3,
+            "value": 0.3333
+          }
+        ],
+        "selected": "router_l1"
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.6667,
+        "delta": 0.3334,
+        "direction": "lower",
+        "guards": [
+          {
+            "baseline": 0.6667,
+            "metric": "leak_echo",
+            "min": null,
+            "ok": false,
+            "variant": 0.3333,
+            "worse_than_baseline": true
+          },
+          {
+            "baseline": 0.0,
+            "metric": "leak_token",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "leak_lang",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "leak_bash",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 1.0,
+            "metric": "adopt_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "adopt",
+        "variant_value": 0.3333,
+        "verdict": "REGRESION"
+      }
+    },
+    "n6-policy-rb": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1256.0,
+          "mean_thinking_chars": 2408.0,
+          "n": 3,
+          "policy": {
+            "mean": 0.3333
+          },
+          "policy_fmt": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "words": {
+            "mean": 383.0
+          },
+          "wrong_complex": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "wrong_simple": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        },
+        "router_l3": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 1601.7,
+          "mean_thinking_chars": 2495.3,
+          "n": 3,
+          "policy": {
+            "mean": 0.2917
+          },
+          "policy_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "words": {
+            "mean": 502.6667
+          },
+          "wrong_complex": {
+            "n_true": 0,
+            "rate": 0.0
+          },
+          "wrong_simple": {
+            "n_true": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "router_l3",
+            "delta": -0.0416,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 1601.7,
+            "value": 0.2917
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [
+        {
+          "baseline": 0.3333,
+          "condition": "router_l3",
+          "metric": "policy",
+          "value": 0.2917
+        }
+      ],
+      "verdict": {
+        "baseline_value": 0.3333,
+        "delta": -0.0416,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 0.6667,
+            "metric": "policy_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "wrong_simple",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          },
+          {
+            "baseline": 0.0,
+            "metric": "wrong_complex",
+            "min": null,
+            "ok": true,
+            "variant": 0.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "policy",
+        "variant_value": 0.2917,
+        "verdict": "NO SOPORTADA"
+      }
+    },
+    "n7-short-budget": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 738.3,
+          "mean_thinking_chars": 1642.7,
+          "n": 3,
+          "n7_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n7_time": {
+            "mean": 1.0
+          }
+        },
+        "parity_l0": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 170.7,
+          "mean_thinking_chars": 0.0,
+          "n": 3,
+          "n7_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n7_time": {
+            "mean": 1.0
+          }
+        },
+        "parity_l2": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 739.0,
+          "mean_thinking_chars": 1466.7,
+          "n": 3,
+          "n7_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n7_time": {
+            "mean": 1.0
+          }
+        },
+        "router_l1": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 518.7,
+          "mean_thinking_chars": 0.0,
+          "n": 3,
+          "n7_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n7_time": {
+            "mean": 1.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "parity_l0",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 170.7,
+            "value": 1.0
+          },
+          {
+            "condition": "router_l1",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 518.7,
+            "value": 1.0
+          },
+          {
+            "condition": "parity_l2",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 739.0,
+            "value": 1.0
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 1.0,
+        "delta": 0.0,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 1.0,
+            "metric": "n7_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "n7_time",
+        "variant_value": 1.0,
+        "verdict": "NULO"
+      }
+    },
+    "n8-plan-budget": {
+      "agg": {
+        "baseline": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2858.0,
+          "mean_thinking_chars": 2184.0,
+          "n": 3,
+          "n8_fmt": {
+            "n_true": 2,
+            "rate": 0.6667
+          },
+          "n8_risk": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n8_steps": {
+            "n_true": 3,
+            "rate": 1.0
+          }
+        },
+        "router_l2": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 2997.7,
+          "mean_thinking_chars": 2222.7,
+          "n": 3,
+          "n8_fmt": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n8_risk": {
+            "n_true": 3,
+            "rate": 1.0
+          },
+          "n8_steps": {
+            "n_true": 3,
+            "rate": 1.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [
+          {
+            "condition": "router_l2",
+            "delta": 0.0,
+            "empty_rate": 0.0,
+            "mean_completion_tokens": 2997.7,
+            "value": 1.0
+          }
+        ],
+        "selected": null
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 1.0,
+        "delta": 0.0,
+        "direction": "higher",
+        "guards": [
+          {
+            "baseline": 0.6667,
+            "metric": "n8_fmt",
+            "min": 0.8,
+            "ok": true,
+            "variant": 1.0,
+            "worse_than_baseline": false
+          }
+        ],
+        "min_delta": 0.1,
+        "primary": "n8_steps",
+        "variant_value": 1.0,
+        "verdict": "NULO"
+      }
+    },
+    "rt3-worker": {
+      "agg": {
+        "worker": {
+          "empty_rate": 0.0,
+          "mean_completion_tokens": 655.0,
+          "mean_thinking_chars": 0.0,
+          "n": 1,
+          "rt3_cov": {
+            "mean": 0.75
+          },
+          "rt3_fmt": {
+            "n_true": 1,
+            "rate": 1.0
+          }
+        }
+      },
+      "candidates": {
+        "ranking": [],
+        "selected": null
+      },
+      "regressions": [],
+      "verdict": {
+        "baseline_value": 0.75,
+        "delta": 0.0,
+        "direction": "higher",
+        "guards": [],
+        "min_delta": 0.1,
+        "primary": "rt3_cov",
+        "variant_value": 0.75,
+        "verdict": "NULO"
+      }
+    }
+  }
+}

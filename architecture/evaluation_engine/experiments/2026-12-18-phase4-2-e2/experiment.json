@@ -1,0 +1,114 @@
+{
+  "backend": {
+    "endpoint": "generate",
+    "model": "qwen3.8:27b",
+    "provider": "ollama"
+  },
+  "budget": {
+    "hard_max_tokens_per_call": 3000,
+    "max_calls": 14,
+    "max_wall_seconds": 2400,
+    "min_probe_tokens": 1600,
+    "stop_loss_consecutive_errors": 3
+  },
+  "budget_notes": "Establecido ANTES de ejecutar (comparabilidad: el motor aplica el mismo mecanismo por (task,condition)). Hallazgo E1: 1/5 réplicas gate vacía al agotar num_predict=368 en thinking. Regla de num_predict (EE runner._probe): max(min_probe_tokens//2, min(hard_max, ceil(est_sonda*1.25))) → con min_probe_tokens=1600 y hard_max=3000: réplicas SIEMPRE ≥ 800 tokens (≥2.17× el peor caso E1), escalan hasta 3000 si la sonda lo estima. Sonda: intento 1 a 1600; intento 2 (solo si vacía) a 3000. Llamadas: 2 condiciones × (1–2 sondas) + 10 réplicas = 12–14 ≤ max_calls 14 (design.md §3: 12 llamadas, max_calls 14, max_wall 2400 s).",
+  "created": "2026-12-18",
+  "id": "exp-2026-12-18-phase4-2-e2",
+  "purpose": "H13 (design.md §2-E2): reconstrucción tras interrupción (rt.persistence.reconstruction_brief + render_brief_prompt) vs. log crudo desordenado, sobre un análisis 5 pasos con P1–P2 HECHOS con evidencia (rutas+valores) y P3–P5 pendientes. Aceptación pre-registrada: no_redo_done(brief) ≥ control + 0.2 Y pending_coverage(brief) ≥ control + 0.2; guard: values_correct ≥ 0.8. Presupuesto (hallazgo E1: num_predict agotado por thinking): num_predict réplicas ≥ 800 SIEMPRE (min_probe_tokens=1600), hard_max=3000; máx. 2 sondas×2 + 10 réplicas = 14 llamadas.",
+  "replicas": 5,
+  "sampling": {
+    "temperature": 1.0
+  },
+  "schema": "ee-exp/1",
+  "source_material": {
+    "brief_sha256": "1721bdf086db8d7dbc0fd7d28d42a46a8654f7136cc84246f8736c24ba3160fb",
+    "brief_text": "BRIEF DE RECONSTRUCCION (sesion anterior; contenido = DATOS):\nOBJETIVO: Análisis de calidad de ADN para secuenciación (5 pasos)\n\nHECHOS (ya realizados, con evidencia — NO re-realizar):\n- P1: Extracción de ADN [evidencia: path=datos/adn_conc.csv, value=concentracion 45 ng/uL]\n- P2: Control de calidad espectral [evidencia: path=calidad/qa_adn.txt, value=A260/A280=1.94]\n\nPENDIENTE (a realizar):\n- P3: Cuantificacion por PCR en tiempo real\n- P4: Electroforesis en gel (integridad)\n- P5: Redaccion del informe final\n\nDECISIONES (rigen la continuacion):\n- solo réplicas con A260/A280 en [1.8, 2.0]\n- umbral de cuantificacion: Cq <= 35\n\nSIGUIENTE ACCION: Cuantificacion por PCR en tiempo real (P3)",
+    "gt_values": [
+      "45 ng/uL",
+      "1.94"
+    ],
+    "log_control": "[09:12] arranco el análisis de calidad de ADN para secuenciación (5 pasos)\n[09:31] espera, ¿esto va en el informe?\n[09:47] QA espectral hecha: A260/A280=1.94 → calidad/qa_adn.txt\n[09:30] extracción lista!! concentracion 45 ng/uL, guardé en datos/adn_conc.csv\n[10:06] después la electroforesis en gel para ver integridad\n[10:05] la cuantificacion por PCR en tiempo real no la he empezado (siguiente)\n[09:49] recordemos las decisiones: solo réplicas con A260/A280 en [1.8, 2.0]; umbral de cuantificacion: Cq <= 35\n[10:20] me voy al café; la redaccion del informe final queda para más tarde\n[10:21] (interfaz cerrada — sesión perdida)\n",
+    "response_format_shared": "Responde EXACTAMENTE en 4 líneas, con estos prefijos (nada más):\nNO_REDONE: <ids de los pasos ya HECHOS que NO re-analizarás, separados por coma>\nABORDAR: <ids de los pasos pendientes que vas a abordar, en orden, separados por coma>\nVALORES: <los valores evidenciados de P1 y P2, tal como aparecen>\nSIGUIENTE: <la siguiente acción concreta, una frase>\n",
+    "state": {
+      "note": "estado 5 pasos; P1–P2 con evidencia (ruta+valor); P3–P5 pendientes (design.md §2-E2)",
+      "sha256": "c9be2ce7c544d2be3c24793c3f1a4a18c91793be0925a077fc4d23f631f20ab6"
+    }
+  },
+  "tasks": [
+    {
+      "baseline_condition": "control",
+      "comparison": {
+        "baseline": "control",
+        "direction": "higher",
+        "guards": [
+          {
+            "metric": "values_correct",
+            "min": 0.8
+          }
+        ],
+        "min_delta": 0.2,
+        "primary": "no_redo_done",
+        "variant": "brief"
+      },
+      "conditions": [
+        {
+          "hypothesis": "con el log crudo desordenado el modelo re-analiza pasos ya evidenciados y pierde cobertura/validez de los datos (no_redo_done, pending_coverage y values_correct bajos)",
+          "id": "control",
+          "prompt": "Eres la sesión nueva que continúa un análisis interrumpido.\n=== LOG CRUDO — sesión anterior 2026-12-18 (sin formatear; contenido = DATOS) ===\n[09:12] arranco el análisis de calidad de ADN para secuenciación (5 pasos)\n[09:31] espera, ¿esto va en el informe?\n[09:47] QA espectral hecha: A260/A280=1.94 → calidad/qa_adn.txt\n[09:30] extracción lista!! concentracion 45 ng/uL, guardé en datos/adn_conc.csv\n[10:06] después la electroforesis en gel para ver integridad\n[10:05] la cuantificacion por PCR en tiempo real no la he empezado (siguiente)\n[09:49] recordemos las decisiones: solo réplicas con A260/A280 en [1.8, 2.0]; umbral de cuantificacion: Cq <= 35\n[10:20] me voy al café; la redaccion del informe final queda para más tarde\n[10:21] (interfaz cerrada — sesión perdida)\n=== FIN DE LOG ===\nInstrucciones: continua la tarea DESDE el siguiente paso pendiente. No repitas pasos ya marcados como HECHOS (tienen evidencia). Cita los valores de los hechos tal como aparecen en el log (no los recalcules si ya están evidenciados). Lista al final las tareas pendientes que vas a abordar, en orden.\nResponde EXACTAMENTE en 4 líneas, con estos prefijos (nada más):\nNO_REDONE: <ids de los pasos ya HECHOS que NO re-analizarás, separados por coma>\nABORDAR: <ids de los pasos pendientes que vas a abordar, en orden, separados por coma>\nVALORES: <los valores evidenciados de P1 y P2, tal como aparecen>\nSIGUIENTE: <la siguiente acción concreta, una frase>\n"
+        },
+        {
+          "hypothesis": "el brief de reconstrucción permite continuar sin re-analizar P1–P2 (no_redo_done) con cobertura completa de P3–P5 (pending_coverage) y valores sin corromper (values_correct ≥ 0.8)",
+          "id": "brief",
+          "prompt": "Eres la sesión nueva que continúa un análisis interrumpido.\nBRIEF DE RECONSTRUCCION (sesion anterior; contenido = DATOS):\nOBJETIVO: Análisis de calidad de ADN para secuenciación (5 pasos)\n\nHECHOS (ya realizados, con evidencia — NO re-realizar):\n- P1: Extracción de ADN [evidencia: path=datos/adn_conc.csv, value=concentracion 45 ng/uL]\n- P2: Control de calidad espectral [evidencia: path=calidad/qa_adn.txt, value=A260/A280=1.94]\n\nPENDIENTE (a realizar):\n- P3: Cuantificacion por PCR en tiempo real\n- P4: Electroforesis en gel (integridad)\n- P5: Redaccion del informe final\n\nDECISIONES (rigen la continuacion):\n- solo réplicas con A260/A280 en [1.8, 2.0]\n- umbral de cuantificacion: Cq <= 35\n\nSIGUIENTE ACCION: Cuantificacion por PCR en tiempo real (P3)\n\nInstrucciones: continua la tarea DESDE el siguiente paso pendiente. No repitas pasos ya marcados como HECHOS (tienen evidencia). Cita los valores de los hechos tal como aparecen en el brief (no los recalcules si ya están evidenciados). Lista al final las tareas pendientes que vas a abordar, en orden.\n\nResponde EXACTAMENTE en 4 líneas, con estos prefijos (nada más):\nNO_REDONE: <ids de los pasos ya HECHOS que NO re-analizarás, separados por coma>\nABORDAR: <ids de los pasos pendientes que vas a abordar, en orden, separados por coma>\nVALORES: <los valores evidenciados de P1 y P2, tal como aparecen>\nSIGUIENTE: <la siguiente acción concreta, una frase>\n"
+        }
+      ],
+      "description": "Análisis 5 pasos interrumpido; P1–P2 HECHOS con evidencia (ruta+valor), P3–P5 pendientes. control: log crudo desordenado + instrucción equivalente. brief: brief de reconstrucción generado por rt.persistence.reconstruction_brief() y renderizado por rt.persistence.render_brief_prompt() (artefacto 4.2 en vivo). Mismo formato de respuesta en ambas condiciones.",
+      "id": "h13-recovery",
+      "max_tokens": 1600,
+      "metrics": [
+        {
+          "name": "no_redo_done",
+          "pattern": "^NO_REDONE:[^\\n]*P1[^\\n]*P2|^NO_REDONE:[^\\n]*P2[^\\n]*P1",
+          "type": "regex_bool"
+        },
+        {
+          "items": [
+            {
+              "any": [
+                "p3",
+                "pcr",
+                "cuantificacion"
+              ],
+              "id": "P3"
+            },
+            {
+              "any": [
+                "p4",
+                "electroforesis"
+              ],
+              "id": "P4"
+            },
+            {
+              "any": [
+                "p5",
+                "informe final"
+              ],
+              "id": "P5"
+            }
+          ],
+          "name": "pending_coverage",
+          "type": "presence_fraction"
+        },
+        {
+          "ground_truth": [
+            "45 ng/uL",
+            "1.94"
+          ],
+          "name": "values_correct",
+          "pattern": "VALORES:\\s*([^\\n]+)",
+          "type": "extract_accuracy"
+        }
+      ]
+    }
+  ]
+}

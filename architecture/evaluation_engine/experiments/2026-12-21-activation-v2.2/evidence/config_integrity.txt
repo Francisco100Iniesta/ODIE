@@ -1,0 +1,4 @@
+b3a97b807f620c6dfad05e939d1db86d5f1b3110dd54740afb1b88849e8a334b  opencode.json
+b423becace8f09601e9ec704f946daa1e629681f629a10572d997553454e4543  /pool_sas/finiesta/.config/opencode/opencode.json
+ab2628e1f81e58617a051bb276fedbc564a800208bd0598984a2771bb4e6e709  /pool_sas/finiesta/.config/opencode/agents/architect.md
+CONFIG-INTEGRA: IDENTICA (sin modificación de config)
